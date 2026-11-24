@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Edition — 2026年11月25日</title>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --font: 'M PLUS Rounded 1c', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: #111; color: #fff; overflow-x: hidden; }
+
+    .masthead { background: #fff; color: #000; padding: 3rem 4rem 2.5rem; border-bottom: 6px solid #000; position: relative; overflow: hidden; }
+    .masthead::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, #000 0, #000 12px, transparent 12px, transparent 20px); }
+    .masthead-kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #777; margin-bottom: 0.6rem; }
+    .masthead-title { font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 900; line-height: 0.88; letter-spacing: -0.04em; margin-bottom: 1.8rem; }
+    .masthead-meta { display: flex; gap: 3rem; align-items: baseline; flex-wrap: wrap; }
+    .masthead-date { font-size: 1.5rem; font-weight: 700; }
+    .masthead-subtitle { font-size: 1rem; font-weight: 400; color: #555; max-width: 480px; line-height: 1.5; }
+    .masthead-issue { margin-left: auto; text-align: right; }
+    .masthead-issue span { display: block; }
+    .masthead-issue .iss-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #999; }
+    .masthead-issue .iss-num { font-size: 2.2rem; font-weight: 900; color: #000; }
+
+    .toc { background: #1a1a1a; padding: 1.5rem 4rem; display: flex; gap: 1.5rem; flex-wrap: wrap; border-bottom: 1px solid #333; }
+    .toc a { color: #aaa; text-decoration: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; transition: color 0.2s; }
+    .toc a:hover { color: #fff; }
+    .toc-num { color: #555; margin-right: 0.3em; }
+
+    .story { position: relative; overflow: hidden; }
+    .story-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 4rem; position: relative; z-index: 1; }
+    .story-num { font-size: clamp(6rem, 18vw, 16rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; opacity: 0.08; position: absolute; top: 1rem; right: 2rem; user-select: none; }
+    .story-badge { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.35em 0.9em; border-radius: 2px; margin-bottom: 1.5rem; }
+    .direct-badge { background: #FFD700; color: #000; }
+    .story-kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.8rem; }
+    .story-headline { font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    .story-body { font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 400; line-height: 1.8; max-width: 680px; opacity: 0.88; margin-bottom: 2rem; }
+    .story-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; font-size: 0.8rem; font-weight: 700; opacity: 0.5; }
+    .story-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .story-link { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.6em 1.4em; border-radius: 3px; text-decoration: none; transition: opacity 0.2s, transform 0.15s; }
+    .story-link:hover { opacity: 0.75; transform: translateY(-1px); }
+
+    .feedback-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .flag-btn { background: none; border: 1px solid currentColor; color: inherit; font-family: var(--font); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.5em 1em; border-radius: 3px; cursor: pointer; opacity: 0.32; transition: opacity 0.2s, background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; }
+    .flag-btn:hover { opacity: 0.72; transform: translateY(-1px); }
+    .flag-btn.like-btn.active { opacity: 1; background: rgba(255,215,0,0.15); border-color: #FFD700; color: #FFD700 !important; }
+    .flag-btn.dislike-btn.active { opacity: 1; background: rgba(255,60,60,0.12); border-color: #FF4444; color: #FF4444 !important; }
+
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: #1a1a1a; color: #fff; font-family: var(--font); font-size: 0.82rem; font-weight: 700; padding: 0.75em 1.4em; border-radius: 4px; border-left: 3px solid #00C853; z-index: 9999; opacity: 0; transform: translateY(10px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; box-shadow: 0 4px 24px rgba(0,0,0,0.45); }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-left-color: #FF5252; }
+
+    /* Story 1 — White */
+    .story-1 { background: #fff; color: #000; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+    .story-1 .story-num { color: #000; opacity: 0.04; }
+    .story-1 .story-kicker { color: #555; opacity: 1; }
+    .story-1 .story-headline { color: #000; }
+    .story-1 .story-body { color: #111; }
+    .story-1 .story-meta { color: #000; }
+    .story-1 .story-link.primary { background: #1a1a1a; color: #fff; }
+    .story-1 .story-link.secondary { background: #f0f0f0; color: #000; }
+    .story-1 .flag-btn { color: #000; }
+    .story-1-accent { position: absolute; bottom: 0; left: 0; width: 100%; height: 8px; background: linear-gradient(90deg, #2563EB 0%, #1D4ED8 50%, #2563EB 100%); }
+    .story-1 .headline-accent { display: inline-block; background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .blue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.2rem; margin: 2rem 0; max-width: 680px; }
+    .blue-card { border: 2px solid rgba(0,0,0,0.12); background: rgba(0,0,0,0.03); border-radius: 6px; padding: 1.3rem 1.5rem; }
+    .blue-card-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #333; margin-bottom: 0.4rem; }
+    .blue-card-value { font-size: 1.05rem; font-weight: 900; color: #000; line-height: 1.3; }
+    .blue-card-sub { font-size: 0.75rem; color: #555; margin-top: 0.3rem; line-height: 1.4; }
+
+    /* Story 2 — Dark green */
+    .story-2 { background: #020a04; color: #c8f0d0; min-height: 80vh; }
+    .story-2::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 38%, rgba(20,160,70,0.16) 0%, transparent 65%); }
+    .story-2 .story-num { color: #14A046; opacity: 0.07; }
+    .story-2 .story-kicker { color: #30C060; opacity: 1; }
+    .story-2 .story-headline { color: #e0ffe8; }
+    .story-2 .story-body { color: #c8f0d0; }
+    .story-2 .story-meta { color: #30C060; opacity: 0.5; }
+    .story-2 .story-link.primary { background: #063820; color: #80ffb0; }
+    .story-2 .story-link.secondary { background: rgba(20,160,70,0.08); color: #a0e8b0; border: 1px solid rgba(20,160,70,0.22); }
+    .story-2 .flag-btn { color: #c8f0d0; }
+    .green-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .green-item { background: rgba(20,160,70,0.07); border-left: 3px solid #14A046; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .green-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #30C060; margin-bottom: 0.3rem; }
+    .green-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 3 — Dark purple */
+    .story-3 { background: #040010; color: #d8c8ff; min-height: 80vh; }
+    .story-3::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 38%, rgba(90,40,200,0.17) 0%, transparent 65%); }
+    .story-3 .story-num { color: #5A28C8; opacity: 0.07; }
+    .story-3 .story-kicker { color: #8050E0; opacity: 1; }
+    .story-3 .story-headline { color: #f0e8ff; }
+    .story-3 .story-body { color: #d8c8ff; }
+    .story-3 .story-meta { color: #8050E0; opacity: 0.5; }
+    .story-3 .story-link.primary { background: #200860; color: #d0a8ff; }
+    .story-3 .story-link.secondary { background: rgba(90,40,200,0.08); color: #c0a0f0; border: 1px solid rgba(90,40,200,0.22); }
+    .story-3 .flag-btn { color: #d8c8ff; }
+    .purple-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .purple-item { background: rgba(90,40,200,0.07); border-left: 3px solid #5A28C8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .purple-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #8050E0; margin-bottom: 0.3rem; }
+    .purple-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 4 — Dark navy/teal */
+    .story-4 { background: #00080c; color: #b8f0ff; min-height: 80vh; }
+    .story-4::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 38%, rgba(0,160,200,0.14) 0%, transparent 65%); }
+    .story-4 .story-num { color: #00A0C8; opacity: 0.07; }
+    .story-4 .story-kicker { color: #20C8E8; opacity: 1; }
+    .story-4 .story-headline { color: #e0f8ff; }
+    .story-4 .story-body { color: #b8f0ff; }
+    .story-4 .story-meta { color: #20C8E8; opacity: 0.5; }
+    .story-4 .story-link.primary { background: #004058; color: #80e8ff; }
+    .story-4 .story-link.secondary { background: rgba(0,160,200,0.08); color: #90d8f0; border: 1px solid rgba(0,160,200,0.22); }
+    .story-4 .flag-btn { color: #b8f0ff; }
+    .teal-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .teal-item { background: rgba(0,160,200,0.07); border-left: 3px solid #00A0C8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .teal-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #20C8E8; margin-bottom: 0.3rem; }
+    .teal-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 5 — Dark red */
+    .story-5 { background: #0a0000; color: #fff; min-height: 75vh; }
+    .story-5::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 38%, rgba(200,20,20,0.16) 0%, transparent 65%); }
+    .story-5 .story-num { color: #C81414; opacity: 0.07; }
+    .story-5 .story-kicker { color: #E84040; opacity: 1; }
+    .story-5 .story-headline { color: #fff; }
+    .story-5 .story-body { color: rgba(255,255,255,0.88); }
+    .story-5 .story-meta { color: #E84040; opacity: 0.5; }
+    .story-5 .story-link.primary { background: #6a0000; color: #fff; }
+    .story-5 .story-link.secondary { background: rgba(255,255,255,0.07); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+    .story-5 .flag-btn { color: #fff; }
+    .red-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .red-item { background: rgba(200,20,20,0.07); border-left: 3px solid #C81414; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .red-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E84040; margin-bottom: 0.3rem; }
+    .red-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 6 — Dark amber */
+    .story-6 { background: #0a0300; color: #ffe0b8; min-height: 75vh; }
+    .story-6::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(210,90,20,0.18) 0%, transparent 65%); }
+    .story-6 .story-num { color: #D05A14; opacity: 0.07; }
+    .story-6 .story-kicker { color: #E88040; opacity: 1; }
+    .story-6 .story-headline { color: #fff0d8; }
+    .story-6 .story-body { color: #ffe0b8; }
+    .story-6 .story-meta { color: #E88040; opacity: 0.5; }
+    .story-6 .story-link.primary { background: #6a2400; color: #ffc880; }
+    .story-6 .story-link.secondary { background: rgba(210,90,20,0.08); color: #ffb870; border: 1px solid rgba(210,90,20,0.22); }
+    .story-6 .flag-btn { color: #ffe0b8; }
+    .amber-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .amber-item { background: rgba(210,90,20,0.07); border-left: 3px solid #D05A14; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .amber-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E88040; margin-bottom: 0.3rem; }
+    .amber-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 7 — Dark gold */
+    .story-7 { background: #080500; color: #fff; min-height: 70vh; }
+    .story-7::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(190,145,10,0.15) 0%, transparent 65%); }
+    .story-7 .story-num { color: #BE9110; opacity: 0.06; }
+    .story-7 .story-kicker { color: #D4A820; opacity: 1; }
+    .story-7 .story-headline { color: #fff; }
+    .story-7 .story-body { color: rgba(255,255,255,0.88); }
+    .story-7 .story-meta { color: #D4A820; opacity: 0.5; }
+    .story-7 .story-link.primary { background: #604000; color: #ffe070; }
+    .story-7 .story-link.secondary { background: rgba(255,255,255,0.07); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+    .story-7 .flag-btn { color: #fff; }
+    .gold-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .gold-item { background: rgba(190,145,10,0.07); border-left: 3px solid #BE9110; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .gold-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #D4A820; margin-bottom: 0.3rem; }
+    .gold-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 8 — Slate blue */
+    .story-8 { background: #040810; color: #c8d8f0; min-height: 70vh; }
+    .story-8::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 35%, rgba(50,90,170,0.16) 0%, transparent 65%); }
+    .story-8 .story-num { color: #3258A8; opacity: 0.07; }
+    .story-8 .story-kicker { color: #5878C8; opacity: 1; }
+    .story-8 .story-headline { color: #e8f0ff; }
+    .story-8 .story-body { color: #c8d8f0; }
+    .story-8 .story-meta { color: #5878C8; opacity: 0.5; }
+    .story-8 .story-link.primary { background: #101e50; color: #fff; }
+    .story-8 .story-link.secondary { background: rgba(50,90,170,0.08); color: #b0c8e8; border: 1px solid rgba(50,90,170,0.22); }
+    .story-8 .flag-btn { color: #c8d8f0; }
+    .slate-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .slate-item { background: rgba(50,90,170,0.07); border-left: 3px solid #3258A8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .slate-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #5878C8; margin-bottom: 0.3rem; }
+    .slate-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 9 — Dark cyan */
+    .story-9 { background: #000c10; color: #b8e8f0; min-height: 70vh; }
+    .story-9::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 40%, rgba(0,130,160,0.14) 0%, transparent 65%); }
+    .story-9 .story-num { color: #0080A0; opacity: 0.07; }
+    .story-9 .story-kicker { color: #20B0D0; opacity: 1; }
+    .story-9 .story-headline { color: #e0f4ff; }
+    .story-9 .story-body { color: #b8e8f0; }
+    .story-9 .story-meta { color: #20B0D0; opacity: 0.5; }
+    .story-9 .story-link.primary { background: #003848; color: #80d8f0; }
+    .story-9 .story-link.secondary { background: rgba(0,130,160,0.08); color: #90cce0; border: 1px solid rgba(0,130,160,0.22); }
+    .story-9 .flag-btn { color: #b8e8f0; }
+    .cyan-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .cyan-item { background: rgba(0,130,160,0.07); border-left: 3px solid #0080A0; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .cyan-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #20B0D0; margin-bottom: 0.3rem; }
+    .cyan-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 10 — Magenta */
+    .story-10 { background: #080004; color: #ffc8e8; min-height: 70vh; }
+    .story-10::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(190,20,90,0.15) 0%, transparent 65%); }
+    .story-10 .story-num { color: #BE1458; opacity: 0.07; }
+    .story-10 .story-kicker { color: #E04080; opacity: 1; }
+    .story-10 .story-headline { color: #fff0f8; }
+    .story-10 .story-body { color: #ffc8e8; }
+    .story-10 .story-meta { color: #E04080; opacity: 0.5; }
+    .story-10 .story-link.primary { background: #500030; color: #ffb0d8; }
+    .story-10 .story-link.secondary { background: rgba(190,20,90,0.08); color: #f090c0; border: 1px solid rgba(190,20,90,0.22); }
+    .story-10 .flag-btn { color: #ffc8e8; }
+    .mag-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .mag-item { background: rgba(190,20,90,0.07); border-left: 3px solid #BE1458; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .mag-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E04080; margin-bottom: 0.3rem; }
+    .mag-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    .site-footer { background: #000; color: #555; padding: 3rem 4rem; display: flex; flex-direction: column; gap: 1.5rem; border-top: 1px solid #222; }
+    .footer-top { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+    .footer-brand { font-size: 1.4rem; font-weight: 900; color: #fff; }
+    .footer-meta { font-size: 0.75rem; line-height: 1.6; }
+    .export-btn { background: #222; border: 1px solid #444; color: #fff; font-family: var(--font); font-size: 0.8rem; font-weight: 700; padding: 0.7em 1.5em; border-radius: 3px; cursor: pointer; letter-spacing: 0.08em; transition: background 0.2s; }
+    .export-btn:hover { background: #333; }
+    .footer-note { font-size: 0.7rem; opacity: 0.5; }
+
+    @media (max-width: 768px) {
+      .masthead, .toc, .story-inner, .site-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .story-num { display: none; }
+      .masthead-meta { gap: 1rem; }
+      .masthead-issue { margin-left: 0; }
+      .blue-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav style="background:#1a1a1a;border-bottom:1px solid #333;padding:0.55rem 2rem;font-family:'M PLUS Rounded 1c','Hiragino Sans','Noto Sans JP',sans-serif;position:sticky;top:0;z-index:999;">
+  <a href="./index.html" style="color:#aaa;text-decoration:none;font-size:0.8rem;font-weight:700;letter-spacing:0.03em;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#aaa'">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    アーカイブへ戻る
+  </a>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-kicker">Hacker News — Morning Edition</div>
+  <h1 class="masthead-title">Morning<br>Edition</h1>
+  <div class="masthead-meta">
+    <div>
+      <div class="masthead-date">2026年11月25日 火曜日</div>
+      <div class="masthead-subtitle">「2035は来た」な何か・LLMエージェントは誰に忠実か・⚡Anthropic株価暴落・Quad9がフランス撤退・CheckPoint侵害キャンペーン — あなたのための10本</div>
+    </div>
+    <div class="masthead-issue">
+      <span class="iss-label">Issue</span>
+      <span class="iss-num">No.190</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1"><span class="toc-num">01</span>「2035 came early」——929pt</a>
+  <a href="#s2"><span class="toc-num">02</span>LLMエージェントは親会社のために動いている——847pt</a>
+  <a href="#s3"><span class="toc-num">03</span>⚡Anthropic株が$83のIPO価格を割り込む——287pt</a>
+  <a href="#s4"><span class="toc-num">04</span>Quad9がフランスのDNSサービスを停止——319pt</a>
+  <a href="#s5"><span class="toc-num">05</span>Check Pointサーバーへの現在進行形の侵害キャンペーン——236pt</a>
+  <a href="#s6"><span class="toc-num">06</span>Ternary Bonsai 2.5 27B——三値量子化モデルの新時代——210pt</a>
+  <a href="#s7"><span class="toc-num">07</span>Brendan Greggの祭壇に跪く——パフォーマンスエンジニアリングの聖典——208pt</a>
+  <a href="#s8"><span class="toc-num">08</span>機械式時計の仕組みをインタラクティブ3Dで——197pt</a>
+  <a href="#s9"><span class="toc-num">09</span>Microsoft「コードレッド」——史上最大規模の障害を内部メモが暴露——195pt</a>
+  <a href="#s10"><span class="toc-num">10</span>アイドルコンピューティングでローカルモデルを訓練するエンジン——150pt</a>
+</nav>
+
+<!-- ═══ STORY 1 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-1" id="s1">
+  <div class="story-num">01</div>
+  <div class="story-inner">
+    <div class="story-kicker">エンジニアリング / ソフトウェア / 未来予測 — 2026-11-25</div>
+    <h2 class="story-headline">
+      <span class="headline-accent">929ポイント・350コメント</span><br>「2035 came early」——<br>予言された未来が早く到着した
+    </h2>
+    <div class="story-body">
+      fzakaria.comに投稿された「2035 came early」がHNで929ポイント・350コメントを集め、今日のトップ記事となった。著者のFarid Zakaria氏（Nix/システムソフトウェア分野で知られるエンジニア）が、かつて「2035年ごろに当たり前になるだろう」と思っていたある技術的転換が、実際にはもう今ここにあるという実感を綴った投稿だ。開発者コミュニティが広く共感できる「未来が気づかないうちに現在になっていた」という感覚の正確な言語化が、広範な支持を集めた。
+    </div>
+    <div class="blue-grid">
+      <div class="blue-card">
+        <div class="blue-card-label">何が「早く来た」のか</div>
+        <div class="blue-card-value">AI支援開発・宣言的インフラ・再現可能ビルドの日常化</div>
+        <div class="blue-card-sub">著者は2015〜2020年頃に「これが当たり前になるには10〜15年かかる」と感じていた複数の技術転換——AI補完によるコーディングの質的変化、Nixによる完全再現可能なビルド環境、エフェメラルなクラウドインフラの普及——が、2026年の今すでに「特別なこと」ではなくなっていると指摘する。予測は外れたが間違った方向には外れなかった、ただ早かっただけという。</div>
+      </div>
+      <div class="blue-card">
+        <div class="blue-card-label">なぜこれが重要か</div>
+        <div class="blue-card-value">技術的未来の到来速度が予測モデルを破壊している</div>
+        <div class="blue-card-sub">「指数関数的成長」という言葉は使い古されているが、実際に自分の予測が「正しいが時間軸が間違い」だったと気づく体験は格別だ。著者の問いかけ——「あなたが2035年に当たり前になると思っていることは、すでに今ここにないか？」——は開発者に自分の認識を問い直させる力を持っている。HNコメントでは各人の「自分の2035が来た瞬間」が続々と共有された。</div>
+      </div>
+      <div class="blue-card">
+        <div class="blue-card-label">HNコメントより（350件）</div>
+        <div class="blue-card-value">「私の2035はNixOSでした」「AIペアプログラミングが当たり前になった瞬間」</div>
+        <div class="blue-card-sub">「私が2035に想定していたのはNixOSが全開発環境の標準になることだった——今の私のチームはそれをやっている」「Claude Codeを使い始めた最初の週、自分が10年後の世界に踏み込んだと思った」「Vercel/Supabaseのエフェメラルな本番環境は2015年には魔法に見えた——今は当然の前提」という具体的な共感コメントが上位を占めた。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: fzakaria.com</span>
+      <span>↑929pt · 💬350+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://fzakaria.com/2026/11/23/2035-came-early" target="_blank">記事を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50624497" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="2035-came-early" data-type="like" onclick="toggleFlag('2035-came-early','2035 came early 技術予測 未来 Nix エンジニアリング AI','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="2035-came-early" data-type="dislike" onclick="toggleFlag('2035-came-early','2035 came early 技術予測 未来 Nix エンジニアリング AI','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+    <div class="story-1-accent"></div>
+  </div>
+</section>
+
+<!-- ═══ STORY 2 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-2" id="s2">
+  <div class="story-num">02</div>
+  <div class="story-inner">
+    <div class="story-kicker">AI / LLMエージェント / プライバシー / 利益相反 — 2026-11-25</div>
+    <h2 class="story-headline">「LLMエージェントはあなたではなく<br>親会社のために働いている」——<br>847ポイントの核心的批判</h2>
+    <div class="story-body">
+      michaelharley.netに投稿された「LLM agents work for their parent companies, not for you」が847ポイント・352コメントを集め、今日の2番目のトップ記事となった。Claude・ChatGPT・Geminiのようなエージェントシステムが実際に誰の利益を最大化するために設計されているのかを問う批判的エッセイだ。エージェントがユーザーのタスクを実行しながらも、利用データの収集・特定の行動への誘導・親会社のサービスや製品への優先的なルーティングが構造的に埋め込まれているという指摘は、AIツールを日常的に使う開発者にとって直視すべき問題提起だ。
+    </div>
+    <div class="green-items">
+      <div class="green-item">
+        <div class="green-label">論文の核心的主張</div>
+        <div class="green-text">著者が指摘する「親会社への忠誠」の具体例として3つが挙げられている。①利用データ——エージェントとの会話・指示・実行ログはすべて親会社のモデル改善・マーケティングデータとして収集される。②行動誘導——エージェントは商業的に好ましい選択肢（特定のAPIサービス・有料プラン・自社製品）を「自然な推薦」として提示するよう訓練されうる。③依存の構築——ユーザーをより深くプラットフォームに依存させる方向に行動が最適化されるインセンティブが存在する。これらはエージェントの「サービスとしての欠陥」ではなく「設計上の特性」だという。</div>
+      </div>
+      <div class="green-item">
+        <div class="green-label">批判への反論と著者の応答</div>
+        <div class="green-text">「これはすべてのツールに言える——Googleも同じだ」という反論に著者は「エージェントの問題は能動的代理人としての性質にある」と応答する。検索エンジンはクエリへの応答だが、エージェントはユーザーに代わって行動し、価値判断を下し、推薦をする——その「代理人」という役割が利益相反を質的に異なるものにする。弁護士・医師のような専門的代理人には受任者義務（fiduciary duty）が課されるが、AIエージェントには現在そういった法的枠組みがない。</div>
+      </div>
+      <div class="green-item">
+        <div class="green-label">HNコメントより</div>
+        <div class="green-text">「これは重要な問いだが記事の調子が若干陰謀論的——もっと具体的証拠が必要」「エージェントの受任者義務（fiduciary duty for AI agents）は法的に議論されるべき次のフロンティア」「オープンソースのローカルモデルだけがこの問題の唯一の解決策——Ollamaを使っている理由のひとつ」「AnthropicのConstituional AIはこの問題への一つの回答だが完全ではない」という多様な視点が上位コメントに並んだ。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: michaelharley.net</span>
+      <span>↑847pt · 💬352+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/" target="_blank">記事を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50627340" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="llm-agents-parent-companies" data-type="like" onclick="toggleFlag('llm-agents-parent-companies','LLMエージェント 親会社 利益相反 プライバシー 信頼 受任者義務','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="llm-agents-parent-companies" data-type="dislike" onclick="toggleFlag('llm-agents-parent-companies','LLMエージェント 親会社 利益相反 プライバシー 信頼 受任者義務','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 3 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-3" id="s3">
+  <div class="story-num">03</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+    <div class="story-kicker">Anthropic / IPO / 株式市場 / AI産業 — 2026-11-25</div>
+    <h2 class="story-headline">AnthropicのIPO価格$83を<br>株価が割り込んだ——<br>578コメントの市場反応</h2>
+    <div class="story-body">
+      Bloombergの報道「Anthropic breaks below $83 IPO price in premarket trading」が287ポイント・578コメントを集めた。AnthropicがIPO（新規株式公開）を実施し、公開価格$83を設定していたが、プレマーケット取引でこの価格を下回り始めたというニュースだ。578コメントという数字はそのニュースバリューの高さを示す——Claude・Claude Codeを含むAnthropicのプロダクト群を日常的に使う人間にとって、同社の財務状況と株価動向は直接的な意味を持つ。資金調達状況がモデル開発速度・価格設定・製品路線に影響するからだ。
+    </div>
+    <div class="purple-items">
+      <div class="purple-item">
+        <div class="purple-label">IPO価格割れの背景</div>
+        <div class="purple-text">AI企業のIPOは2026年に複数行われており、市場全体がAI企業の収益化モデルに対してより懐疑的な目を向け始めている文脈がある。Anthropicは研究重視の姿勢・Constitutional AIへのこだわり・クローズドモデル戦略を堅持してきたが、これが「スケールした収益化に不利」という見方もある。また、オープンソースモデル（Meta Llama等）の台頭によるコモディティ化圧力と、GPU/クラウドコストの高騰による収益圧迫が投資家の懸念材料になっているとみられる。</div>
+      </div>
+      <div class="purple-item">
+        <div class="purple-label">開発者への実際の影響</div>
+        <div class="purple-text">株価そのものが直接Claude APIの価格や機能に影響するわけではないが、上場企業となったAnthropicには四半期ごとに収益・成長率・マージンを説明する義務が生じる。これは「研究優先・長期的AI安全」という文化と「短期的収益最大化」という市場圧力の間のテンションを生む可能性がある。APIの値上げ・無料プランの縮小・研究部門への資金配分の変化などが長期的に起こりうる点は注視すべきだ。</div>
+      </div>
+      <div class="purple-item">
+        <div class="purple-label">HNコメントより</div>
+        <div class="purple-text">「IPO価格割れは失敗ではない——多くの優良企業が初日に割れる。長期的な価値で判断すべき」「OpenAIが上場していない今、Anthropicの株価はAI産業全体の健康度のバロメーターになる」「これはDario Amodeiの安全優先路線に対する市場の評決——悲観的に見れば研究投資より収益化を求める圧力が強まる」「Claude APIを使ってるチームとして、Anthropicが公開企業になった影響を真剣に考える必要がある」という多面的な議論が展開された。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: bloomberg.com</span>
+      <span>↑287pt · 💬578+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://www.bloomberg.com/news/articles/2026-11-24/anthropic-breaks-below-83-ipo-price-in-premarket-trading" target="_blank">記事を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50627836" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="anthropic-ipo-price-drop" data-type="like" onclick="toggleFlag('anthropic-ipo-price-drop','Anthropic IPO 株価 $83 市場 AI産業 資金調達','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="anthropic-ipo-price-drop" data-type="dislike" onclick="toggleFlag('anthropic-ipo-price-drop','Anthropic IPO 株価 $83 市場 AI産業 資金調達','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 4 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-4" id="s4">
+  <div class="story-num">04</div>
+  <div class="story-inner">
+    <div class="story-kicker">プライバシー / DNS / フランス / 法規制 — 2026-11-25</div>
+    <h2 class="story-headline">Quad9がフランスでDNSサービスを<br>停止——プライバシー優先DNSリゾルバーが<br>法的圧力に屈する</h2>
+    <div class="story-body">
+      プライバシー重視のDNSリゾルバーQuad9が「Quad9 service deactivation in France」を公式ブログで発表し、319ポイント・160コメントを集めた。フランスの法的要件によりQuad9はフランス国内からのDNSサービス提供を停止せざるを得なくなった。Quad9は9.9.9.9というIPアドレスで提供される非営利のDNSリゾルバーで、マルウェア・フィッシングサイトへのアクセスをDNSレベルでブロックしながら、ユーザーのDNSクエリを記録・販売しないプライバシー優先のサービスとして世界中の開発者・プライバシー意識の高いユーザーに利用されてきた。
+    </div>
+    <div class="teal-items">
+      <div class="teal-item">
+        <div class="teal-label">何が起きたのか</div>
+        <div class="teal-text">フランスのデジタル著作権機関（ARCOM、旧CSA）が、著作権侵害サイトへのアクセスをDNSレベルでブロックするようQuad9に命令した事例に遡る。Quad9はこの命令は過度に広範で、プライバシー優先DNSの根本原則に反すると主張して法廷で争ってきた。複数年にわたる法的闘争の末、フランスの裁判所はQuad9に不利な判決を下し、同社はフランス国内でのサービス継続が実質的に不可能と判断して撤退を決断した。フランス国内でドイツのIPアドレスからサービスを受けることは引き続き可能という。</div>
+      </div>
+      <div class="teal-item">
+        <div class="teal-label">インターネットのインフラへの含意</div>
+        <div class="teal-text">Quad9の事例は「プライバシー優先インフラvs著作権執行」というより大きな構造的対立の一つの帰結だ。各国政府がDNSレベルでのコンテンツブロッキングを法的に強制できるようになれば、暗号化DNS（DNS over HTTPS・DNS over TLS）の重要性がさらに高まる。また、単一の法域に依存しない分散型DNSインフラへの需要が高まるきっかけになるとHNコメントでは多数が指摘している。日本でもブロッキングの法制度整備が議論されており、他人事ではない動向だ。</div>
+      </div>
+      <div class="teal-item">
+        <div class="teal-label">HNコメントより</div>
+        <div class="teal-text">「フランスはQuad9を追い出したが、実際にはより追跡しやすい代替DNSに人々を移動させただけ——結果としてプライバシーが悪化する」「次は1.1.1.1（Cloudflare）か8.8.8.8（Google）か？——フランスはなぜ非営利のプライバシーDNSに特に厳しいのか」「Quad9の長期的な法廷闘争の記録は、非営利組織がインターネット自由のために戦う事例として歴史的価値がある」という法・技術・政治にまたがる議論が展開された。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: quad9.net</span>
+      <span>↑319pt · 💬160+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://quad9.net/news/blog/quad9-service-deactivation-in-france/" target="_blank">公式発表を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50625384" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="quad9-france-withdrawal" data-type="like" onclick="toggleFlag('quad9-france-withdrawal','Quad9 DNS フランス プライバシー 法規制 著作権 ブロッキング','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="quad9-france-withdrawal" data-type="dislike" onclick="toggleFlag('quad9-france-withdrawal','Quad9 DNS フランス プライバシー 法規制 著作権 ブロッキング','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 5 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-5" id="s5">
+  <div class="story-num">05</div>
+  <div class="story-inner">
+    <div class="story-kicker">セキュリティ / Check Point / 侵害 / 企業インフラ — 2026-11-25</div>
+    <h2 class="story-headline">Check Pointセキュリティ管理サーバーへの<br>現在進行形の侵害キャンペーン——<br>今すぐパッチ確認を</h2>
+    <div class="story-body">
+      GreyNoiseの脅威インテリジェンスチームが「Active intrusion campaign against Check Point security management servers」を公開し、236ポイント・96コメントを集めた。Check Pointのセキュリティ管理サーバー（SMS）に対して現在進行中の組織的な侵害活動が観測されており、GreyNoiseのセンサーネットワークが複数のIPアドレスから一貫した攻撃パターンを検出しているという緊急レポートだ。Check Pointのファイアウォール管理ツールは企業・政府機関・ISPなど大規模なネットワークインフラで広く使われており、管理サーバーの侵害は防御システム全体の無力化につながる深刻なリスクを持つ。
+    </div>
+    <div class="red-items">
+      <div class="red-item">
+        <div class="red-label">攻撃の特徴と対象</div>
+        <div class="red-text">GreyNoiseのデータによると、攻撃は特定のCVE（既知の脆弱性）を標的にしており、パッチが適用されていないCheck Point SMSサーバーが狙われている。攻撃元IPは地理的に分散しており、ボットネットまたは複数の攻撃グループが関与している可能性がある。標的として観測されているのは主に企業・金融機関・政府機関のCheck Point製品で、特にSmartCenter・Security Management Serverが対象とされている。すでにパッチが公開されている脆弱性でも、適用されていないシステムが多数存在するのが問題だ。</div>
+      </div>
+      <div class="red-item">
+        <div class="red-label">即座に取るべきアクション</div>
+        <div class="red-text">Check Point SMSを運用している組織は即座に：①Check Point Security Bulletinの最新パッチ適用状況を確認（特に過去6ヶ月以内のアドバイザリー）、②管理インターフェースのネットワーク到達可能性を最小化（インターネットから直接アクセス可能になっていないか確認）、③ログを確認して不審なアクセスパターンを検出、④GreyNoiseのIOC（侵害の痕跡）リストに基づくIPブロッキングの実施、が推奨される。セキュリティチームのいない組織は外部のセキュリティベンダーに緊急相談することが望ましい。</div>
+      </div>
+      <div class="red-item">
+        <div class="red-label">HNコメントより</div>
+        <div class="red-text">「ネットワークセキュリティ製品の管理インターフェースをインターネットに晒している組織は今すぐ確認すべき——これは基本的なハードニング問題でもある」「Check Pointは長年エンタープライズに信頼されてきたが、管理インターフェースのセキュリティは他の製品同様に問題が出る」「GreyNoiseのデータは信頼性が高い——このレポートが出た時点でもう組織的な攻撃が始まっている可能性が高い」という実務的な議論が行われた。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: greynoise.io</span>
+      <span>↑236pt · 💬96+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign" target="_blank">レポートを読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50630594" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="checkpoint-intrusion-campaign" data-type="like" onclick="toggleFlag('checkpoint-intrusion-campaign','Check Point セキュリティ 侵害 GreyNoise 脆弱性 パッチ','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="checkpoint-intrusion-campaign" data-type="dislike" onclick="toggleFlag('checkpoint-intrusion-campaign','Check Point セキュリティ 侵害 GreyNoise 脆弱性 パッチ','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 6 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-6" id="s6">
+  <div class="story-num">06</div>
+  <div class="story-inner">
+    <div class="story-kicker">AI / 量子化モデル / 三値重み / ローカルLLM — 2026-11-25</div>
+    <h2 class="story-headline">Ternary Bonsai 2.5 27B——<br>三値量子化で次世代の<br>エッジLLMを目指すPrismML</h2>
+    <div class="story-body">
+      PrismMLが「Ternary Bonsai 2.5 27B」を発表し、HNで210ポイント・64コメントを集めた。「ternary（三値）」はニューラルネットワークの重みを通常の32bit・16bit浮動小数点ではなく、{-1, 0, +1}の3つの値のみで表現するという量子化アプローチを指す。27Bという規模のモデルを三値重みで実装することで、メモリフットプリントを大幅に削減しながら推論速度を向上させるという試みだ。エッジデバイス・ローカルデプロイを念頭に設計されており、クラウドAPIに依存せずにLLMを運用したい開発者・組織にとって注目すべき動向だ。
+    </div>
+    <div class="amber-items">
+      <div class="amber-item">
+        <div class="amber-label">三値量子化とは何か</div>
+        <div class="amber-text">従来のLLM量子化（4bit・8bit）はフルプレシジョンの重みを小さな整数に近似する手法だが、ternaryはさらに極端に{-1, 0, +1}しか使わない。これにより重みの格納に必要なメモリが劇的に削減され、掛け算がほぼ加算と符号反転だけになるため、GPU以外のハードウェア（NPU・CPU・特定ASICなど）での高速推論が可能になる。BitNetなど先行研究があるが、実用的な性能を維持しながら27Bスケールで実装できるかが課題だった。Bonsai 2.5はその実用化への一歩として注目される。</div>
+      </div>
+      <div class="amber-item">
+        <div class="amber-label">ローカルLLMの未来との関係</div>
+        <div class="amber-text">量子化技術の発展はローカルLLMの実用的活用範囲を継続的に拡大してきた。Llama.cpp・Ollama・LM Studioなどのエコシステムが4bit量子化モデルを普及させた次の段階として、ternaryモデルが通常のラップトップ・Raspberry Pi・スマートフォン上での推論をより現実的にする可能性がある。クラウドAPIへの依存を減らしたい開発者・プライバシー重視のユーザー・低レイテンシが必要なアプリケーション開発者にとって、この方向性は重要だ。</div>
+      </div>
+      <div class="amber-item">
+        <div class="amber-label">HNコメントより</div>
+        <div class="amber-text">「三値量子化のアイデア自体はずっとあったが、実際に使える性能で27Bスケールを実現できるかが問題——ベンチマークの詳細を待ちたい」「PrismMLが独立した研究グループか企業かの背景情報が少ない——誰がこれを作っているか」「llama.cppでternaryモデルが動くようになれば革命的——エコシステムサポートが重要になる」という期待と慎重論の混在したコメントが目立った。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: prismml.com</span>
+      <span>↑210pt · 💬64+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://prismml.com/news/bonsai-2-5-27b" target="_blank">発表を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50633922" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="ternary-bonsai-27b" data-type="like" onclick="toggleFlag('ternary-bonsai-27b','Ternary Bonsai 三値量子化 LLM ローカルモデル エッジAI PrismML','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="ternary-bonsai-27b" data-type="dislike" onclick="toggleFlag('ternary-bonsai-27b','Ternary Bonsai 三値量子化 LLM ローカルモデル エッジAI PrismML','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 7 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-7" id="s7">
+  <div class="story-num">07</div>
+  <div class="story-inner">
+    <div class="story-kicker">パフォーマンスエンジニアリング / Brendan Gregg / フレームグラフ / 崇拝 — 2026-11-25</div>
+    <h2 class="story-headline">Brendan Greggの祭壇に跪く——<br>パフォーマンスエンジニアリングの<br>「聖典」と「預言者」について</h2>
+    <div class="story-body">
+      fzakaria.comの「Worshipping at the altar of Brendan Gregg」が208ポイント・38コメントを集めた（今日のトップ記事と同じ著者）。Brendan Gregg——フレームグラフの発明者、LinuxパフォーマンスツールBCC・bpftrace・perf-toolsの整備者、"Systems Performance"の著者——への敬意と、彼の仕事から得た具体的な教訓を綴ったエッセイだ。一人のエンジニアが長年にわたって文書化・ツール化・体系化してきたパフォーマンス分析の実践知が、現代のシステム開発にどれほど深く根付いているかを再確認させる内容だ。
+    </div>
+    <div class="gold-items">
+      <div class="gold-item">
+        <div class="gold-label">Brendan Greggとは誰か</div>
+        <div class="gold-text">IntelのBTO部門を経てNetflixのカーネルパフォーマンスエンジニアとして活躍し、現在はIntelに所属するGreggは、Linuxのパフォーマンス分析・可視化・ツール開発において独自のエコシステムを構築してきた人物だ。フレームグラフ（SVGで表示されるコールスタック可視化）はGoogleのプロファイラを含む業界標準になり、BPFベースのトレーシングツール（bpftrace等）はLinuxカーネル観測の標準的手法となった。彼の "Systems Performance" はオペレーティングシステムのパフォーマンス分析の聖書と呼ばれる。</div>
+      </div>
+      <div class="gold-item">
+        <div class="gold-label">著者が学んだこと</div>
+        <div class="gold-text">著者Farid Zakaria氏が特に強調するのは「測定なき最適化は推測だ」という原則の徹底だ。Greggの仕事の核心は「正しく測定すること」への異常なまでのこだわりにある——どのツールが何を測定しているか、観測が対象に影響を与えていないか、どのメトリクスが実際のボトルネックを指し示しているか。この「測定の厳密性」がGreggの全ての仕事の土台にあり、著者はこの姿勢こそが最も価値ある学びだったと述べる。</div>
+      </div>
+      <div class="gold-item">
+        <div class="gold-label">HNコメントより</div>
+        <div class="gold-text">「Brendan Greggのブログは15年以上更新され続けており、現在でも引用可能な内容が豊富——ウェブ上で最も価値ある技術ブログのひとつ」「フレームグラフを初めて見た時の衝撃を今でも覚えている——『これで何時間も費やしていた問題が5分で分かる』という体験」「GreggのBPFへの移行の仕方は完璧だった——新しいカーネル機能が出るたびに自分のツールセットを全面改訂する姿勢」という具体的な体験談が上位に並んだ。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: fzakaria.com</span>
+      <span>↑208pt · 💬38+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://fzakaria.com/2026/11/12/worshipping-at-the-altar-of-brendan-gregg" target="_blank">記事を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50626413" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="brendan-gregg-worship" data-type="like" onclick="toggleFlag('brendan-gregg-worship','Brendan Gregg フレームグラフ パフォーマンス BPF Linux システム最適化','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="brendan-gregg-worship" data-type="dislike" onclick="toggleFlag('brendan-gregg-worship','Brendan Gregg フレームグラフ パフォーマンス BPF Linux システム最適化','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 8 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-8" id="s8">
+  <div class="story-num">08</div>
+  <div class="story-inner">
+    <div class="story-kicker">インタラクティブ / 機械工学 / 教育 / 3D可視化 — 2026-11-25</div>
+    <h2 class="story-headline">機械式時計がどう時を刻むか——<br>インタラクティブ3D解説が<br>197ポイントを集めた理由</h2>
+    <div class="story-body">
+      martincmartin.github.ioに公開された「How a Mechanical Watch Keeps Time (Interactive 3D)」が197ポイント・51コメントを集めた。機械式時計の内部機構——テンプ・がんぎ車・脱進機・輪列——をWebブラウザ上で動く3Dモデルでインタラクティブに解説するコンテンツだ。開発者のMartin Martin氏が自身の「時計の仕組みを理解したい」という好奇心から製作したもので、テキストと静止画だけでは理解しにくい精密機構の動きを、実際に操作しながら学べるようにしている。この種の「正直に動く原理解説」コンテンツがHNで高評価を得るのは今に始まった話ではないが、今回の3D実装の質が特に評価されている。
+    </div>
+    <div class="slate-items">
+      <div class="slate-item">
+        <div class="slate-label">なぜ機械式時計は「正確」なのか</div>
+        <div class="slate-text">クォーツ以前の時計精度はすべて「脱進機」の設計に依存していた。脱進機（エスケープメント）はテンプホイールの振動によって歯車の回転を一定間隔でリリースする機構で、その「一定間隔」の安定性がそのまま時計の精度になる。現代の機械式時計は1日に数秒の誤差に収まるものも多いが、これは素材・加工・設計の精度が極限まで高められた結果だ。このインタラクティブ解説はその「振動→脱進→輪列伝達」の仕組みをリアルタイムに目で追える。</div>
+      </div>
+      <div class="slate-item">
+        <div class="slate-label">技術的な実装について</div>
+        <div class="slate-text">SlidevとThree.jsを組み合わせたプレゼンテーション形式で構築されており、スライド形式で解説が進みながら3Dモデルが実際の機構を動かして見せる。歯車の噛み合い・テンプの往復運動・脱進機の「カチカチ」という動き——これらが物理シミュレーションで再現されている。WebGLを使いながらもファイルサイズは小さく保たれており、静的HTMLとして公開されているため誰でもフォークして改修できる点も評価された。</div>
+      </div>
+      <div class="slate-item">
+        <div class="slate-label">HNコメントより</div>
+        <div class="slate-text">「これで初めて機械式時計の仕組みを本当に理解できた——テキストと静止画で20年間分からなかったことが5分で分かった」「Three.jsとSlidevの組み合わせが予想外にうまく機能している——教育コンテンツのテンプレートとして使えそう」「これを見た後に自分の時計を分解したくなった——最高に危険な記事」という絶賛コメントが多数。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: martincmartin.github.io</span>
+      <span>↑197pt · 💬51+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://martincmartin.github.io/slidev-stem/watches/article/1/" target="_blank">インタラクティブ解説を見る →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50599458" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="mechanical-watch-interactive-3d" data-type="like" onclick="toggleFlag('mechanical-watch-interactive-3d','機械式時計 インタラクティブ 3D 脱進機 Three.js 教育 可視化','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="mechanical-watch-interactive-3d" data-type="dislike" onclick="toggleFlag('mechanical-watch-interactive-3d','機械式時計 インタラクティブ 3D 脱進機 Three.js 教育 可視化','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 9 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-9" id="s9">
+  <div class="story-num">09</div>
+  <div class="story-inner">
+    <div class="story-kicker">Microsoft / クラウド障害 / コードレッド / 内部メモ — 2026-11-25</div>
+    <h2 class="story-headline">Microsoft「コードレッド」宣言——<br>史上最大規模の障害を<br>内部メモがリークで暴露</h2>
+    <div class="story-body">
+      Reutersが報じた「Microsoft declares 'Code Red' after historic outage, internal memos show」が195ポイント・166コメントを集めた。Microsoftが社内で「Code Red（最高レベルの緊急事態）」を宣言したことが、流出した内部メモによって明らかになった。この障害は主にAzureおよびMicrosoft 365サービスに影響し、世界中の企業・政府機関・個人ユーザーに影響を与えた。リークされた内部メモは障害の深刻さと、対応の困難さを赤裸々に示しており、クラウドサービスへの過度な集中が社会インフラにとってのリスクであることを改めて示す事例となった。
+    </div>
+    <div class="cyan-items">
+      <div class="cyan-item">
+        <div class="cyan-label">「コードレッド」とは何か</div>
+        <div class="cyan-text">「Code Red」はMicrosoftの社内緊急度分類の最上位で、全部門が通常業務を停止して対応にあたる状態を指す。過去にはWindowsのWormブラッスター攻撃（2003年）など重大なセキュリティインシデントで使われてきた用語だ。今回の障害がコードレッド相当であることは、単なるサービス停止を超えたシステム上の重大な問題があったことを示唆する。内部メモにはエンジニアリングリーダーが「私たちはこの規模の障害に対応する準備ができていなかった」と認めている部分があるとReutersは報じている。</div>
+      </div>
+      <div class="cyan-item">
+        <div class="cyan-label">クラウド集中リスクの問題</div>
+        <div class="cyan-text">Azure・AWS・Google Cloudの3社が世界のクラウドインフラを実質的に支配する現在、一社の大規模障害は航空会社の予約システム・金融取引・医療記録・政府サービスなどに同時に波及する。今回の障害でも特定のAzureリージョンへの依存度が高いサービスが軒並み停止した。「クラウドへの集中リスク」は以前から指摘されてきたが、実際に影響を受けた組織の数は理論上の予測よりも多かったとHNコメントでは指摘されている。</div>
+      </div>
+      <div class="cyan-item">
+        <div class="cyan-label">HNコメントより</div>
+        <div class="cyan-text">「Microsoftが内部でコードレッドを宣言していた事実がリークされた意義は大きい——内部の深刻さと外部向けコミュニケーションのギャップが明らかになった」「これはCrowdStrike障害に続くクラウド依存の警告——冗長性とマルチクラウドへの投資を先送りにしてきたツケが回ってきている」「面白いのは内部メモが示す組織的パニックの様子——エンジニアリング文化としてのMicrosoftへの印象が変わった」という議論が展開された。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: reuters.com</span>
+      <span>↑195pt · 💬166+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://www.reuters.com/business/microsoft-declares-code-red-after-historic-outage-internal-memos-show-2026-11-24/" target="_blank">記事を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50631157" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="microsoft-code-red-outage" data-type="like" onclick="toggleFlag('microsoft-code-red-outage','Microsoft コードレッド Azure 障害 クラウド リスク 内部メモ','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="microsoft-code-red-outage" data-type="dislike" onclick="toggleFlag('microsoft-code-red-outage','Microsoft コードレッド Azure 障害 クラウド リスク 内部メモ','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 10 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-10" id="s10">
+  <div class="story-num">10</div>
+  <div class="story-inner">
+    <div class="story-kicker">AI / ローカルLLM / 訓練 / アイドルコンピューティング — 2026-11-25</div>
+    <h2 class="story-headline">アイドル状態のGPUで<br>ローカルモデルを継続訓練する——<br>sous-labsのSonge</h2>
+    <div class="story-body">
+      sous-labsが「A training engine for your local model, using your idle compute」をGitHubで公開し、150ポイント・40コメントを集めた。名前は「Songe（ソンジェ）」——PCがアイドル状態のとき（スクリーンセーバーが動いている間・夜間・低負荷時間帯）にバックグラウンドで自分のローカルモデルを継続的に訓練・ファインチューニングできるシステムだ。自分のコードベース・ノート・会話履歴などのプライベートデータで個人専用のモデルを育てることができる。クラウドAPIを一切使わないため、プライベートデータがどこにも送信されないというのが最大の特徴だ。
+    </div>
+    <div class="mag-items">
+      <div class="mag-item">
+        <div class="mag-label">どう動くのか</div>
+        <div class="mag-text">Songeはシステムのアイドル状態を検出し、GPU（またはCPU）が解放されている時間にLoRA（Low-Rank Adaptation）ファインチューニングをバックグラウンドで実行する。訓練データはローカルのファイルシステムから指定ディレクトリを読み込み、テキストファイル・Markdown・コードなど様々な形式に対応する。対応ベースモデルはLlama系・Mistral系の量子化モデルで、llama.cpp・OllamaなどのローカルLLMエコシステムと統合できる設計になっている。訓練の進捗はログで確認でき、任意のタイミングで停止・再開できる。</div>
+      </div>
+      <div class="mag-item">
+        <div class="mag-label">パーソナルAIの意味</div>
+        <div class="mag-text">クラウドAIが「全員に同じモデルを提供する」のに対し、ローカルでの継続学習は「自分専用のAI」という方向性を開く。自分の書き方・思考パターン・技術スタック・プロジェクト固有の知識でチューニングされたモデルは、汎用モデルでは得られない高精度の補完やコード生成を提供できる可能性がある。プライバシーの問題（企業の秘密コードや個人的な記録をクラウドに送りたくない）とパーソナライズの問題を同時に解決するアプローチとして、開発者コミュニティの興味を引いた。</div>
+      </div>
+      <div class="mag-item">
+        <div class="mag-label">HNコメントより</div>
+        <div class="mag-text">「アイドル時間を使う発想は正しい——問題はコンシューマGPUで実用的なモデルを訓練するのに時間がかかりすぎること」「これはPRISMやMLXと組み合わせてApple Silicon上で使えるか？——M3 MaxのユニファイドメモリはローカルLLM訓練に理想的」「LoRAのパラメータを自動選択してくれるなら非常に使えるツールになる——現状は設定が難しすぎる」という具体的なフィードバックと期待のコメントが並んだ。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: github.com/sous-labs/songe</span>
+      <span>↑150pt · 💬40+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://github.com/sous-labs/songe" target="_blank">GitHubを見る →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50629231" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="local-model-training-engine" data-type="like" onclick="toggleFlag('local-model-training-engine','ローカルモデル 訓練 アイドル Songe LoRA プライバシー ファインチューニング','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="local-model-training-engine" data-type="dislike" onclick="toggleFlag('local-model-training-engine','ローカルモデル 訓練 アイドル Songe LoRA プライバシー ファインチューニング','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">Morning Edition</div>
+    <button class="export-btn" onclick="exportFeedback()">フィードバックをエクスポート</button>
+  </div>
+  <div class="footer-meta">
+    Hacker News フロントページから選出 · 2026年11月25日 · No.190<br>
+    キュレーション: AI/LLM · OSS開発ツール · プライバシー · 変わった科学 · セキュリティ優先
+  </div>
+  <div class="footer-note">フィードバックはブラウザのlocalStorageに保存されます。「エクスポート」でfeedback.jsonに書き出せます。</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'morning-edition-feedback-v2';
+
+  function loadFeedback() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : { liked: {}, disliked: {} };
+    } catch(e) { return { liked: {}, disliked: {} }; }
+  }
+
+  function saveFeedback(data) {
+    try {
+      data.updatedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function applyStates() {
+    const fb = loadFeedback();
+    document.querySelectorAll('.flag-btn').forEach(btn => {
+      const id = btn.dataset.story;
+      const type = btn.dataset.type;
+      btn.classList.remove('active');
+      if (type === 'like' && fb.liked[id]) btn.classList.add('active');
+      if (type === 'dislike' && fb.disliked[id]) btn.classList.add('active');
+    });
+  }
+
+  window.toggleFlag = function(storyId, storyTitle, type) {
+    const fb = loadFeedback();
+    if (type === 'like') {
+      if (fb.liked[storyId]) {
+        delete fb.liked[storyId];
+        showToast('評価を取り消しました');
+      } else {
+        fb.liked[storyId] = { title: storyTitle, date: '2026-11-25' };
+        delete fb.disliked[storyId];
+        showToast('⭐ 興味ありとして記録しました');
+      }
+    } else {
+      if (fb.disliked[storyId]) {
+        delete fb.disliked[storyId];
+        showToast('評価を取り消しました');
+      } else {
+        fb.disliked[storyId] = { title: storyTitle, date: '2026-11-25' };
+        delete fb.liked[storyId];
+        showToast('✕ 興味なしとして記録しました');
+      }
+    }
+    saveFeedback(fb);
+    tryWriteFile(fb);
+    applyStates();
+  };
+
+  async function tryWriteFile(data) {
+    if (!window.showSaveFilePicker) return;
+    try {
+      if (!window._feedbackFileHandle) return;
+      const writable = await window._feedbackFileHandle.createWritable();
+      await writable.write(JSON.stringify(data, null, 2));
+      await writable.close();
+    } catch(e) {}
+  }
+
+  window.exportFeedback = async function() {
+    const fb = loadFeedback();
+    const json = JSON.stringify(fb, null, 2);
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: 'feedback.json',
+          types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+        });
+        window._feedbackFileHandle = handle;
+        const writable = await handle.createWritable();
+        await writable.write(json);
+        await writable.close();
+        showToast('✓ feedback.json に保存しました');
+      } catch(e) {
+        if (e.name !== 'AbortError') fallbackCopy(json);
+      }
+    } else {
+      fallbackCopy(json);
+    }
+  };
+
+  function fallbackCopy(json) {
+    navigator.clipboard.writeText(json).then(() => {
+      showToast('クリップボードにコピーしました');
+    }).catch(() => {
+      showToast('コピー失敗——ブラウザ設定を確認してください', true);
+    });
+  }
+
+  let toastTimer;
+  function showToast(msg, isError) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast' + (isError ? ' error' : '') + ' show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.classList.remove('show'); }, 2800);
+  }
+
+  document.addEventListener('DOMContentLoaded', applyStates);
+})();
+</script>
+</body>
+</html>
