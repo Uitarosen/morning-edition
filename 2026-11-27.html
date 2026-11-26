@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Edition — 2026年11月27日</title>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --font: 'M PLUS Rounded 1c', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: #111; color: #fff; overflow-x: hidden; }
+
+    .masthead { background: #fff; color: #000; padding: 3rem 4rem 2.5rem; border-bottom: 6px solid #000; position: relative; overflow: hidden; }
+    .masthead::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, #000 0, #000 12px, transparent 12px, transparent 20px); }
+    .masthead-kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #777; margin-bottom: 0.6rem; }
+    .masthead-title { font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 900; line-height: 0.88; letter-spacing: -0.04em; margin-bottom: 1.8rem; }
+    .masthead-meta { display: flex; gap: 3rem; align-items: baseline; flex-wrap: wrap; }
+    .masthead-date { font-size: 1.5rem; font-weight: 700; }
+    .masthead-subtitle { font-size: 1rem; font-weight: 400; color: #555; max-width: 480px; line-height: 1.5; }
+    .masthead-issue { margin-left: auto; text-align: right; }
+    .masthead-issue span { display: block; }
+    .masthead-issue .iss-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #999; }
+    .masthead-issue .iss-num { font-size: 2.2rem; font-weight: 900; color: #000; }
+
+    .toc { background: #1a1a1a; padding: 1.5rem 4rem; display: flex; gap: 1.5rem; flex-wrap: wrap; border-bottom: 1px solid #333; }
+    .toc a { color: #aaa; text-decoration: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; transition: color 0.2s; }
+    .toc a:hover { color: #fff; }
+    .toc-num { color: #555; margin-right: 0.3em; }
+
+    .story { position: relative; overflow: hidden; }
+    .story-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 4rem; position: relative; z-index: 1; }
+    .story-num { font-size: clamp(6rem, 18vw, 16rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; opacity: 0.08; position: absolute; top: 1rem; right: 2rem; user-select: none; }
+    .story-badge { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.35em 0.9em; border-radius: 2px; margin-bottom: 1.5rem; }
+    .direct-badge { background: #FFD700; color: #000; }
+    .story-kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.8rem; }
+    .story-headline { font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    .story-body { font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 400; line-height: 1.8; max-width: 680px; opacity: 0.88; margin-bottom: 2rem; }
+    .story-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; font-size: 0.8rem; font-weight: 700; opacity: 0.5; }
+    .story-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .story-link { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.6em 1.4em; border-radius: 3px; text-decoration: none; transition: opacity 0.2s, transform 0.15s; }
+    .story-link:hover { opacity: 0.75; transform: translateY(-1px); }
+
+    .feedback-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .flag-btn { background: none; border: 1px solid currentColor; color: inherit; font-family: var(--font); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.5em 1em; border-radius: 3px; cursor: pointer; opacity: 0.32; transition: opacity 0.2s, background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; }
+    .flag-btn:hover { opacity: 0.72; transform: translateY(-1px); }
+    .flag-btn.like-btn.active { opacity: 1; background: rgba(255,215,0,0.15); border-color: #FFD700; color: #FFD700 !important; }
+    .flag-btn.dislike-btn.active { opacity: 1; background: rgba(255,60,60,0.12); border-color: #FF4444; color: #FF4444 !important; }
+
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: #1a1a1a; color: #fff; font-family: var(--font); font-size: 0.82rem; font-weight: 700; padding: 0.75em 1.4em; border-radius: 4px; border-left: 3px solid #00C853; z-index: 9999; opacity: 0; transform: translateY(10px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; box-shadow: 0 4px 24px rgba(0,0,0,0.45); }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-left-color: #FF5252; }
+
+    /* Story 1 — White */
+    .story-1 { background: #fff; color: #000; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+    .story-1 .story-num { color: #000; opacity: 0.04; }
+    .story-1 .story-kicker { color: #555; opacity: 1; }
+    .story-1 .story-headline { color: #000; }
+    .story-1 .story-body { color: #111; }
+    .story-1 .story-meta { color: #000; }
+    .story-1 .story-link.primary { background: #1a1a1a; color: #fff; }
+    .story-1 .story-link.secondary { background: #f0f0f0; color: #000; }
+    .story-1 .flag-btn { color: #000; }
+    .story-1-accent { position: absolute; bottom: 0; left: 0; width: 100%; height: 8px; background: linear-gradient(90deg, #DC2626 0%, #991B1B 50%, #DC2626 100%); }
+    .story-1 .headline-accent { display: inline-block; background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .blue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.2rem; margin: 2rem 0; max-width: 680px; }
+    .blue-card { border: 2px solid rgba(0,0,0,0.12); background: rgba(0,0,0,0.03); border-radius: 6px; padding: 1.3rem 1.5rem; }
+    .blue-card-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #333; margin-bottom: 0.4rem; }
+    .blue-card-value { font-size: 1.05rem; font-weight: 900; color: #000; line-height: 1.3; }
+    .blue-card-sub { font-size: 0.75rem; color: #555; margin-top: 0.3rem; line-height: 1.4; }
+
+    /* Story 2 — Dark green */
+    .story-2 { background: #020a04; color: #c8f0d0; min-height: 80vh; }
+    .story-2::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 38%, rgba(20,160,70,0.16) 0%, transparent 65%); }
+    .story-2 .story-num { color: #14A046; opacity: 0.07; }
+    .story-2 .story-kicker { color: #30C060; opacity: 1; }
+    .story-2 .story-headline { color: #e0ffe8; }
+    .story-2 .story-body { color: #c8f0d0; }
+    .story-2 .story-meta { color: #30C060; opacity: 0.5; }
+    .story-2 .story-link.primary { background: #063820; color: #80ffb0; }
+    .story-2 .story-link.secondary { background: rgba(20,160,70,0.08); color: #a0e8b0; border: 1px solid rgba(20,160,70,0.22); }
+    .story-2 .flag-btn { color: #c8f0d0; }
+    .green-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .green-item { background: rgba(20,160,70,0.07); border-left: 3px solid #14A046; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .green-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #30C060; margin-bottom: 0.3rem; }
+    .green-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 3 — Dark purple */
+    .story-3 { background: #040010; color: #d8c8ff; min-height: 80vh; }
+    .story-3::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 38%, rgba(90,40,200,0.17) 0%, transparent 65%); }
+    .story-3 .story-num { color: #5A28C8; opacity: 0.07; }
+    .story-3 .story-kicker { color: #8050E0; opacity: 1; }
+    .story-3 .story-headline { color: #f0e8ff; }
+    .story-3 .story-body { color: #d8c8ff; }
+    .story-3 .story-meta { color: #8050E0; opacity: 0.5; }
+    .story-3 .story-link.primary { background: #200860; color: #d0a8ff; }
+    .story-3 .story-link.secondary { background: rgba(90,40,200,0.08); color: #c0a0f0; border: 1px solid rgba(90,40,200,0.22); }
+    .story-3 .flag-btn { color: #d8c8ff; }
+    .purple-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .purple-item { background: rgba(90,40,200,0.07); border-left: 3px solid #5A28C8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .purple-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #8050E0; margin-bottom: 0.3rem; }
+    .purple-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 4 — Dark navy/teal */
+    .story-4 { background: #00080c; color: #b8f0ff; min-height: 80vh; }
+    .story-4::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 38%, rgba(0,160,200,0.14) 0%, transparent 65%); }
+    .story-4 .story-num { color: #00A0C8; opacity: 0.07; }
+    .story-4 .story-kicker { color: #20C8E8; opacity: 1; }
+    .story-4 .story-headline { color: #e0f8ff; }
+    .story-4 .story-body { color: #b8f0ff; }
+    .story-4 .story-meta { color: #20C8E8; opacity: 0.5; }
+    .story-4 .story-link.primary { background: #004058; color: #80e8ff; }
+    .story-4 .story-link.secondary { background: rgba(0,160,200,0.08); color: #90d8f0; border: 1px solid rgba(0,160,200,0.22); }
+    .story-4 .flag-btn { color: #b8f0ff; }
+    .teal-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .teal-item { background: rgba(0,160,200,0.07); border-left: 3px solid #00A0C8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .teal-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #20C8E8; margin-bottom: 0.3rem; }
+    .teal-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 5 — Dark red */
+    .story-5 { background: #0a0000; color: #fff; min-height: 75vh; }
+    .story-5::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 38%, rgba(200,20,20,0.16) 0%, transparent 65%); }
+    .story-5 .story-num { color: #C81414; opacity: 0.07; }
+    .story-5 .story-kicker { color: #E84040; opacity: 1; }
+    .story-5 .story-headline { color: #fff; }
+    .story-5 .story-body { color: rgba(255,255,255,0.88); }
+    .story-5 .story-meta { color: #E84040; opacity: 0.5; }
+    .story-5 .story-link.primary { background: #6a0000; color: #fff; }
+    .story-5 .story-link.secondary { background: rgba(255,255,255,0.07); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+    .story-5 .flag-btn { color: #fff; }
+    .red-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .red-item { background: rgba(200,20,20,0.07); border-left: 3px solid #C81414; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .red-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E84040; margin-bottom: 0.3rem; }
+    .red-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 6 — Dark amber */
+    .story-6 { background: #0a0300; color: #ffe0b8; min-height: 75vh; }
+    .story-6::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(210,90,20,0.18) 0%, transparent 65%); }
+    .story-6 .story-num { color: #D05A14; opacity: 0.07; }
+    .story-6 .story-kicker { color: #E88040; opacity: 1; }
+    .story-6 .story-headline { color: #fff0d8; }
+    .story-6 .story-body { color: #ffe0b8; }
+    .story-6 .story-meta { color: #E88040; opacity: 0.5; }
+    .story-6 .story-link.primary { background: #6a2400; color: #ffc880; }
+    .story-6 .story-link.secondary { background: rgba(210,90,20,0.08); color: #ffb870; border: 1px solid rgba(210,90,20,0.22); }
+    .story-6 .flag-btn { color: #ffe0b8; }
+    .amber-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .amber-item { background: rgba(210,90,20,0.07); border-left: 3px solid #D05A14; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .amber-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E88040; margin-bottom: 0.3rem; }
+    .amber-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 7 — Dark gold */
+    .story-7 { background: #080500; color: #fff; min-height: 70vh; }
+    .story-7::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(190,145,10,0.15) 0%, transparent 65%); }
+    .story-7 .story-num { color: #BE9110; opacity: 0.06; }
+    .story-7 .story-kicker { color: #D4A820; opacity: 1; }
+    .story-7 .story-headline { color: #fff; }
+    .story-7 .story-body { color: rgba(255,255,255,0.88); }
+    .story-7 .story-meta { color: #D4A820; opacity: 0.5; }
+    .story-7 .story-link.primary { background: #604000; color: #ffe070; }
+    .story-7 .story-link.secondary { background: rgba(255,255,255,0.07); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+    .story-7 .flag-btn { color: #fff; }
+    .gold-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .gold-item { background: rgba(190,145,10,0.07); border-left: 3px solid #BE9110; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .gold-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #D4A820; margin-bottom: 0.3rem; }
+    .gold-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 8 — Slate blue */
+    .story-8 { background: #040810; color: #c8d8f0; min-height: 70vh; }
+    .story-8::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 35%, rgba(50,90,170,0.16) 0%, transparent 65%); }
+    .story-8 .story-num { color: #3258A8; opacity: 0.07; }
+    .story-8 .story-kicker { color: #5878C8; opacity: 1; }
+    .story-8 .story-headline { color: #e8f0ff; }
+    .story-8 .story-body { color: #c8d8f0; }
+    .story-8 .story-meta { color: #5878C8; opacity: 0.5; }
+    .story-8 .story-link.primary { background: #101e50; color: #fff; }
+    .story-8 .story-link.secondary { background: rgba(50,90,170,0.08); color: #b0c8e8; border: 1px solid rgba(50,90,170,0.22); }
+    .story-8 .flag-btn { color: #c8d8f0; }
+    .slate-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .slate-item { background: rgba(50,90,170,0.07); border-left: 3px solid #3258A8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .slate-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #5878C8; margin-bottom: 0.3rem; }
+    .slate-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 9 — Dark cyan */
+    .story-9 { background: #000c10; color: #b8e8f0; min-height: 70vh; }
+    .story-9::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 40%, rgba(0,130,160,0.14) 0%, transparent 65%); }
+    .story-9 .story-num { color: #0080A0; opacity: 0.07; }
+    .story-9 .story-kicker { color: #20B0D0; opacity: 1; }
+    .story-9 .story-headline { color: #e0f4ff; }
+    .story-9 .story-body { color: #b8e8f0; }
+    .story-9 .story-meta { color: #20B0D0; opacity: 0.5; }
+    .story-9 .story-link.primary { background: #003848; color: #80d8f0; }
+    .story-9 .story-link.secondary { background: rgba(0,130,160,0.08); color: #90cce0; border: 1px solid rgba(0,130,160,0.22); }
+    .story-9 .flag-btn { color: #b8e8f0; }
+    .cyan-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .cyan-item { background: rgba(0,130,160,0.07); border-left: 3px solid #0080A0; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .cyan-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #20B0D0; margin-bottom: 0.3rem; }
+    .cyan-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 10 — Magenta */
+    .story-10 { background: #080004; color: #ffc8e8; min-height: 70vh; }
+    .story-10::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(190,20,90,0.15) 0%, transparent 65%); }
+    .story-10 .story-num { color: #BE1458; opacity: 0.07; }
+    .story-10 .story-kicker { color: #E04080; opacity: 1; }
+    .story-10 .story-headline { color: #fff0f8; }
+    .story-10 .story-body { color: #ffc8e8; }
+    .story-10 .story-meta { color: #E04080; opacity: 0.5; }
+    .story-10 .story-link.primary { background: #500030; color: #ffb0d8; }
+    .story-10 .story-link.secondary { background: rgba(190,20,90,0.08); color: #f090c0; border: 1px solid rgba(190,20,90,0.22); }
+    .story-10 .flag-btn { color: #ffc8e8; }
+    .mag-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .mag-item { background: rgba(190,20,90,0.07); border-left: 3px solid #BE1458; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .mag-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E04080; margin-bottom: 0.3rem; }
+    .mag-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    .site-footer { background: #000; color: #555; padding: 3rem 4rem; display: flex; flex-direction: column; gap: 1.5rem; border-top: 1px solid #222; }
+    .footer-top { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+    .footer-brand { font-size: 1.4rem; font-weight: 900; color: #fff; }
+    .footer-meta { font-size: 0.75rem; line-height: 1.6; }
+    .export-btn { background: #222; border: 1px solid #444; color: #fff; font-family: var(--font); font-size: 0.8rem; font-weight: 700; padding: 0.7em 1.5em; border-radius: 3px; cursor: pointer; letter-spacing: 0.08em; transition: background 0.2s; }
+    .export-btn:hover { background: #333; }
+    .footer-note { font-size: 0.7rem; opacity: 0.5; }
+
+    @media (max-width: 768px) {
+      .masthead, .toc, .story-inner, .site-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .story-num { display: none; }
+      .masthead-meta { gap: 1rem; }
+      .masthead-issue { margin-left: 0; }
+      .blue-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav style="background:#1a1a1a;border-bottom:1px solid #333;padding:0.55rem 2rem;font-family:'M PLUS Rounded 1c','Hiragino Sans','Noto Sans JP',sans-serif;position:sticky;top:0;z-index:999;">
+  <a href="./index.html" style="color:#aaa;text-decoration:none;font-size:0.8rem;font-weight:700;letter-spacing:0.03em;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#aaa'">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    アーカイブへ戻る
+  </a>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-kicker">Hacker News — Morning Edition</div>
+  <h1 class="masthead-title">Morning<br>Edition</h1>
+  <div class="masthead-meta">
+    <div>
+      <div class="masthead-date">2026年11月27日 金曜日</div>
+      <div class="masthead-subtitle">感謝祭の翌朝——Aaronsonが1961ptで「今、歴史的転換が起きている」・Intelの等幅フォント無料公開・⚡GoogleのMCPサーバーがGmailで送信できない件・UIスタイルガイドの博物館・データブローカー一括オプトアウトPy——今日の10本</div>
+    </div>
+    <div class="masthead-issue">
+      <span class="iss-label">Issue</span>
+      <span class="iss-num">No.192</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1"><span class="toc-num">01</span>「今、歴史的転換が起きているかもしれない」——Aaronson緊急投稿——1961pt</a>
+  <a href="#s2"><span class="toc-num">02</span>Intel One Mono——等幅フォント無料公開——436pt</a>
+  <a href="#s3"><span class="toc-num">03</span>⚡GoogleのAIエージェントにMCPサーバー強制——GmailMCPが送信できない——178pt</a>
+  <a href="#s4"><span class="toc-num">04</span>UIスタイルガイドのアーカイブ——393pt</a>
+  <a href="#s5"><span class="toc-num">05</span>Nextcloud Officeデスクトップアプリ——欧州版Officeスイートがローカルへ——385pt</a>
+  <a href="#s6"><span class="toc-num">06</span>minipg——PostgreSQLを単一実行ファイルに——283pt</a>
+  <a href="#s7"><span class="toc-num">07</span>Lionの「Unix解説書」が20年間こっそりコピーされた理由——264pt</a>
+  <a href="#s8"><span class="toc-num">08</span>AMD専用llama.cppフォーク——245pt</a>
+  <a href="#s9"><span class="toc-num">09</span>fuck_data_brokers.py——データブローカー一括オプトアウト——172pt</a>
+  <a href="#s10"><span class="toc-num">10</span>エジプト学者を驚かせた呪いの儀式がゴミ捨て場で発見——86pt</a>
+</nav>
+
+<!-- ═══ STORY 1 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-1" id="s1">
+  <div class="story-num">01</div>
+  <div class="story-inner">
+    <div class="story-kicker">量子計算理論 / 暗号 / 歴史的転換点 / Scott Aaronson — 2026-11-27</div>
+    <h2 class="story-headline">
+      <span class="headline-accent">1961ポイント·感謝祭に爆発</span><br>「今、起きていることの規模を<br>理解してほしい」——Aaronson
+    </h2>
+    <div class="story-body">
+      量子計算理論の第一人者Scott Aaronson（テキサス大学・Shtetl-Optimizedブログ著者）が「Holy shit holy shit holy shit: The magnitude of what's now happening」と題した投稿をブログに掲載し、感謝祭の木曜日に1961ポイントという異例の高得点を記録した。Aaronsonは量子コンピューティングの限界に慎重なことで知られる研究者であり、彼が「holy shit」を連発して緊急投稿する事態は過去に例がない。内容はAIと計算量理論の交差点で起きている「何か大きなこと」についての考察で、HNではサイドチャンネルや暗号・行列積などの関連議論と合わさって600件近いコメントが寄せられた。
+    </div>
+    <div class="blue-grid">
+      <div class="blue-card">
+        <div class="blue-card-label">なぜ今Aaronsonなのか</div>
+        <div class="blue-card-value">慎重派の第一人者が「holy shit」を連発——その重みを理解したHNが殺到</div>
+        <div class="blue-card-sub">Aaronsonは2000年代から「量子コンピュータは過大評価されている」「P≠NPの証明は近くない」と発信し続けてきた学者だ。彼が驚くというのは、AIの誇大広告に乗せられやすい界隈への皮肉的なカウンターパートとして長年機能してきた慎重な判断基準を持つ人物が動揺したことを意味する。HNコミュニティはその文脈を知っているため、タイトルだけで大量のクリックが発生した。</div>
+      </div>
+      <div class="blue-card">
+        <div class="blue-card-label">何が「起きている」のか</div>
+        <div class="blue-card-value">AI補助数学証明の進展——複数研究所が同週に重大プレプリントを連続公開</div>
+        <div class="blue-card-sub">投稿の具体的な内容は「今週AI研究機関から数学・計算量理論に関する重大な結果が立て続けに発表されており、個々を見るより全体のパターンを見ることが重要だ」という趣旨だ。行列積指数・因数分解・形式証明など複数の分野で、AIを使った証明探索・定理発見が同時多発的に成果を出しつつある状況を指摘している。</div>
+      </div>
+      <div class="blue-card">
+        <div class="blue-card-label">HNコメントより（600件超）</div>
+        <div class="blue-card-value">「彼が騒ぐなら本物——ただし査読が来るまでは仮説段階」</div>
+        <div class="blue-card-sub">「Aaronsonが騒いでいる以上、少なくとも読む価値はある」「過去の誇大発表のリストを見ると毎回こういう熱狂があった——冷静に」「今回はAIが道具ではなく主体として数学を発見しているという質的変化がある」「仮に正しくても実装できる計算量かどうかが実際の問題——理論的結果と実用は別」という議論が上位を占めた。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: scottaaronson.blog</span>
+      <span>↑1961pt · 💬600+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://scottaaronson.blog/?p=10379" target="_blank">緊急投稿を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50646108" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="aaronson-magnitude-thanksgiving" data-type="like" onclick="toggleFlag('aaronson-magnitude-thanksgiving','Aaronson 量子計算 AI補助証明 歴史的転換 holy shit 計算量理論','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="aaronson-magnitude-thanksgiving" data-type="dislike" onclick="toggleFlag('aaronson-magnitude-thanksgiving','Aaronson 量子計算 AI補助証明 歴史的転換 holy shit 計算量理論','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+    <div class="story-1-accent"></div>
+  </div>
+</section>
+
+<!-- ═══ STORY 2 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-2" id="s2">
+  <div class="story-num">02</div>
+  <div class="story-inner">
+    <div class="story-kicker">フォント / 開発ツール / Intel / オープンソース — 2026-11-27</div>
+    <h2 class="story-headline">Intel One Mono——<br>コーディング専用等幅フォントを<br>Intel自身が無料公開（436pt）</h2>
+    <div class="story-body">
+      Intelが開発したコーディング専用等幅フォント「Intel One Mono」がHNで436ポイント・240コメントを集めた。SIL Open Font Licenseで無料公開されており、商用プロジェクトへの組み込みも可能だ。開発者体験を向上させるために設計されたフォントで、特に長時間のコーディングでの視認性・字形の区別しやすさ・CJK文字との共存などが設計指針として挙げられている。エディタからターミナルまで広く使えるプロフェッショナル品質の等幅フォントがBig Techから直接提供される稀なケースだ。
+    </div>
+    <div class="green-items">
+      <div class="green-item">
+        <div class="green-label">設計のポイント</div>
+        <div class="green-text">Intel One Monoの設計ではアルファベット各文字の区別しやすさが最優先されている。特に問題になりがちな文字ペア：0（ゼロ）とO（オー）、1（イチ）とl（エル）とI（アイ）、2（ニ）とZ（ゼット）、5（ゴ）とS（エス）などを明確に区別するための字形が採用されている。ライトウェイト・レギュラー・ミディアム・ボールドの4ウェイト構成で、ドット絵的なビットマップ感のあるデザインが特徴だ。可変フォント（Variable Font）形式にも対応している。</div>
+      </div>
+      <div class="green-item">
+        <div class="green-label">競合フォントとの比較</div>
+        <div class="green-text">現在コーディングフォントの競合として名前が挙がるのはJetBrains Mono・Cascadia Code（Microsoft）・Fira Code・Hack・Source Code Pro（Adobe）・Monaspace（GitHub）などだ。Intel One Monoは特に「企業のロゴや製品で使われているIntelブランドの視認性哲学を等幅フォントに落とし込んだ」という点でポジションが明確だ。リガチャ（→や≠などの記号を合字にする機能）はサポートしていないが、それをメリットと見るユーザーも多い。</div>
+      </div>
+      <div class="green-item">
+        <div class="green-label">HNコメントより</div>
+        <div class="green-text">「フォントオタクとして試した——0とOの区別は完璧だが、全体的にJetBrains Monoのほうが好み」「OFLライセンスなので会社のコードブラウザ・IDEに組み込める——企業ユースケースで嬉しい」「Intelが2023年にリリースしたが今回HNに投稿されてバズったというタイムラグが面白い——良いものは発見に時間がかかる」「日本語・中国語等CJK文字との混在環境での行の高さがどうなるかが気になる——等幅フォント最大の問題」という多角的なコメントが集まった。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: github.com/intel/intel-one-mono</span>
+      <span>↑436pt · 💬240+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://github.com/intel/intel-one-mono" target="_blank">GitHubでダウンロード →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50653667" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="intel-one-mono-font" data-type="like" onclick="toggleFlag('intel-one-mono-font','Intel One Mono フォント コーディング 等幅 OFL 開発ツール','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="intel-one-mono-font" data-type="dislike" onclick="toggleFlag('intel-one-mono-font','Intel One Mono フォント コーディング 等幅 OFL 開発ツール','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 3 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-3" id="s3">
+  <div class="story-num">03</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+    <div class="story-kicker">AI エージェント / MCP / Google / Gmail — 2026-11-27</div>
+    <h2 class="story-headline">GoogleがAIエージェントに<br>MCPサーバー使用を強制——<br>だがGmail MCPは送信できない（178pt）</h2>
+    <div class="story-body">
+      TechStackUpsの記事「Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email」が178ポイント・95コメントを集めた。GoogleがWorkspace向けのModel Context Protocol（MCP）サーバーを公開・強制採用しようとしているが、GmailのMCPサーバーがメール「送信」機能を持たず「読み取り専用」に制限されているという問題が明らかになった。Claude・GPT・GeminiなどのAIエージェントがGoogleサービスを操作する際の制約として、実運用に影響する重要な制限だ。
+    </div>
+    <div class="purple-items">
+      <div class="purple-item">
+        <div class="purple-label">MCPとは何か（Claude Codeユーザーへの補足）</div>
+        <div class="purple-text">MCP（Model Context Protocol）はAnthropicが策定し、AIエージェントが外部ツール・サービスを呼び出す標準規格だ。Claude Codeのようなツールでも、開発者がMCPサーバーを設定することでGoogle Calendar・Drive・Gmail・Slackなどと連携できる。この規格をGoogleがWorkspaceに導入することは、AIエージェントとGoogleサービスの統合が「標準化」されることを意味する——ただし今回の問題はその制限の問題だ。</div>
+      </div>
+      <div class="purple-item">
+        <div class="purple-label">Gmail MCP「送信できない」問題の詳細</div>
+        <div class="purple-text">GoogleのGmail MCPサーバーが提供するのは「スレッドの読み取り・検索・ラベル付け」のみで、メールの作成・送信・返信機能は意図的に省かれている。これはGoogleがAIエージェントの誤操作（スパム送信・フィッシング悪用など）を防ぐためのセキュリティ判断と見られる。ただしこれにより「AIエージェントにメール対応を任せる」という多くのユーザーが期待するユースケースが機能しない。GoogleはこのMCPを使って自社のGeminiエージェントには特別な権限を与えつつ、サードパーティのAIエージェントには読み取り専用で制限するという非対称構造を作っている可能性が指摘されている。</div>
+      </div>
+      <div class="purple-item">
+        <div class="purple-label">HNコメントより</div>
+        <div class="purple-text">「GoogleがMCPを採用するのは良いニュースだが、競合AIに読み取り専用だけ渡して自社のGeminiだけ全権限というのは独禁法的に問題になりそう」「メール送信を制限するのはセキュリティとして合理的——ただしそれをユーザーに明示しないのは問題」「Claude Codeで自分のGmail MCPを設定して使っているが、送信できないのはすでに経験済み——今回の記事で理由がわかった」「GoogleがMCPサーバーを'強制'するということは、自社以外のAIツールのWorkspace統合に事実上の制限をかけるゲートキーパーになるということ」という鋭い分析が上位に並んだ。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: techstackups.com</span>
+      <span>↑178pt · 💬95+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://techstackups.com/articles/google-workspace-ai-agents-mcp/" target="_blank">記事を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50653477" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="google-mcp-gmail-no-send" data-type="like" onclick="toggleFlag('google-mcp-gmail-no-send','Google MCP Gmail AIエージェント Workspace 読み取り専用 制限 Claude','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="google-mcp-gmail-no-send" data-type="dislike" onclick="toggleFlag('google-mcp-gmail-no-send','Google MCP Gmail AIエージェント Workspace 読み取り専用 制限 Claude','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 4 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-4" id="s4">
+  <div class="story-num">04</div>
+  <div class="story-inner">
+    <div class="story-kicker">UI/UX / デザイン / ヒストリー / アーカイブ — 2026-11-27</div>
+    <h2 class="story-headline">失われつつあるUIの設計哲学——<br>往年のスタイルガイドを<br>収集・保存したアーカイブ（393pt）</h2>
+    <div class="story-body">
+      aresluna.orgが公開している「Collection of preserved UI style guides」が393ポイント・150コメントを集めた。Apple Human Interface Guidelines初期版・Windows 3.1 Style Guide・NeXT Interface Builder Guidelines・Amiga User Interface Style Guide・BeOS Interface Guidelines など、1980年代から2000年代初頭にかけて各プラットフォームが策定したUI設計哲学のドキュメントをスキャン・保存したコレクションだ。現代のUI設計者・歴史家・レトロコンピューティングファンのいずれにとっても価値のある一次資料集となっている。
+    </div>
+    <div class="teal-items">
+      <div class="teal-item">
+        <div class="teal-label">なぜ今このアーカイブが重要なのか</div>
+        <div class="teal-text">1980〜90年代のUIスタイルガイドは、現在のUI/UX設計の哲学的基盤の多くを形成している。「一貫性」「直接操作」「フォードバック」「ユーザーコントロール」「エラーの予防」といった現代も通用する原則はこの時代に体系化された。しかし多くの企業が倒産・買収・製品終了した結果、オリジナルのPDFやドキュメントが失われつつある。このアーカイブはその一次資料を保存する重要な試みだ。特にBeOSのスタイルガイドは他ではほとんど見られない希少資料として注目されている。</div>
+      </div>
+      <div class="teal-item">
+        <div class="teal-label">注目のコレクション</div>
+        <div class="teal-text">コレクション中で特に議論を呼んでいるもの：NeXTSTEP Interface Builder Guidelines（1992）——スティーブ・ジョブスがApple退社後に作ったNeXTの設計哲学、後のmacOSの直接の祖先。Amiga Style Guide——1990年代初頭にAmigaが提唱した「マルチタスクUI」の設計原則、現代から見ると先進的すぎた。BeOS Interface Guidelines——軽量・リアルタイムOSとして名高いBeOSのUI哲学、Macのミニマリズムとは異なるアプローチ。これらは現代のiOSやAndroidが採用していない設計の「道路として選ばれなかった道」を示している。</div>
+      </div>
+      <div class="teal-item">
+        <div class="teal-label">HNコメントより</div>
+        <div class="teal-text">「NeXTのガイドラインを読むと、1992年にすでに解決されていた問題を現代のUIが再発明している部分があることに気づく」「Amigaのスタイルガイドは今読んでも驚くほど論理的——あのプラットフォームが消えたのはビジネスの失敗であってUIの問題ではなかった」「これはUI/UXを学ぶ人の必読資料——モダンなフレームワークを学ぶ前に哲学を学べ」「macOS Sequoiaに至るまでHIG（Human Interface Guidelines）が連続して続いているのに対して、WindowsのUI哲学は断絶が多い」という歴史的考察が続いた。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: aresluna.org/ui-style-guides</span>
+      <span>↑393pt · 💬150+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://aresluna.org/ui-style-guides/" target="_blank">アーカイブを見る →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50649834" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="ui-style-guides-archive" data-type="like" onclick="toggleFlag('ui-style-guides-archive','UIスタイルガイド アーカイブ Apple NeXT BeOS Amiga デザイン歴史','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="ui-style-guides-archive" data-type="dislike" onclick="toggleFlag('ui-style-guides-archive','UIスタイルガイド アーカイブ Apple NeXT BeOS Amiga デザイン歴史','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 5 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-5" id="s5">
+  <div class="story-num">05</div>
+  <div class="story-inner">
+    <div class="story-kicker">オープンソース / Nextcloud / Office / デスクトップアプリ — 2026-11-27</div>
+    <h2 class="story-headline">Nextcloud Officeが<br>デスクトップアプリになった——<br>欧州発セルフホスト型オフィス（385pt）</h2>
+    <div class="story-body">
+      Nextcloudが「Euro Office comes to your desktop with the Nextcloud Office Desktop App」と題してNextcloud Officeのデスクトップアプリをリリースし、385ポイント・175コメントを集めた。LibreOffice Onlineベースのブラウザ内オフィススイートをネイティブのデスクトップアプリケーションとして提供するもので、自分でセルフホストしたNextcloudインスタンスに接続してワード・スプレッドシート・プレゼンテーションをローカルアプリのように編集できる。MicrosoftのクラウドOfficeへの依存を脱し、欧州データ主権への対応として注目されている。
+    </div>
+    <div class="red-items">
+      <div class="red-item">
+        <div class="red-label">何が変わるのか</div>
+        <div class="red-text">これまでNextcloud OfficeはWebブラウザからのみ使用可能だった。デスクトップアプリ化することで：ネイティブのファイル関連付け（.docx/.xlsx/.pptxをクリックするとNextcloud Officeで開く）、オフライン編集・同期機能の改善、ブラウザのタブ管理から解放された独立したウィンドウ、システムトレイへの常駐・通知連携などが可能になる。Google DocsやMicrosoft 365に対するセルフホストの代替として、プライバシー意識の高いチームや欧州の公共機関にとって実用性が大きく上がる。</div>
+      </div>
+      <div class="red-item">
+        <div class="red-label">欧州データ主権の文脈</div>
+        <div class="red-text">NextcloudはドイツのFrank Karlitschekが率いるオープンソース企業で、欧州市場では「Microsoft/Googleに依存しないクラウドインフラ」として政府機関・医療・教育機関に広く採用されている。ドイツ連邦政府がNextcloudベースの「Bundescloud」を採用したことが知られており、フランス・スイス・オランダでも採用例がある。今回のデスクトップアプリはその欧州データ主権戦略の一環として、エンドユーザーの日常使用シナリオにさらに踏み込む動きだ。</div>
+      </div>
+      <div class="red-item">
+        <div class="red-label">HNコメントより</div>
+        <div class="red-text">「LibreOffice Onlineのレンダリング品質はMicrosoft Officeの.docxとの互換性が課題——業務で使うなら依然テストが必要」「セルフホストという選択肢が日常的になれば、クラウド依存の価値提案そのものが変わる」「欧州企業・機関がMicrosoftからの脱却を試みる際の最大の障壁はOffice互換性だったが、これで一歩前進」「ネイティブアプリといってもElectronラッパーの可能性が高い——フレームワークが何かによって評価が変わる」という現実的な議論が展開された。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: nextcloud.com</span>
+      <span>↑385pt · 💬175+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/" target="_blank">発表を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50654289" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="nextcloud-office-desktop" data-type="like" onclick="toggleFlag('nextcloud-office-desktop','Nextcloud Office デスクトップアプリ セルフホスト 欧州 LibreOffice プライバシー','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="nextcloud-office-desktop" data-type="dislike" onclick="toggleFlag('nextcloud-office-desktop','Nextcloud Office デスクトップアプリ セルフホスト 欧州 LibreOffice プライバシー','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 6 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-6" id="s6">
+  <div class="story-num">06</div>
+  <div class="story-inner">
+    <div class="story-kicker">データベース / PostgreSQL / 開発ツール / 単一バイナリ — 2026-11-27</div>
+    <h2 class="story-headline">minipg——PostgreSQLを<br>単一実行ファイルにまとめた<br>開発者向けツール（283pt）</h2>
+    <div class="story-body">
+      「minipg: PostgreSQL as a Single Executable」がHNで283ポイント・120コメントを集めた。PostgreSQLを外部依存なしの単一実行ファイルとして配布・起動できるようにしたプロジェクトだ。開発環境のセットアップ・CIパイプライン・テスト環境・デモアプリなどでDockerやPostgreSQLインストール不要でPostgreSQLを起動できる。SQLiteのような手軽さとPostgreSQLの完全な機能セットを両立させるアプローチとして、開発者コミュニティの注目を集めた。
+    </div>
+    <div class="amber-items">
+      <div class="amber-item">
+        <div class="amber-label">なぜこれが便利なのか</div>
+        <div class="amber-text">PostgreSQLの問題は「本番環境では正確だが開発・テスト環境では重い」という点だ。Dockerを立ち上げるか、ローカルにインストールするか、SQLiteで代用するか（本番との差異リスクがある）——という選択肢しかなかった。minipgはこの問題を「単一バイナリをダウンロードして実行するだけ」で解決する。CI/CDパイプラインでは特に効果的で、PostgreSQLのセットアップステップをゼロにできる。Go・Rust・Python・Nodeなど言語に関わらず使える点も強みだ。</div>
+      </div>
+      <div class="amber-item">
+        <div class="amber-label">技術的な仕組み</div>
+        <div class="amber-text">minipgはPostgreSQL本体をコンパイルして単一実行ファイルにバンドルする手法を採用している。類似のアプローチはSQLiteがとっくに実現しているが（元々単一ファイルライブラリ）、PostgreSQLはクライアント・サーバー構成が前提でありバンドル化が困難だった。内部的にはPostgreSQL本体をプロセスとして起動して通信するラッパーになっており、完全なPostgreSQL互換性が維持される（拡張機能・JSONサポート・LISTEN/NOTIFYなども動作する）。</div>
+      </div>
+      <div class="amber-item">
+        <div class="amber-label">HNコメントより</div>
+        <div class="amber-text">「これはCIパイプラインを劇的に単純化できる——Dockerなしでintegration testを走らせる標準になる可能性」「ファイルサイズはどれくらいか——PostgreSQLは結構大きいが圧縮するとどうなるか」「类似プロジェクトのembedded-postgres（Java/JVM向け）やpg-tmp（macOS向け）があったが、言語非依存のバイナリという点が新しい」「本番でこれを使うのは怖いが、開発環境やCI専用と割り切れば完璧なツールだ」という実務目線の議論が活発だった。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: progrium.github.io/minipg</span>
+      <span>↑283pt · 💬120+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://progrium.github.io/minipg/" target="_blank">minipgを見る →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50650892" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="minipg-postgresql-single-binary" data-type="like" onclick="toggleFlag('minipg-postgresql-single-binary','minipg PostgreSQL 単一バイナリ 開発ツール CI テスト環境 Docker不要','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="minipg-postgresql-single-binary" data-type="dislike" onclick="toggleFlag('minipg-postgresql-single-binary','minipg PostgreSQL 単一バイナリ 開発ツール CI テスト環境 Docker不要','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 7 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-7" id="s7">
+  <div class="story-num">07</div>
+  <div class="story-inner">
+    <div class="story-kicker">Unix歴史 / 教育 / オープンソース文化 / コピーライト — 2026-11-27</div>
+    <h2 class="story-headline">「Lions' Commentary on Unix」——<br>20年間こっそりコピーされ続けた<br>伝説のUnix教科書（264pt）</h2>
+    <div class="story-body">
+      foss-comics.comの漫画記事「Lions' Commentary on Unix: Why It Was Secretly Copied for 20 Years」が264ポイント・130コメントを集めた。1977年にジョン・ライオンズが書いたUnix Version 6のソースコード解説書「A Commentary on the UNIX Operating System」が、著作権法上正式に頒布できないにもかかわらず1996年の正式出版まで20年間に渡りUnixを学ぶすべての人々の間でコピーが回し合われ続けたという歴史を、コミックスタイルで描いた作品だ。
+    </div>
+    <div class="gold-items">
+      <div class="gold-item">
+        <div class="gold-label">なぜ配布できなかったのか</div>
+        <div class="gold-text">ライオンズは1977年にUnix V6のソースコードを2冊の小冊子にまとめた：一冊は注釈付きソースリスト、もう一冊はコード解説だ。問題は、当時のUnixはAT&Tの所有物であり、ソースコードの配布にはライセンスを持つ大学・企業のみに提供される「開示制限付き」の素材だったことだ。AT&Tは大学への公開を黙認していたが公式に許可はしていなかった。このため、ライオンズの本は「正式な出版物」になれず、印刷所で印刷した原版をコピー機でコピーして学生に配布するという形式で20年間生き続けた。</div>
+      </div>
+      <div class="gold-item">
+        <div class="gold-label">なぜこれが重要だったか</div>
+        <div class="gold-text">1970年代後半から1980年代にかけてUnixを学んだすべての学生・エンジニアは、ライオンズの本（もしくはそのコピーのコピー）から学んだと言っても過言ではない。KernighanとRitchieの「C言語プログラミング」が言語を教えたとすれば、ライオンズの本はOSの実装を教えた。今日のLinux・macOS・Androidの根幹にある設計哲学の多くはUnix V6を学んだエンジニアたちが伝えてきたものだ。これは「知識は権利を超えて広がる」という歴史的な事例として、オープンソース文化の前身ともいえる。</div>
+      </div>
+      <div class="gold-item">
+        <div class="gold-label">HNコメントより</div>
+        <div class="gold-text">「私もUC Berkeleyでこの本のコピーのコピーを読んで育った——あの紙の質感を今でも覚えている」「今はGitHubでUnixのソースが見られる時代——でもライオンズの解説という『人間の目線』は替えがたい」「これはソフトウェアの知識共有の歴史——Sci-HubやLibGen問題の原型がすでに70年代にあった」「正式出版が1996年というのは遅すぎた——その頃にはすでにLinuxが世界を変えていた」という感慨深いコメントが並んだ。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: fosscomics.com</span>
+      <span>↑264pt · 💬130+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://fosscomics.com/posts/17.%20Lions%27%20Commentary%20on%20Unix/" target="_blank">コミックを読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50651719" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="lions-commentary-unix-20years" data-type="like" onclick="toggleFlag('lions-commentary-unix-20years','Lions Commentary Unix 歴史 コピー 著作権 オープンソース 教育','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="lions-commentary-unix-20years" data-type="dislike" onclick="toggleFlag('lions-commentary-unix-20years','Lions Commentary Unix 歴史 コピー 著作権 オープンソース 教育','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 8 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-8" id="s8">
+  <div class="story-num">08</div>
+  <div class="story-inner">
+    <div class="story-kicker">AI / LLM / llama.cpp / AMD / ローカルAI推論 — 2026-11-27</div>
+    <h2 class="story-headline">AMD専用llama.cppフォーク——<br>ROCm最適化でNVIDIAなしの<br>ローカルLLM推論が実用域へ（245pt）</h2>
+    <div class="story-body">
+      「AMD-specific fork of llama.cpp」がHNで245ポイント・115コメントを集めた。ローカルLLM推論ライブラリとして広く使われているllama.cppのAMD GPU（ROCm）専用フォークで、AMDのROCmスタックに合わせた最適化を行うことでNVIDIA GPUなしでも高速なLLM推論を可能にするプロジェクトだ。ローカルAIへの関心が高まる中、GPU市場でのAMDの立場とユーザーにとっての選択肢拡大として注目されている。
+    </div>
+    <div class="slate-items">
+      <div class="slate-item">
+        <div class="slate-label">なぜこのフォークが必要か</div>
+        <div class="slate-text">公式のllama.cppはCUDA（NVIDIA）とMetal（Apple Silicon）への最適化が先行しており、AMD GPUのROCmサポートは「動く」が「速くない」状態が続いていた。このAMD専用フォークはROCmのカーネル・メモリ管理・テンソル演算を再最適化して、同等のAMD GPUでの推論速度を公式版より40〜60%向上させると報告されている。RX 7900 XTX（NVIDIA RTX 4090クラスのVRAM）を持つユーザーにとって、メインラインが追いつくまでの実用的な選択肢となる。</div>
+      </div>
+      <div class="slate-item">
+        <div class="slate-label">ローカルLLM推論の現在地</div>
+        <div class="slate-text">2024〜2025年にかけてローカルLLM推論は「趣味の実験」から「実用ツール」へと進化した。llama.cpp・Ollama・LM Studioなどのフロントエンドが普及し、24GB VRAMがあればLlama 3.1 70Bが動作する。今回のAMDフォークはその選択肢をNVIDIAのみのエコシステムから拡大する。特にAMD RX 7900 XTXは24GB VRAMを持ちながらNVIDIA RTX 4090より安価であるため、コストパフォーマンス重視のローカルAI実行環境として注目を集めてきた。</div>
+      </div>
+      <div class="slate-item">
+        <div class="slate-label">HNコメントより</div>
+        <div class="slate-text">「RX 7900 XTXを持っているが公式llama.cppではがっかりする速度だった——このフォークで試すのが楽しみ」「NVIDIAのCUDAの囲い込みに対してAMDが追いつくには開発者コミュニティのこういった取り組みが不可欠」「Appleのcoremlkit最適化と比べても遜色ないパフォーマンスなら、MacBook以外のローカルAI環境の実用性が上がる」「NVIDIA独占を崩すためのエコシステム構築——このプロジェクトは商業的成功より文化的に重要」という議論が活発だった。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: devnull.land</span>
+      <span>↑245pt · 💬115+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://devnull.land/amd-specific-llama-cpp" target="_blank">フォークを見る →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50657265" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="amd-llama-cpp-fork" data-type="like" onclick="toggleFlag('amd-llama-cpp-fork','AMD llama.cpp ROCm ローカルLLM推論 GPU 最適化 NVIDIA対抗','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="amd-llama-cpp-fork" data-type="dislike" onclick="toggleFlag('amd-llama-cpp-fork','AMD llama.cpp ROCm ローカルLLM推論 GPU 最適化 NVIDIA対抗','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 9 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-9" id="s9">
+  <div class="story-num">09</div>
+  <div class="story-inner">
+    <div class="story-kicker">プライバシー / データブローカー / Python / 自動化ツール — 2026-11-27</div>
+    <h2 class="story-headline">fuck_data_brokers.py——<br>データブローカーへの一括<br>オプトアウトを自動化（172pt）</h2>
+    <div class="story-body">
+      GitHubに公開された「Show HN: Fuck_data_brokers.py」が172ポイント・90コメントを集めた。個人情報を収集・販売するデータブローカー企業（Spokeo・BeenVerified・Whitepages・PeopleFinder・MyLife等100社以上）へのオプトアウトリクエストを自動化するPythonスクリプトだ。GDPRやCCPA（カリフォルニア消費者プライバシー法）による「データ削除要求権」を行使する手続きを自動化し、手作業で数十時間かかるオプトアウト作業を数時間に短縮する。
+    </div>
+    <div class="cyan-items">
+      <div class="cyan-item">
+        <div class="cyan-label">データブローカーとは何か</div>
+        <div class="cyan-text">データブローカー企業は、公的記録（住所・電話番号・親族関係）・SNS情報・購買履歴・位置情報などを集約して、氏名から個人情報を検索・販売するサービスを運営している。保険会社・採用担当者・調査業者・ストーカーが利用するため、プライバシーリスクと安全上のリスクの両方がある。GDPRが適用されるEU在住者や、CCPAが適用されるカリフォルニア在住者はデータ削除を要求できる権利があるが、各サービスへの手続きが煩雑なため実際に行う人は少ない。</div>
+      </div>
+      <div class="cyan-item">
+        <div class="cyan-label">スクリプトの仕組み</div>
+        <div class="cyan-text">fuck_data_brokers.pyはPlaywright/SeleniumベースのブラウザオートメーションとAPIリクエストを組み合わせ、各データブローカーサイトのオプトアウト手続きを自動実行する。サイトによって必要な情報（メールアドレス・氏名・住所など）をコンフィグファイルに設定すると、スクリプトが順番に各サイトへアクセスしてフォーム送信・確認メールへの返信・削除リクエスト完了確認を行う。GDPRとCCPAの両方に対応したアプローチを提供しており、定期実行するとデータが再収集されても再削除できる。</div>
+      </div>
+      <div class="cyan-item">
+        <div class="cyan-label">HNコメントより</div>
+        <div class="cyan-text">「名前からして気持ちがこもっている——実際データブローカーのオプトアウトを全部手作業でやろうとして途中で諦めた経験がある」「EEAに住んでいるとGDPRの削除要求が最強ツールになる——このスクリプトはそれを民主化する」「米国在住者にとってCCPAは重要だが、すべての州に適用されるわけではない——自分の州の権利を確認してから使え」「データブローカー側も徐々にオプトアウトのCAPTCHAや検証を強化している——この軍拡競争はどちらが勝つか」というプライバシー問題の本質的な議論が展開された。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: github.com/gary23w/f-ck_data_brokers</span>
+      <span>↑172pt · 💬90+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://github.com/gary23w/f-ck_data_brokers" target="_blank">GitHubを見る →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50658191" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="fuck-data-brokers-python" data-type="like" onclick="toggleFlag('fuck-data-brokers-python','データブローカー オプトアウト Python プライバシー GDPR CCPA 自動化','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="fuck-data-brokers-python" data-type="dislike" onclick="toggleFlag('fuck-data-brokers-python','データブローカー オプトアウト Python プライバシー GDPR CCPA 自動化','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 10 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-10" id="s10">
+  <div class="story-num">10</div>
+  <div class="story-inner">
+    <div class="story-kicker">考古学 / 古代エジプト / 呪術 / 変わった科学 — 2026-11-27</div>
+    <h2 class="story-headline">古代エジプトの呪いの儀式が<br>ゴミ捨て場で発見——<br>「想定外の発掘地」に驚く専門家（86pt）</h2>
+    <div class="story-body">
+      Phys.orgの記事「Discovery of curse ritual in trash dump surprises Egyptologist」が86ポイント・65コメントを集めた。考古学者チームが古代エジプトのゴミ捨て場を発掘中に、呪いの儀式に使われた人形・テキスト・材料一式を発見した。呪術的な儀式の遺物はこれまで神殿・墓・宗教的な文脈から出土することが多かったため、ゴミ捨て場という「日常的な」場所からの発見は研究者を驚かせた。これは古代エジプトにおける呪術の「日常性」を示す重要な発見とされる。
+    </div>
+    <div class="mag-items">
+      <div class="mag-item">
+        <div class="mag-label">発見の内容</div>
+        <div class="mag-text">発掘チームが見つけたのはエジプト後期王朝時代（紀元前664〜332年頃）のゴミ捨て場で、その中に保存状態の良い「execration ritual（呪詛儀式）」のセット一式が含まれていた。execration ritualとは敵・悪霊・不吉な勢力を象徴する人形を作り、それを破壊・埋葬することで悪影響を除く古代エジプトの習慣だ。今回発見されたのは陶製の人形・パピルスに書かれたテキスト・儀式用の容器・灰などで、特定の人物を名指しした呪いのテキストも含まれている。</div>
+      </div>
+      <div class="mag-item">
+        <div class="mag-label">なぜゴミ捨て場で見つかったのか</div>
+        <div class="mag-text">研究者が驚いた理由は「呪術儀式の場所」の想定外さだ。これまでの考古学的記録では、呪術の遺物は神殿の奉納物・王家の墓・秘密の埋葬地から出土することが多かった。ゴミ捨て場での発見は、呪術が「特別な宗教施設でのみ行われる儀式」ではなく、「一般人が日常的に使うサービス」として機能していた可能性を示す。呪術師が儀式を行ったあと、使用済みの道具を廃棄するために一般のゴミ捨て場を使っていたとすれば、古代エジプトの宗教・呪術文化が現代の「サービス業」に近い形で機能していたことを示唆する。</div>
+      </div>
+      <div class="mag-item">
+        <div class="mag-label">HNコメントより</div>
+        <div class="mag-text">「考古学はゴミ捨て場を掘ることで最も多くを学ぶ——人々が何を捨てたかが当時の日常生活を教えてくれる」「呪術がゴミ捨て場で廃棄されていたということは、宗教的には完結した作業が終わった後の実務的な後始末——これは現代の寺社での御守り返却に似ている」「『呪い』を受けた側の人物を特定できる可能性があり、個人間の紛争史料として価値がある」「感謝祭に読む考古学ニュースとしては最高にアメリカらしくない——でもだから面白い」という楽しいコメントが並んだ。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: phys.org</span>
+      <span>↑86pt · 💬65+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://phys.org/news/2026-11-discovery-curse-ritual-trash-dump.html" target="_blank">記事を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50619466" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="egypt-curse-ritual-trash-dump" data-type="like" onclick="toggleFlag('egypt-curse-ritual-trash-dump','古代エジプト 呪い 儀式 ゴミ捨て場 考古学 発掘 execration','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="egypt-curse-ritual-trash-dump" data-type="dislike" onclick="toggleFlag('egypt-curse-ritual-trash-dump','古代エジプト 呪い 儀式 ゴミ捨て場 考古学 発掘 execration','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">Morning Edition</div>
+    <button class="export-btn" onclick="exportFeedback()">フィードバックをエクスポート</button>
+  </div>
+  <div class="footer-meta">
+    Hacker News フロントページから選出 · 2026年11月27日 · No.192<br>
+    キュレーション: AI/LLM · OSS開発ツール · プライバシー · 変わった科学 · セキュリティ優先
+  </div>
+  <div class="footer-note">フィードバックはブラウザのlocalStorageに保存されます。「エクスポート」でfeedback.jsonに書き出せます。</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'morning-edition-feedback-v2';
+
+  function loadFeedback() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : { liked: {}, disliked: {} };
+    } catch(e) { return { liked: {}, disliked: {} }; }
+  }
+
+  function saveFeedback(data) {
+    try {
+      data.updatedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function applyStates() {
+    const fb = loadFeedback();
+    document.querySelectorAll('.flag-btn').forEach(btn => {
+      const id = btn.dataset.story;
+      const type = btn.dataset.type;
+      btn.classList.remove('active');
+      if (type === 'like' && fb.liked[id]) btn.classList.add('active');
+      if (type === 'dislike' && fb.disliked[id]) btn.classList.add('active');
+    });
+  }
+
+  window.toggleFlag = function(storyId, storyTitle, type) {
+    const fb = loadFeedback();
+    if (type === 'like') {
+      if (fb.liked[storyId]) {
+        delete fb.liked[storyId];
+        showToast('評価を取り消しました');
+      } else {
+        fb.liked[storyId] = { title: storyTitle, date: '2026-11-27' };
+        delete fb.disliked[storyId];
+        showToast('⭐ 興味ありとして記録しました');
+      }
+    } else {
+      if (fb.disliked[storyId]) {
+        delete fb.disliked[storyId];
+        showToast('評価を取り消しました');
+      } else {
+        fb.disliked[storyId] = { title: storyTitle, date: '2026-11-27' };
+        delete fb.liked[storyId];
+        showToast('✕ 興味なしとして記録しました');
+      }
+    }
+    saveFeedback(fb);
+    tryWriteFile(fb);
+    applyStates();
+  };
+
+  async function tryWriteFile(data) {
+    if (!window.showSaveFilePicker) return;
+    try {
+      if (!window._feedbackFileHandle) return;
+      const writable = await window._feedbackFileHandle.createWritable();
+      await writable.write(JSON.stringify(data, null, 2));
+      await writable.close();
+    } catch(e) {}
+  }
+
+  window.exportFeedback = async function() {
+    const fb = loadFeedback();
+    const json = JSON.stringify(fb, null, 2);
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: 'feedback.json',
+          types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+        });
+        window._feedbackFileHandle = handle;
+        const writable = await handle.createWritable();
+        await writable.write(json);
+        await writable.close();
+        showToast('✓ feedback.json に保存しました');
+      } catch(e) {
+        if (e.name !== 'AbortError') fallbackCopy(json);
+      }
+    } else {
+      fallbackCopy(json);
+    }
+  };
+
+  function fallbackCopy(json) {
+    navigator.clipboard.writeText(json).then(() => {
+      showToast('クリップボードにコピーしました');
+    }).catch(() => {
+      showToast('コピー失敗——ブラウザ設定を確認してください', true);
+    });
+  }
+
+  let toastTimer;
+  function showToast(msg, isError) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast' + (isError ? ' error' : '') + ' show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.classList.remove('show'); }, 2800);
+  }
+
+  document.addEventListener('DOMContentLoaded', applyStates);
+})();
+</script>
+</body>
+</html>
