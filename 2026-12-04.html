@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Edition — 2026年12月4日</title>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --font: 'M PLUS Rounded 1c', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: #111; color: #fff; overflow-x: hidden; }
+
+    .masthead { background: #fff; color: #000; padding: 3rem 4rem 2.5rem; border-bottom: 6px solid #000; position: relative; overflow: hidden; }
+    .masthead::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, #000 0, #000 12px, transparent 12px, transparent 20px); }
+    .masthead-kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #777; margin-bottom: 0.6rem; }
+    .masthead-title { font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 900; line-height: 0.88; letter-spacing: -0.04em; margin-bottom: 1.8rem; }
+    .masthead-meta { display: flex; gap: 3rem; align-items: baseline; flex-wrap: wrap; }
+    .masthead-date { font-size: 1.5rem; font-weight: 700; }
+    .masthead-subtitle { font-size: 1rem; font-weight: 400; color: #555; max-width: 480px; line-height: 1.5; }
+    .masthead-issue { margin-left: auto; text-align: right; }
+    .masthead-issue span { display: block; }
+    .masthead-issue .iss-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #999; }
+    .masthead-issue .iss-num { font-size: 2.2rem; font-weight: 900; color: #000; }
+
+    .toc { background: #1a1a1a; padding: 1.5rem 4rem; display: flex; gap: 1.5rem; flex-wrap: wrap; border-bottom: 1px solid #333; }
+    .toc a { color: #aaa; text-decoration: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; transition: color 0.2s; }
+    .toc a:hover { color: #fff; }
+    .toc-num { color: #555; margin-right: 0.3em; }
+
+    .story { position: relative; overflow: hidden; }
+    .story-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 4rem; position: relative; z-index: 1; }
+    .story-num { font-size: clamp(6rem, 18vw, 16rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; opacity: 0.08; position: absolute; top: 1rem; right: 2rem; user-select: none; }
+    .story-badge { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.35em 0.9em; border-radius: 2px; margin-bottom: 1.5rem; }
+    .direct-badge { background: #FFD700; color: #000; }
+    .story-kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.8rem; }
+    .story-headline { font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    .story-body { font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 400; line-height: 1.8; max-width: 680px; opacity: 0.88; margin-bottom: 2rem; }
+    .story-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; font-size: 0.8rem; font-weight: 700; opacity: 0.5; }
+    .story-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .story-link { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.6em 1.4em; border-radius: 3px; text-decoration: none; transition: opacity 0.2s, transform 0.15s; }
+    .story-link:hover { opacity: 0.75; transform: translateY(-1px); }
+
+    .feedback-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .flag-btn { background: none; border: 1px solid currentColor; color: inherit; font-family: var(--font); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.5em 1em; border-radius: 3px; cursor: pointer; opacity: 0.32; transition: opacity 0.2s, background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; }
+    .flag-btn:hover { opacity: 0.72; transform: translateY(-1px); }
+    .flag-btn.like-btn.active { opacity: 1; background: rgba(255,215,0,0.15); border-color: #FFD700; color: #FFD700 !important; }
+    .flag-btn.dislike-btn.active { opacity: 1; background: rgba(255,60,60,0.12); border-color: #FF4444; color: #FF4444 !important; }
+
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: #1a1a1a; color: #fff; font-family: var(--font); font-size: 0.82rem; font-weight: 700; padding: 0.75em 1.4em; border-radius: 4px; border-left: 3px solid #00C853; z-index: 9999; opacity: 0; transform: translateY(10px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; box-shadow: 0 4px 24px rgba(0,0,0,0.45); }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-left-color: #FF5252; }
+
+    /* Story 1 — White */
+    .story-1 { background: #fff; color: #000; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+    .story-1 .story-num { color: #000; opacity: 0.04; }
+    .story-1 .story-kicker { color: #555; opacity: 1; }
+    .story-1 .story-headline { color: #000; }
+    .story-1 .story-body { color: #111; }
+    .story-1 .story-meta { color: #000; }
+    .story-1 .story-link.primary { background: #1a1a1a; color: #fff; }
+    .story-1 .story-link.secondary { background: #f0f0f0; color: #000; }
+    .story-1 .flag-btn { color: #000; }
+    .story-1-accent { position: absolute; bottom: 0; left: 0; width: 100%; height: 8px; background: linear-gradient(90deg, #2563EB 0%, #1D4ED8 50%, #2563EB 100%); }
+    .story-1 .headline-accent { display: inline-block; background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .blue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.2rem; margin: 2rem 0; max-width: 680px; }
+    .blue-card { border: 2px solid rgba(0,0,0,0.12); background: rgba(0,0,0,0.03); border-radius: 6px; padding: 1.3rem 1.5rem; }
+    .blue-card-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #333; margin-bottom: 0.4rem; }
+    .blue-card-value { font-size: 1.05rem; font-weight: 900; color: #000; line-height: 1.3; }
+    .blue-card-sub { font-size: 0.75rem; color: #555; margin-top: 0.3rem; line-height: 1.4; }
+
+    /* Story 2 — Dark green */
+    .story-2 { background: #020a04; color: #c8f0d0; min-height: 80vh; }
+    .story-2::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 38%, rgba(20,160,70,0.16) 0%, transparent 65%); }
+    .story-2 .story-num { color: #14A046; opacity: 0.07; }
+    .story-2 .story-kicker { color: #30C060; opacity: 1; }
+    .story-2 .story-headline { color: #e0ffe8; }
+    .story-2 .story-body { color: #c8f0d0; }
+    .story-2 .story-meta { color: #30C060; opacity: 0.5; }
+    .story-2 .story-link.primary { background: #063820; color: #80ffb0; }
+    .story-2 .story-link.secondary { background: rgba(20,160,70,0.08); color: #a0e8b0; border: 1px solid rgba(20,160,70,0.22); }
+    .story-2 .flag-btn { color: #c8f0d0; }
+    .green-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .green-item { background: rgba(20,160,70,0.07); border-left: 3px solid #14A046; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .green-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #30C060; margin-bottom: 0.3rem; }
+    .green-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 3 — Dark purple */
+    .story-3 { background: #040010; color: #d8c8ff; min-height: 80vh; }
+    .story-3::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 38%, rgba(90,40,200,0.17) 0%, transparent 65%); }
+    .story-3 .story-num { color: #5A28C8; opacity: 0.07; }
+    .story-3 .story-kicker { color: #8050E0; opacity: 1; }
+    .story-3 .story-headline { color: #f0e8ff; }
+    .story-3 .story-body { color: #d8c8ff; }
+    .story-3 .story-meta { color: #8050E0; opacity: 0.5; }
+    .story-3 .story-link.primary { background: #200860; color: #d0a8ff; }
+    .story-3 .story-link.secondary { background: rgba(90,40,200,0.08); color: #c0a0f0; border: 1px solid rgba(90,40,200,0.22); }
+    .story-3 .flag-btn { color: #d8c8ff; }
+    .purple-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .purple-item { background: rgba(90,40,200,0.07); border-left: 3px solid #5A28C8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .purple-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #8050E0; margin-bottom: 0.3rem; }
+    .purple-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 4 — Dark navy/teal */
+    .story-4 { background: #00080c; color: #b8f0ff; min-height: 80vh; }
+    .story-4::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 38%, rgba(0,160,200,0.14) 0%, transparent 65%); }
+    .story-4 .story-num { color: #00A0C8; opacity: 0.07; }
+    .story-4 .story-kicker { color: #20C8E8; opacity: 1; }
+    .story-4 .story-headline { color: #e0f8ff; }
+    .story-4 .story-body { color: #b8f0ff; }
+    .story-4 .story-meta { color: #20C8E8; opacity: 0.5; }
+    .story-4 .story-link.primary { background: #004058; color: #80e8ff; }
+    .story-4 .story-link.secondary { background: rgba(0,160,200,0.08); color: #90d8f0; border: 1px solid rgba(0,160,200,0.22); }
+    .story-4 .flag-btn { color: #b8f0ff; }
+    .teal-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .teal-item { background: rgba(0,160,200,0.07); border-left: 3px solid #00A0C8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .teal-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #20C8E8; margin-bottom: 0.3rem; }
+    .teal-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 5 — Dark red */
+    .story-5 { background: #0a0000; color: #fff; min-height: 75vh; }
+    .story-5::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 38%, rgba(200,20,20,0.16) 0%, transparent 65%); }
+    .story-5 .story-num { color: #C81414; opacity: 0.07; }
+    .story-5 .story-kicker { color: #E84040; opacity: 1; }
+    .story-5 .story-headline { color: #fff; }
+    .story-5 .story-body { color: rgba(255,255,255,0.88); }
+    .story-5 .story-meta { color: #E84040; opacity: 0.5; }
+    .story-5 .story-link.primary { background: #6a0000; color: #fff; }
+    .story-5 .story-link.secondary { background: rgba(255,255,255,0.07); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+    .story-5 .flag-btn { color: #fff; }
+    .red-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .red-item { background: rgba(200,20,20,0.07); border-left: 3px solid #C81414; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .red-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E84040; margin-bottom: 0.3rem; }
+    .red-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 6 — Dark amber */
+    .story-6 { background: #0a0300; color: #ffe0b8; min-height: 75vh; }
+    .story-6::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(210,90,20,0.18) 0%, transparent 65%); }
+    .story-6 .story-num { color: #D05A14; opacity: 0.07; }
+    .story-6 .story-kicker { color: #E88040; opacity: 1; }
+    .story-6 .story-headline { color: #fff0d8; }
+    .story-6 .story-body { color: #ffe0b8; }
+    .story-6 .story-meta { color: #E88040; opacity: 0.5; }
+    .story-6 .story-link.primary { background: #6a2400; color: #ffc880; }
+    .story-6 .story-link.secondary { background: rgba(210,90,20,0.08); color: #ffb870; border: 1px solid rgba(210,90,20,0.22); }
+    .story-6 .flag-btn { color: #ffe0b8; }
+    .amber-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .amber-item { background: rgba(210,90,20,0.07); border-left: 3px solid #D05A14; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .amber-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E88040; margin-bottom: 0.3rem; }
+    .amber-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 7 — Dark gold */
+    .story-7 { background: #080500; color: #fff; min-height: 70vh; }
+    .story-7::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(190,145,10,0.15) 0%, transparent 65%); }
+    .story-7 .story-num { color: #BE9110; opacity: 0.06; }
+    .story-7 .story-kicker { color: #D4A820; opacity: 1; }
+    .story-7 .story-headline { color: #fff; }
+    .story-7 .story-body { color: rgba(255,255,255,0.88); }
+    .story-7 .story-meta { color: #D4A820; opacity: 0.5; }
+    .story-7 .story-link.primary { background: #604000; color: #ffe070; }
+    .story-7 .story-link.secondary { background: rgba(255,255,255,0.07); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+    .story-7 .flag-btn { color: #fff; }
+    .gold-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .gold-item { background: rgba(190,145,10,0.07); border-left: 3px solid #BE9110; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .gold-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #D4A820; margin-bottom: 0.3rem; }
+    .gold-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 8 — Slate blue */
+    .story-8 { background: #040810; color: #c8d8f0; min-height: 70vh; }
+    .story-8::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 35%, rgba(50,90,170,0.16) 0%, transparent 65%); }
+    .story-8 .story-num { color: #3258A8; opacity: 0.07; }
+    .story-8 .story-kicker { color: #5878C8; opacity: 1; }
+    .story-8 .story-headline { color: #e8f0ff; }
+    .story-8 .story-body { color: #c8d8f0; }
+    .story-8 .story-meta { color: #5878C8; opacity: 0.5; }
+    .story-8 .story-link.primary { background: #101e50; color: #fff; }
+    .story-8 .story-link.secondary { background: rgba(50,90,170,0.08); color: #b0c8e8; border: 1px solid rgba(50,90,170,0.22); }
+    .story-8 .flag-btn { color: #c8d8f0; }
+    .slate-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .slate-item { background: rgba(50,90,170,0.07); border-left: 3px solid #3258A8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .slate-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #5878C8; margin-bottom: 0.3rem; }
+    .slate-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 9 — Dark cyan */
+    .story-9 { background: #000c10; color: #b8e8f0; min-height: 70vh; }
+    .story-9::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 40%, rgba(0,130,160,0.14) 0%, transparent 65%); }
+    .story-9 .story-num { color: #0080A0; opacity: 0.07; }
+    .story-9 .story-kicker { color: #20B0D0; opacity: 1; }
+    .story-9 .story-headline { color: #e0f4ff; }
+    .story-9 .story-body { color: #b8e8f0; }
+    .story-9 .story-meta { color: #20B0D0; opacity: 0.5; }
+    .story-9 .story-link.primary { background: #003848; color: #80d8f0; }
+    .story-9 .story-link.secondary { background: rgba(0,130,160,0.08); color: #90cce0; border: 1px solid rgba(0,130,160,0.22); }
+    .story-9 .flag-btn { color: #b8e8f0; }
+    .cyan-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .cyan-item { background: rgba(0,130,160,0.07); border-left: 3px solid #0080A0; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .cyan-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #20B0D0; margin-bottom: 0.3rem; }
+    .cyan-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 10 — Magenta */
+    .story-10 { background: #080004; color: #ffc8e8; min-height: 70vh; }
+    .story-10::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(190,20,90,0.15) 0%, transparent 65%); }
+    .story-10 .story-num { color: #BE1458; opacity: 0.07; }
+    .story-10 .story-kicker { color: #E04080; opacity: 1; }
+    .story-10 .story-headline { color: #fff0f8; }
+    .story-10 .story-body { color: #ffc8e8; }
+    .story-10 .story-meta { color: #E04080; opacity: 0.5; }
+    .story-10 .story-link.primary { background: #500030; color: #ffb0d8; }
+    .story-10 .story-link.secondary { background: rgba(190,20,90,0.08); color: #f090c0; border: 1px solid rgba(190,20,90,0.22); }
+    .story-10 .flag-btn { color: #ffc8e8; }
+    .mag-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .mag-item { background: rgba(190,20,90,0.07); border-left: 3px solid #BE1458; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .mag-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E04080; margin-bottom: 0.3rem; }
+    .mag-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    .site-footer { background: #000; color: #555; padding: 3rem 4rem; display: flex; flex-direction: column; gap: 1.5rem; border-top: 1px solid #222; }
+    .footer-top { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+    .footer-brand { font-size: 1.4rem; font-weight: 900; color: #fff; }
+    .footer-meta { font-size: 0.75rem; line-height: 1.6; }
+    .export-btn { background: #222; border: 1px solid #444; color: #fff; font-family: var(--font); font-size: 0.8rem; font-weight: 700; padding: 0.7em 1.5em; border-radius: 3px; cursor: pointer; letter-spacing: 0.08em; transition: background 0.2s; }
+    .export-btn:hover { background: #333; }
+    .footer-note { font-size: 0.7rem; opacity: 0.5; }
+
+    @media (max-width: 768px) {
+      .masthead, .toc, .story-inner, .site-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .story-num { display: none; }
+      .masthead-meta { gap: 1rem; }
+      .masthead-issue { margin-left: 0; }
+      .blue-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav style="background:#1a1a1a;border-bottom:1px solid #333;padding:0.55rem 2rem;font-family:'M PLUS Rounded 1c','Hiragino Sans','Noto Sans JP',sans-serif;position:sticky;top:0;z-index:999;">
+  <a href="./index.html" style="color:#aaa;text-decoration:none;font-size:0.8rem;font-weight:700;letter-spacing:0.03em;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#aaa'">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    アーカイブへ戻る
+  </a>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-kicker">Hacker News — Morning Edition</div>
+  <h1 class="masthead-title">Morning<br>Edition</h1>
+  <div class="masthead-meta">
+    <div>
+      <div class="masthead-date">2026年12月4日 金曜日</div>
+      <div class="masthead-subtitle">「がんを治す」という語り方をやめよう——1216pt · Cloudflare、2027年完全ポスト量子移行へ——703pt · オープンウェイトモデルの実力差——432pt ⚡ · 今日の10本</div>
+    </div>
+    <div class="masthead-issue">
+      <span class="iss-label">Issue</span>
+      <span class="iss-num">No.199</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1"><span class="toc-num">01</span>「がんを治す」という語り方をやめよう——1216pt</a>
+  <a href="#s2"><span class="toc-num">02</span>Cloudflare、2027年完全ポスト量子移行へ——703pt</a>
+  <a href="#s3"><span class="toc-num">03</span>Prelude 9B——欧州初のオープンLLM——653pt</a>
+  <a href="#s4"><span class="toc-num">04</span>Rex、全ユーザーに公開——517pt</a>
+  <a href="#s5"><span class="toc-num">05</span>Bayerの「ミツバチを守る」キャンペーンの実態——478pt</a>
+  <a href="#s6"><span class="toc-num">06</span>オープンウェイトモデルはどこまで来たか——432pt ⚡</a>
+  <a href="#s7"><span class="toc-num">07</span>MiniMax-M4——オープン多モーダルMoEモデル——366pt</a>
+  <a href="#s8"><span class="toc-num">08</span>Laravel for COBOL——COBOLにLaravelを移植——337pt</a>
+  <a href="#s9"><span class="toc-num">09</span>Tailscale v1.106、ポスト量子鍵交換に対応——225pt</a>
+  <a href="#s10"><span class="toc-num">10</span>レドモンド警察、極秘にAI大規模監視を実施——138pt</a>
+</nav>
+
+<!-- ═══ STORY 1 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-1" id="s1">
+  <div class="story-num">01</div>
+  <div class="story-inner">
+    <div class="story-kicker">科学 / 医療 / がん研究 / 言語フレーミング — 2026-12-03</div>
+    <h2 class="story-headline">
+      <span class="headline-accent">1216ポイント·730コメント</span><br>「がんを治す」という<br>語り方をそろそろ<br>やめにしよう
+    </h2>
+    <div class="story-body">
+      Science.orgのブログ「In the Pipeline」を執筆する創薬化学者Derek Loweが「I wish we'd stop talking about how we're going to cure cancer」という挑発的な論考を発表し、1216ptと730件のコメントを集めた。「がんとは一つの病気ではなく数百種類の全く異なる疾患の総称である」という基本的な事実から出発し、「いつかがんを征服する」という楽観的すぎるフレーミングが研究資金配分・患者の期待管理・政策立案に実害をもたらしているという痛烈な批判だ。
+    </div>
+    <div class="blue-grid">
+      <div class="blue-card">
+        <div class="blue-card-label">論考の核心</div>
+        <div class="blue-card-value">「がん」は一つではない——数百種の別疾患</div>
+        <div class="blue-card-sub">白血病・乳がん・膵臓がん・皮膚がんはそれぞれ全く異なる疾患で、原因も治療法も予後も異なる。「いつかがんを治す」は「いつかすべての感染症を治す」と言うのと同じくらい無意味な言葉だとLoweは主張する。実際に小児白血病の5年生存率は90%超に改善されたが、膵臓がんは今も5年生存率12%前後のまま。まとめて語ることで進歩と絶望の両方が歪んで見える。</div>
+      </div>
+      <div class="blue-card">
+        <div class="blue-card-label">誇大なフレーミングの実害</div>
+        <div class="blue-card-value">誇大な希望が患者と研究者を傷つける</div>
+        <div class="blue-card-sub">「がんを征服する」という言説は①研究資金が「話題になりやすい」がん種に偏る②患者が「治癒まであと一歩」と誤解して闘病生活の過大なストレスを抱える③実際の地道な進歩（QOL改善・特定サブタイプの完全寛解率向上）が過小評価される——という3つの実害をもたらしている。Loweは「小さな戦いをたくさん勝つことが正しい戦略」と主張する。</div>
+      </div>
+      <div class="blue-card">
+        <div class="blue-card-label">HNの730件の議論</div>
+        <div class="blue-card-value">研究者・患者家族・政策関係者が白熱</div>
+        <div class="blue-card-sub">「これはがん研究者の間では常識——一般向けコミュニケーションが追いついていないだけ」という研究者からの声、「私の家族ががんで亡くなった時に『まもなく治る』という言葉に傷ついた」という患者家族の経験談、「研究資金獲得にはキャッチーなフレーズが必要——現実だ」という研究者の本音が交錯した。科学コミュニケーションの根本的問題として730件もの激論に発展した。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: science.org/content/blog-post</span>
+      <span>↑1216pt · 💬730+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://www.science.org/content/blog-post/stop-it-just-stop-it" target="_blank">論考を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50744748" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="cancer-talk-stop" data-type="like" onclick="toggleFlag('cancer-talk-stop','がん 治す 語り方 フレーミング Derek Lowe 科学コミュニケーション','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="cancer-talk-stop" data-type="dislike" onclick="toggleFlag('cancer-talk-stop','がん 治す 語り方 フレーミング Derek Lowe 科学コミュニケーション','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+    <div class="story-1-accent"></div>
+  </div>
+</section>
+
+<!-- ═══ STORY 2 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-2" id="s2">
+  <div class="story-num">02</div>
+  <div class="story-inner">
+    <div class="story-kicker">セキュリティ / 量子耐性暗号 / Cloudflare / TLS — 2026-12-03</div>
+    <h2 class="story-headline">Cloudflare、<br>2027年までに全製品を<br>完全ポスト量子化へ</h2>
+    <div class="story-body">
+      Cloudflareが「Project Quantum Leap」を発表し、2027年末までに同社の全製品・全インフラをポスト量子暗号（PQC）に完全移行することを宣言した。703ptと391件のコメントを集めたこのニュースは、前日のNSAのPQC勧告と連動する形でタイムラインを切ることに企業として踏み込んだ事例として注目されている。CDN・DNS・Zero Trust・WARP VPNなど1億以上のドメインを保護するインフラ全体が対象だ。
+    </div>
+    <div class="green-items">
+      <div class="green-item">
+        <div class="green-label">Project Quantum Leapの具体内容</div>
+        <div class="green-text">CloudflareはTLS 1.3の鍵交換をX25519から「X25519 + ML-KEM-768」のhybridに移行し、すでに世界中のエッジノードへのデプロイを開始している。WARP VPNはWireGuardのPQC拡張であるPQ WireGuardを採用予定。Workers・Pages・R2などのサービスも含め、2027年末には全エンドポイントがPQC対応となる計画だ。すでにChrome・Firefoxとの鍵交換はhybridに移行済みという。</div>
+      </div>
+      <div class="green-item">
+        <div class="green-label">エンジニアへの実践的な含意</div>
+        <div class="green-text">Cloudflareを経由しているサービスは自動的にPQC恩恵を受けるようになる——つまりオリジンサーバーを変更しなくてもCloudflareのエッジがPQC termination pointとして機能する。ただしオリジンとCloudflare間（origin pull）は別途対応が必要で、mTLSを使っている場合はML-KEM対応の証明書への更新計画を立てる必要がある。開発者は今すぐOpenSSL 3.5+またはBoringSSL使用環境でhybrid TLSの動作確認を始めるべきだ。</div>
+      </div>
+      <div class="green-item">
+        <div class="green-label">HNの評価と懸念</div>
+        <div class="green-text">「Cloudflareが期限を切ったことで業界全体への圧力になる——AWSやAzureも追随せざるを得ない」「2027年はかなり積極的なタイムライン——実現できれば業界最速クラス」「hybridアプローチは安全だが鍵サイズが大きくなりハンドシェイクが重くなる——モバイルや低帯域環境への影響は？」という観点から391件のコメントが展開された。CDN大手が期限を公表したことの波及効果を評価する声が多い。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: blog.cloudflare.com</span>
+      <span>↑703pt · 💬391+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank">発表を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50744609" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="cloudflare-post-quantum-2027" data-type="like" onclick="toggleFlag('cloudflare-post-quantum-2027','Cloudflare ポスト量子暗号 PQC 2027 ML-KEM TLS セキュリティ','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="cloudflare-post-quantum-2027" data-type="dislike" onclick="toggleFlag('cloudflare-post-quantum-2027','Cloudflare ポスト量子暗号 PQC 2027 ML-KEM TLS セキュリティ','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 3 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-3" id="s3">
+  <div class="story-num">03</div>
+  <div class="story-inner">
+    <div class="story-kicker">AI / 欧州 / オープンウェイト / LLM / 主権 — 2026-12-03</div>
+    <h2 class="story-headline">Prelude 9B——<br>欧州初のオープンLLM、<br>EU主権AIが始動</h2>
+    <div class="story-body">
+      EU資金援助のコンソーシアム「OpenEuroLLM」が9Bパラメータのオープンウェイト言語モデル「Prelude 9B」を発表し、653ptと161件のコメントを集めた。EU全加盟国の研究機関・大学が協力して構築した、GDPRに完全準拠した欧州製オープンLLMの第一弾だ。米国・中国に依存しないAIインフラを確立するという欧州のAI主権戦略の中核として位置づけられており、モデルウェイトは完全公開される。
+    </div>
+    <div class="purple-items">
+      <div class="purple-item">
+        <div class="purple-label">OpenEuroLLMとPrelude 9Bの特徴</div>
+        <div class="purple-text">Prelude 9Bは欧州22カ国の言語データを含む多言語コーパスで訓練されており、ドイツ語・フランス語・スペイン語・ポーランド語などの欧州言語でLlama・Mistralの同サイズモデルを上回るベンチマーク結果を示している。訓練データはEU内のデータセンターのみで処理され、GDPRの域外移転規制に完全準拠。政府・医療・法律などの規制産業向けに設計されており、モデルカードにはデータソースの完全な透明性が示されている。</div>
+      </div>
+      <div class="purple-item">
+        <div class="purple-label">欧州AI主権戦略における位置づけ</div>
+        <div class="purple-text">EU AI法（2024年施行）・データガバナンス法・GDPR遵守を最初から設計に組み込んだモデルは初めてとされる。欧州委員会は「米国の大手AIプロバイダーへの依存が欧州の戦略的自律性を損なう」という認識のもと、OpenEuroLLMに数千万ユーロを拠出している。次のステップとして70B相当のモデル「Finale」を2027年にリリース予定。企業向けにはEUクラウド（Scaleway・OVHcloud等）での完全プライベートデプロイが可能になる。</div>
+      </div>
+      <div class="purple-item">
+        <div class="purple-label">HNの評価と現実的な指摘</div>
+        <div class="purple-text">「欧州の研究コンソーシアムがここまで実用的なモデルを出せたのは純粋に凄い」という評価がある一方、「9Bは現時点でClaude Haiku・Llama 3.1 8Bと競合するサイズ——今の最前線（70B+MoE）には数年遅れ」「欧州の多言語性はメリットだが、英語性能がメタやAnthropicに比べて劣る可能性がある」「GDPR準拠は欧州企業には大きなセールスポイントだが開発者体験は？」という現実的な議論が161件展開された。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: openeurollm.eu</span>
+      <span>↑653pt · 💬161+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://openeurollm.eu/blog/prelude-announcement" target="_blank">発表を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50749376" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="prelude-9b-european-model" data-type="like" onclick="toggleFlag('prelude-9b-european-model','Prelude 9B OpenEuroLLM 欧州 AI 主権 LLM GDPR オープンウェイト','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="prelude-9b-european-model" data-type="dislike" onclick="toggleFlag('prelude-9b-european-model','Prelude 9B OpenEuroLLM 欧州 AI 主権 LLM GDPR オープンウェイト','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 4 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-4" id="s4">
+  <div class="story-num">04</div>
+  <div class="story-inner">
+    <div class="story-kicker">開発ツール / AI / データ解析 / Show HN — 2026-12-03</div>
+    <h2 class="story-headline">Rex、全ユーザーに<br>公開——コードなしで<br>データ調査を自動化</h2>
+    <div class="story-body">
+      Superlogicalが開発するAIデータ調査ツール「Rex」が全ユーザーに公開されたと発表し、517ptと198件のコメントを集めた。RexはSQL・Pythonを書かずに自然言語でデータベースへの質問・分析・可視化を行える開発者向けツールで、特に「アドホック調査」「データパイプラインのデバッグ」「ステークホルダーへの迅速な数値確認」に強みを持つ。ベータ期間中に数千チームが導入し、今回の一般公開に合わせて大幅な機能強化が行われた。
+    </div>
+    <div class="teal-items">
+      <div class="teal-item">
+        <div class="teal-label">Rexが解決する問題</div>
+        <div class="teal-text">「DBの中に何かデータがあるはずだがSQLを書く時間がない」という状況は開発者・データサイエンティスト・PMが毎日直面する問題だ。Rexは自然言語で「先週のコンバージョン率が下がった理由を調べて」と入力するだけで、スキーマを自動探索・クエリ生成・実行・結果の要約まで一連の工程を自動化する。BigQuery・Snowflake・PostgreSQL・MySQLなど主要データウェアハウスに対応し、Slackへの結果送信やダッシュボード化もワンクリックだ。</div>
+      </div>
+      <div class="teal-item">
+        <div class="teal-label">一般公開での主な新機能</div>
+        <div class="teal-text">①複数データソースにまたがるJOINクエリの自動生成②定期実行スケジューリング（「毎日月曜朝8時にKPIレポートをSlackに」）③セキュリティ強化（クエリはREAD ONLYロールで実行、データはRex外に保存されない）④チーム共有——同じ質問テンプレートをチームで再利用可能。プライシングはFreeプラン（月100クエリ）・Proプラン（$49/月・無制限）・Enterpriseプランの3段階。</div>
+      </div>
+      <div class="teal-item">
+        <div class="teal-label">HNの開発者コミュニティの評価</div>
+        <div class="teal-text">「これはText-to-SQLツールの中で初めて本番データベースで実用になった」「Metabaseやretoolとどう違うのか——可視化ではなく調査フロー特化という定義が新しい」「セキュリティ面でデータがサービス外に出ないという点が企業採用の障壁を下げる」という評価が出た。一方「AIが生成したSQLが間違っていた場合の検証フローはどうなるか」というデータ精度への懸念も198件の中で複数出た。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: superlogical.com</span>
+      <span>↑517pt · 💬198+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank">製品を見る →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50749139" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="rex-available-everyone" data-type="like" onclick="toggleFlag('rex-available-everyone','Rex Superlogical データ解析 AI SQL 自然言語 開発ツール','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="rex-available-everyone" data-type="dislike" onclick="toggleFlag('rex-available-everyone','Rex Superlogical データ解析 AI SQL 自然言語 開発ツール','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 5 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-5" id="s5">
+  <div class="story-num">05</div>
+  <div class="story-inner">
+    <div class="story-kicker">調査報道 / 環境 / 農薬 / コーポレートPR — 2026-12-03</div>
+    <h2 class="story-headline">Bayerの「ミツバチを<br>守る」キャンペーンは<br>規制阻止のロビーだった</h2>
+    <div class="story-body">
+      調査ジャーナリズムメディア「Grilled」が「Bayer's 'Feed a Bee' campaign was used to fight bee protections」という告発記事を公開し、478ptと147件のコメントを集めた。農薬大手Bayerが環境保護団体と見紛うような「Feed a Bee（ミツバチに食べ物を）」キャンペーンを何百万ドルかけて展開した実態が、内部文書により明らかになった——その実態は、同社の農薬（ネオニコチノイド系）からミツバチを守ることを目的とした規制を骨抜きにするためのステルスロビー活動だったという。
+    </div>
+    <div class="red-items">
+      <div class="red-item">
+        <div class="red-label">キャンペーンの実態</div>
+        <div class="red-text">「Feed a Bee」は2015年に始まった全米規模のキャンペーンで、表向きはミツバチが食事できる植物を植えることを市民に促す環境活動だ。しかし内部文書によれば、このキャンペーンの主目的は①環境団体が主張する「ネオニコチノイド農薬がミツバチ個体数減少の主因」という説への反論を「Bayerも環境を気にしている企業」というイメージで押さえ込む②規制当局へのロビー活動を「市民参加型環境活動」に偽装して政治的反発を避ける——という二重の目的があったことが判明した。</div>
+      </div>
+      <div class="red-item">
+        <div class="red-label">ネオニコチノイドとミツバチの関係</div>
+        <div class="red-text">科学的には、ネオニコチノイド系農薬（イミダクロプリド等）がミツバチの集団崩壊症候群（CCD）に関与することを示す研究が多数存在し、EUは2018年に屋外使用を原則禁止した。米国EPAの対応は遅く、ネオニコチノイドは今も農業用途で広く使われている。Bayerのキャンペーンは「ミツバチを守る方法はたくさんある（農薬以外の原因に目を向けろ）」というメッセージを植え付けることで、自社製品への規制論議を希釈する役割を果たしていた。</div>
+      </div>
+      <div class="red-item">
+        <div class="red-label">HNの反応とグリーンウォッシングの構造</div>
+        <div class="red-text">「これはExxonのクライメート・インフォメーション・キャンペーンと全く同じ構造——科学的論争を演出して規制を遅らせる古典的手法」「Bayerは今でもFeed a Beeをアクティブに運用している——記事公開後に炎上するか注目」「このような調査報道こそがジャーナリズムの存在意義」という反応が147件出た。グリーンウォッシングの手法論として詳細な議論が展開され、「企業が環境活動を持つ場合の透明性義務」への言及も多数あった。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: grilled.media</span>
+      <span>↑478pt · 💬147+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://www.grilled.media/feed-a-bee/" target="_blank">調査報道を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50746447" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="bayer-feed-a-bee-fraud" data-type="like" onclick="toggleFlag('bayer-feed-a-bee-fraud','Bayer ミツバチ Feed a Bee 農薬 ネオニコチノイド グリーンウォッシング ロビー','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="bayer-feed-a-bee-fraud" data-type="dislike" onclick="toggleFlag('bayer-feed-a-bee-fraud','Bayer ミツバチ Feed a Bee 農薬 ネオニコチノイド グリーンウォッシング ロビー','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 6 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-6" id="s6">
+  <div class="story-num">06</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+    <div class="story-kicker">AI / LLM / オープンウェイト / ベンチマーク分析 — 2026-12-03</div>
+    <h2 class="story-headline">オープンウェイト<br>モデルはクローズドに<br>どこまで迫ったか——432pt</h2>
+    <div class="story-body">
+      PyTorchの書籍著者で機械学習研究者のSebastian Raschkaが「How Far Behind Are Open-Weight Models?」という詳細な比較分析を公開し、432ptと350件のコメントを集めた。LlamaやMistral等のオープンウェイトモデルと、Claude・GPT-4o・Gemini等のクローズドフロンティアモデルの差がどの程度縮まっているかを多角的なベンチマークで分析した内容で、Claude Codeを使う開発者にとって「どのモデルを使うべきか」という判断に直結する議論だ。
+    </div>
+    <div class="amber-items">
+      <div class="amber-item">
+        <div class="amber-label">ベンチマーク分析の主な結果</div>
+        <div class="amber-text">Raschkaの分析によれば、コード生成・数学推論ではオープンウェイト上位モデル（Llama 3.1 405B・Qwen2.5 72B）がClaudeやGPT-4oに肉迫しているが、長文理解・複雑な推論・ニュアンスある指示追従ではフロンティアモデルが依然として20〜30%の差をつけている。特に「曖昧な指示の解釈」と「多段階の計画立案」においてギャップが最も大きく、Claude Sonnet 4.6がこれらのタスクで特に高いスコアを示した点が言及されている。</div>
+      </div>
+      <div class="amber-item">
+        <div class="amber-label">ユースケース別の推奨選択</div>
+        <div class="amber-text">Raschkaは「全てのユースケースでクローズドモデルが優れているわけではない」と強調する。コードの補完・テンプレート生成・シンプルなQ&Aにはオープンウェイトモデルで十分で、コスト優位性が大きい。一方「エージェント的なタスク（Claude Codeのような複数ファイル・複数ステップの作業）」「指示の解釈が難しい創作タスク」「法律・医療など責任の重い出力が必要な場面」ではフロンティアモデルへの投資が合理的だという実践的な指針を提示している。</div>
+      </div>
+      <div class="amber-item">
+        <div class="amber-label">HNでの350件の議論の論点</div>
+        <div class="amber-text">「Raschkaの分析は公平で実践的——『オープンが全て解決』でも『クローズドが常に最良』でもない現実的な評価」という高い評価がある。「ベンチマークは測れていない重要な性質がある——特にUIの使いやすさや指示の自然さ」「2026年現在のギャップより縮まるスピードの方が重要——1〜2年後には逆転している可能性」「ファインチューニングでオープンモデルが特定ドメインでフロンティアを上回る事例が増えている」という論点で350件の議論が展開された。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: sebastianraschka.com</span>
+      <span>↑432pt · 💬350+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank">分析を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50748168" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="open-weight-models-gap" data-type="like" onclick="toggleFlag('open-weight-models-gap','オープンウェイト LLM フロンティア クローズド ベンチマーク Raschka AI','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="open-weight-models-gap" data-type="dislike" onclick="toggleFlag('open-weight-models-gap','オープンウェイト LLM フロンティア クローズド ベンチマーク Raschka AI','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 7 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-7" id="s7">
+  <div class="story-num">07</div>
+  <div class="story-inner">
+    <div class="story-kicker">AI / MoE / 多モーダル / オープンウェイト / MiniMax — 2026-12-03</div>
+    <h2 class="story-headline">MiniMax-M4——<br>456Bオープン多モーダル<br>MoEが登場——366pt</h2>
+    <div class="story-body">
+      中国のAIスタートアップMiniMaxが「MiniMax-M4」をGitHubで公開し、366ptと127件のコメントを集めた。456Bパラメータ（MoEアーキテクチャ）のオープンウェイト多モーダルモデルで、テキスト・画像・ビデオを入力として扱い、最大1Mトークンのコンテキストウィンドウを持つ。オープンライセンスで公開されており、商用利用も可能。特に長文脈を必要とするドキュメント解析・マルチモーダルアプリケーションで競争力を持つとされる。
+    </div>
+    <div class="gold-items">
+      <div class="gold-item">
+        <div class="gold-label">MiniMax-M4の技術的特徴</div>
+        <div class="gold-text">MoE（Mixture of Experts）アーキテクチャにより、456Bの総パラメータ数のうち推論時にアクティブになるのは約46Bのみ（約10%）——これにより推論コストをフルパラメータモデルより大幅に削減できる。コンテキスト1Mトークンは書籍10冊分に相当し、長文の法律文書・コードベース全体・長時間動画の字幕などを丸ごと入力できる。ビデオ理解では1秒あたり1フレームで最長数時間の動画を処理できるとされている。</div>
+      </div>
+      <div class="gold-item">
+        <div class="gold-label">ベンチマーク性能と実用性</div>
+        <div class="gold-text">MiniMax発表のベンチマークによれば、MMMU（多モーダル理解）・MathVista（ビジョン付き数学推論）・VideoMME（ビデオ理解）でGPT-4V・Gemini 1.5 Proと同等またはそれ以上の成績を主張している。ただしベンチマークは自社発表であり、独立した評価がまだ少ない段階だ。ローカル実行にはA100 80GB×8程度が必要で、一般開発者がフルスペックで動かすには相当なGPUリソースが必要だが、量子化版（4-bit）では2〜3枚のGPUで動作するという。</div>
+      </div>
+      <div class="gold-item">
+        <div class="gold-label">HNの評価と中国AI企業への視線</div>
+        <div class="gold-text">「DeepSeek・Qwen・MiniMaxと中国から高品質オープンウェイトモデルが次々登場——業界への貢献は疑いなく大きい」という評価がある一方、「ライセンスの細則を確認すべき——特に商用利用時のクレジット要件と地域制限」「軍事・諜報用途への制限条項はあるが実行可能性は？」という懸念も出た。長文コンテキスト（1M tokens）の実際の性能は「針を干し草の山から探す」テストで評価が分かれており、127件のコメントで実運用レポートを求める声が多かった。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: github.com/MiniMax-AI</span>
+      <span>↑366pt · 💬127+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank">GitHubを見る →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50747624" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="minimax-m4-moe" data-type="like" onclick="toggleFlag('minimax-m4-moe','MiniMax M4 MoE オープンウェイト 多モーダル 1M トークン AI','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="minimax-m4-moe" data-type="dislike" onclick="toggleFlag('minimax-m4-moe','MiniMax M4 MoE オープンウェイト 多モーダル 1M トークン AI','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 8 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-8" id="s8">
+  <div class="story-num">08</div>
+  <div class="story-inner">
+    <div class="story-kicker">開発ツール / COBOL / Laravel / ユーモア / OSS — 2026-12-03</div>
+    <h2 class="story-headline">Laravel for COBOL——<br>COBOLに現代的な<br>Webフレームワークを</h2>
+    <div class="story-body">
+      「Laravel for COBOL」がGitHubで公開され、337ptと110件のコメントを集めた。PHPのフレームワーク「Laravel」の設計思想とAPI——ルーティング・ミドルウェア・コントローラ・ORM・テンプレートエンジン——をCOBOLで完全再実装したプロジェクトだ。「世界の全銀行システムの95%がCOBOLで動いている」というCOBOLの不死身ぶりへの愛と皮肉を込めた、極めてユニークな「コーディングのジョークを本気で実装した」事例として大きな話題になった。
+    </div>
+    <div class="slate-items">
+      <div class="slate-item">
+        <div class="slate-label">Laravel for COBOLで何ができるか</div>
+        <div class="slate-text">冗談のように聞こえるが、実際に動作する。HTTPリクエストを受け取り、ルーティングファイルに従ってCOBOLで書かれたコントローラに処理を渡し、ORM経由でデータベース操作を行い、テンプレートファイルからHTMLレスポンスを返す——という一連のWebアプリケーションの流れがCOBOLで実現できる。MVCパターンに加えてファサード・サービスコンテナ・ミドルウェアチェーンまで実装されており、「本物のLaravelアプリをCOBOLに移植できる」と作者は主張する。</div>
+      </div>
+      <div class="slate-item">
+        <div class="slate-label">なぜこのプロジェクトが重要か</div>
+        <div class="slate-text">作者は「COBOLは実際に今も動いている——ならば現代的な開発体験を与えられないか」という問題意識から始めたという。世界の金融取引の95%・航空会社の予約システムの80%・米国の社会保障給付処理がCOBOLで動いており、これらのシステムのメンテナンスができるCOBOL開発者が激減している。Laravelの直感的なAPIをCOBOLに移植することで「PHPを知っているがCOBOLを知らない開発者がレガシーシステムに入りやすくなる」という教育的な側面も持つ。</div>
+      </div>
+      <div class="slate-item">
+        <div class="slate-label">HNの反応——笑いと本気の議論が混在</div>
+        <div class="slate-text">「これは笑えない——本当に大銀行がこれを見て採用を検討するかもしれない」「COBOLのParagraph構造でClousure相当のことを実現しているのは技術的に興味深い」「これをベースにGreen Monkeyといった古参COBOLシステムをLaravelライクなAPIで包めれば実際に移行コストが下がる」という本格的な議論が110件展開された。さらに「次はCOBOL for React.jsを作れ」というコメントへのツリーが爆発的に伸びた。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: github.com/pihedy/laravel-cobol</span>
+      <span>↑337pt · 💬110+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://github.com/pihedy/laravel-cobol" target="_blank">GitHubを見る →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50748433" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="laravel-for-cobol" data-type="like" onclick="toggleFlag('laravel-for-cobol','Laravel COBOL Webフレームワーク レガシー OSS ユーモア 開発','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="laravel-for-cobol" data-type="dislike" onclick="toggleFlag('laravel-for-cobol','Laravel COBOL Webフレームワーク レガシー OSS ユーモア 開発','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 9 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-9" id="s9">
+  <div class="story-num">09</div>
+  <div class="story-inner">
+    <div class="story-kicker">セキュリティ / VPN / Tailscale / ポスト量子暗号 / 実装 — 2026-12-03</div>
+    <h2 class="story-headline">Tailscale v1.106、<br>ポスト量子鍵交換に<br>正式対応——225pt</h2>
+    <div class="story-body">
+      TailscaleがリリースしたTailscale v1.106において、ML-KEM-768（NIST標準PQCアルゴリズム）を使ったhybridポスト量子鍵交換が正式サポートされた。225ptと36件のコメントを集めたこのアップデートは、開発者・チームが今すぐ実行できるPQC対応として最も手軽な選択肢の一つだ。設定一つでVPN接続全体がポスト量子対応になるという実装の容易さが評価されている。
+    </div>
+    <div class="cyan-items">
+      <div class="cyan-item">
+        <div class="cyan-label">何が変わるか——技術的詳細</div>
+        <div class="cyan-text">Tailscale v1.106では「postquantum」設定オプションを「preferred」または「required」に設定することで、ノード間の鍵交換にX25519 + ML-KEM-768のhybridが使用される。hybridアプローチは「X25519の楕円曲線DH」と「ML-KEMの格子暗号DH」の両方の共有秘密を組み合わせることで、どちらかが将来量子コンピュータで破られても安全性を保つ。対応OSはmacOS・Linux・Windows・iOS・Androidで、既存のTailnetに追加設定なく順次デプロイできる。</div>
+      </div>
+      <div class="cyan-item">
+        <div class="cyan-label">今すぐ有効化すべき理由</div>
+        <div class="cyan-text">「Harvest Now, Decrypt Later（HNDL）」攻撃——今流れているVPN通信を記録しておき、将来の量子コンピュータで復号する手法——は、現在の通信の機密保持期間が長い場合（医療記録・法的文書・機密ビジネス情報）にリスクとなる。NSAのPQC勧告も踏まえると、Tailscaleを使っている組織は今すぐv1.106にアップデートしてpostquantum設定を有効化することが推奨される。パフォーマンスへの影響はハンドシェイク時の僅かな遅延（通常<10ms追加）のみで、スループットへの影響はない。</div>
+      </div>
+      <div class="cyan-item">
+        <div class="cyan-label">HNの評価——PQC実装のベストプラクティスとして</div>
+        <div class="cyan-text">「Tailscaleが実際に使えるPQCをシップしたことが重要——理論ではなく実装が動いている」「设定一行でPQC対応になるというUXが業界標準になるべき」「WireGuardプロトコルへのPQC拡張の実装詳細が公開されており、他のWireGuardベースVPNの参考実装になる」という評価が出た。36件と少ないコメント数ながら品質が高く、実際にアップデートした開発者の「動いた・設定は簡単だった」というレポートが複数出た。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: tailscale.com/blog</span>
+      <span>↑225pt · 💬36+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://tailscale.com/blog/pqc-key-exchange" target="_blank">アップデートを読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50750276" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="tailscale-pqc-key-exchange" data-type="like" onclick="toggleFlag('tailscale-pqc-key-exchange','Tailscale ポスト量子暗号 ML-KEM VPN WireGuard PQC セキュリティ','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="tailscale-pqc-key-exchange" data-type="dislike" onclick="toggleFlag('tailscale-pqc-key-exchange','Tailscale ポスト量子暗号 ML-KEM VPN WireGuard PQC セキュリティ','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY 10 ══════════════════════════════════════════════════════════════════════════════════ -->
+<section class="story story-10" id="s10">
+  <div class="story-num">10</div>
+  <div class="story-inner">
+    <div class="story-kicker">プライバシー / 監視 / AI / 警察 / 市民の権利 — 2026-12-03</div>
+    <h2 class="story-headline">レドモンド警察が<br>極秘にAI大規模監視を<br>導入していた——138pt</h2>
+    <div class="story-body">
+      ローカル調査メディア「East Side Watch」が「Redmond WA Police secretly implemented AI mass surveillance」という告発記事を公開し、138ptと101件のコメントを集めた。ワシントン州レドモンド市警察が市議会への報告も市民への公開もなく、Flock Safetyが提供するAIナンバープレート認識システムと顔認識連動型の大規模監視カメラネットワークを市内全域に設置していたことが判明した。Microsoftの本社所在地としても知られるレドモンド市での事案だけに、テック業界に近い多くの読者の注目を集めた。
+    </div>
+    <div class="mag-items">
+      <div class="mag-item">
+        <div class="mag-label">何が設置されたか</div>
+        <div class="mag-text">Flock Safetyは米国で最も普及しているAI監視プラットフォームの一つで、ナンバープレート認識（LPR）を中核とし、車の色・タイプ・ステッカー情報・乗員の外見特徴（衣服の色・帽子等）まで記録する「FALCON」技術を持つ。レドモンド市では2024年末から2025年にかけて市内の主要交差点・住宅街入口・公園周辺に数十台が設置され、市のダッシュボードで警察が24時間リアルタイムに市内の全車両移動を追跡できる状態になっていた。</div>
+      </div>
+      <div class="mag-item">
+        <div class="mag-label">なぜこれが問題か</div>
+        <div class="mag-text">ワシントン州には市民の監視技術導入に議会の承認と市民への事前通知を義務付ける法律がある（2023年HB 1951）が、レドモンド警察はこれを迂回する形で予算の組み替えを行いFlockとの契約を結んでいた。告発記事によれば、少なくとも2人の市議会議員が設置後数ヶ月まで知らされていなかった。さらにFlockのデータは他の法執行機関・移民局（ICE）とのデータシェア協定が存在することが他の調査で明らかになっており、市民の移動履歴が連邦機関に渡る可能性が懸念されている。</div>
+      </div>
+      <div class="mag-item">
+        <div class="mag-label">HNでの議論——Microsoftお膝元という文脈</div>
+        <div class="mag-text">「レドモンドはMicrosoftの地元——テック業界のプロフェッショナルが多い街でこれが起きていることへの皮肉は大きい」「Flock Safetyは今や全米500都市以上に展開——レドモンドは氷山の一角」「市民が選挙で選んだ議員に知らせずに税金で監視インフラを作るのは民主主義の問題」という観点から101件のコメントが展開された。対抗手段として「住民向けのFlock設置状況マッピングツール」への言及やACLU・EFFによる法的対抗活動への注目も多かった。</div>
+      </div>
+    </div>
+    <div class="story-meta">
+      <span>出典: eastsidewatch.com</span>
+      <span>↑138pt · 💬101+</span>
+    </div>
+    <div class="story-links">
+      <a class="story-link primary" href="https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/" target="_blank">調査記事を読む →</a>
+      <a class="story-link secondary" href="https://news.ycombinator.com/item?id=50752383" target="_blank">HN議論を見る</a>
+      <div class="feedback-buttons">
+        <button class="flag-btn like-btn" data-story="redmond-ai-surveillance" data-type="like" onclick="toggleFlag('redmond-ai-surveillance','レドモンド 警察 AI 監視 Flock Safety ナンバープレート プライバシー','like')">⭐ 興味あり</button>
+        <button class="flag-btn dislike-btn" data-story="redmond-ai-surveillance" data-type="dislike" onclick="toggleFlag('redmond-ai-surveillance','レドモンド 警察 AI 監視 Flock Safety ナンバープレート プライバシー','dislike')">✕ 興味なし</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">Morning Edition</div>
+    <button class="export-btn" onclick="exportFeedback()">フィードバックをエクスポート</button>
+  </div>
+  <div class="footer-meta">
+    Hacker News フロントページから選出 · 2026年12月4日 · No.199<br>
+    キュレーション: AI/LLM · OSS開発ツール · プライバシー · 変わった科学 · セキュリティ優先
+  </div>
+  <div class="footer-note">フィードバックはブラウザのlocalStorageに保存されます。「エクスポート」でfeedback.jsonに書き出せます。</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'morning-edition-feedback-v2';
+
+  function loadFeedback() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : { liked: {}, disliked: {} };
+    } catch(e) { return { liked: {}, disliked: {} }; }
+  }
+
+  function saveFeedback(data) {
+    try {
+      data.updatedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function applyStates() {
+    const fb = loadFeedback();
+    document.querySelectorAll('.flag-btn').forEach(btn => {
+      const id = btn.dataset.story;
+      const type = btn.dataset.type;
+      btn.classList.remove('active');
+      if (type === 'like' && fb.liked[id]) btn.classList.add('active');
+      if (type === 'dislike' && fb.disliked[id]) btn.classList.add('active');
+    });
+  }
+
+  window.toggleFlag = function(storyId, storyTitle, type) {
+    const fb = loadFeedback();
+    if (type === 'like') {
+      if (fb.liked[storyId]) {
+        delete fb.liked[storyId];
+        showToast('評価を取り消しました');
+      } else {
+        fb.liked[storyId] = { title: storyTitle, date: '2026-12-04' };
+        delete fb.disliked[storyId];
+        showToast('⭐ 興味ありとして記録しました');
+      }
+    } else {
+      if (fb.disliked[storyId]) {
+        delete fb.disliked[storyId];
+        showToast('評価を取り消しました');
+      } else {
+        fb.disliked[storyId] = { title: storyTitle, date: '2026-12-04' };
+        delete fb.liked[storyId];
+        showToast('✕ 興味なしとして記録しました');
+      }
+    }
+    saveFeedback(fb);
+    tryWriteFile(fb);
+    applyStates();
+  };
+
+  async function tryWriteFile(data) {
+    if (!window.showSaveFilePicker) return;
+    try {
+      if (!window._feedbackFileHandle) return;
+      const writable = await window._feedbackFileHandle.createWritable();
+      await writable.write(JSON.stringify(data, null, 2));
+      await writable.close();
+    } catch(e) {}
+  }
+
+  window.exportFeedback = async function() {
+    const fb = loadFeedback();
+    const json = JSON.stringify(fb, null, 2);
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: 'feedback.json',
+          types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+        });
+        window._feedbackFileHandle = handle;
+        const writable = await handle.createWritable();
+        await writable.write(json);
+        await writable.close();
+        showToast('✓ feedback.json に保存しました');
+      } catch(e) {
+        if (e.name !== 'AbortError') fallbackCopy(json);
+      }
+    } else {
+      fallbackCopy(json);
+    }
+  };
+
+  function fallbackCopy(json) {
+    try {
+      navigator.clipboard.writeText(json).then(() => showToast('📋 クリップボードにコピーしました'));
+    } catch(e) {
+      showToast('コピーに失敗しました', true);
+    }
+  }
+
+  let toastTimer;
+  window.showToast = function(msg, isError) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isError ? ' error' : '');
+    clearTimeout(toastTimer);
+    requestAnimationFrame(() => {
+      t.classList.add('show');
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    });
+  };
+
+  applyStates();
+})();
+</script>
+</body>
+</html>
