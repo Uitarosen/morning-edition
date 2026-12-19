@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Edition — 2026年12月20日</title>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --font: 'M PLUS Rounded 1c', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: #111; color: #fff; overflow-x: hidden; }
+
+    .masthead { background: #fff; color: #000; padding: 3rem 4rem 2.5rem; border-bottom: 6px solid #000; position: relative; overflow: hidden; }
+    .masthead::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, #000 0, #000 12px, transparent 12px, transparent 20px); }
+    .masthead-kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #777; margin-bottom: 0.6rem; }
+    .masthead-title { font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 900; line-height: 0.88; letter-spacing: -0.04em; margin-bottom: 1.8rem; }
+    .masthead-meta { display: flex; gap: 3rem; align-items: baseline; flex-wrap: wrap; }
+    .masthead-date { font-size: 1.5rem; font-weight: 700; }
+    .masthead-subtitle { font-size: 1rem; font-weight: 400; color: #555; max-width: 480px; line-height: 1.5; }
+    .masthead-issue { margin-left: auto; text-align: right; }
+    .masthead-issue span { display: block; }
+    .masthead-issue .iss-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #999; }
+    .masthead-issue .iss-num { font-size: 2.2rem; font-weight: 900; color: #000; }
+
+    .toc { background: #1a1a1a; padding: 1.5rem 4rem; display: flex; gap: 1.5rem; flex-wrap: wrap; border-bottom: 1px solid #333; }
+    .toc a { color: #aaa; text-decoration: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; transition: color 0.2s; }
+    .toc a:hover { color: #fff; }
+    .toc-num { color: #555; margin-right: 0.3em; }
+
+    .story { position: relative; overflow: hidden; }
+    .story-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 4rem; position: relative; z-index: 1; }
+    .story-num { font-size: clamp(6rem, 18vw, 16rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; opacity: 0.08; position: absolute; top: 1rem; right: 2rem; user-select: none; }
+    .story-badge { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.35em 0.9em; border-radius: 2px; margin-bottom: 1.5rem; }
+    .direct-badge { background: #FFD700; color: #000; }
+    .story-kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.8rem; }
+    .story-headline { font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    .story-body { font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 400; line-height: 1.8; max-width: 680px; opacity: 0.88; margin-bottom: 2rem; }
+    .story-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; font-size: 0.8rem; font-weight: 700; opacity: 0.5; }
+    .story-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .story-link { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.6em 1.4em; border-radius: 3px; text-decoration: none; transition: opacity 0.2s, transform 0.15s; }
+    .story-link:hover { opacity: 0.75; transform: translateY(-1px); }
+
+    .feedback-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .flag-btn { background: none; border: 1px solid currentColor; color: inherit; font-family: var(--font); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.5em 1em; border-radius: 3px; cursor: pointer; opacity: 0.32; transition: opacity 0.2s, background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; }
+    .flag-btn:hover { opacity: 0.72; transform: translateY(-1px); }
+    .flag-btn.like-btn.active { opacity: 1; background: rgba(255,215,0,0.15); border-color: #FFD700; color: #FFD700 !important; }
+    .flag-btn.dislike-btn.active { opacity: 1; background: rgba(255,60,60,0.12); border-color: #FF4444; color: #FF4444 !important; }
+
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: #1a1a1a; color: #fff; font-family: var(--font); font-size: 0.82rem; font-weight: 700; padding: 0.75em 1.4em; border-radius: 4px; border-left: 3px solid #00C853; z-index: 9999; opacity: 0; transform: translateY(10px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; box-shadow: 0 4px 24px rgba(0,0,0,0.45); }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-left-color: #FF5252; }
+
+    /* Story 1 — White */
+    .story-1 { background: #fff; color: #000; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+    .story-1 .story-num { color: #000; opacity: 0.04; }
+    .story-1 .story-kicker { color: #555; opacity: 1; }
+    .story-1 .story-headline { color: #000; }
+    .story-1 .story-body { color: #111; }
+    .story-1 .story-meta { color: #000; }
+    .story-1 .story-link.primary { background: #1a1a1a; color: #fff; }
+    .story-1 .story-link.secondary { background: #f0f0f0; color: #000; }
+    .story-1 .flag-btn { color: #000; }
+    .story-1-accent { position: absolute; bottom: 0; left: 0; width: 100%; height: 8px; background: linear-gradient(90deg, #E55B2D 0%, #C23F10 50%, #E55B2D 100%); }
+    .story-1 .headline-accent { display: inline-block; background: linear-gradient(135deg, #E55B2D 0%, #C23F10 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .orange-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.2rem; margin: 2rem 0; max-width: 680px; }
+    .orange-card { border: 2px solid rgba(0,0,0,0.12); background: rgba(0,0,0,0.03); border-radius: 6px; padding: 1.3rem 1.5rem; }
+    .orange-card-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #333; margin-bottom: 0.4rem; }
+    .orange-card-value { font-size: 1.05rem; font-weight: 900; color: #000; line-height: 1.3; }
+    .orange-card-sub { font-size: 0.75rem; color: #555; margin-top: 0.3rem; line-height: 1.4; }
+
+    /* Story 2 — Dark green */
+    .story-2 { background: #020a04; color: #c8f0d0; min-height: 80vh; }
+    .story-2::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 38%, rgba(20,160,70,0.16) 0%, transparent 65%); }
+    .story-2 .story-num { color: #14A046; opacity: 0.07; }
+    .story-2 .story-kicker { color: #30C060; opacity: 1; }
+    .story-2 .story-headline { color: #e0ffe8; }
+    .story-2 .story-body { color: #c8f0d0; }
+    .story-2 .story-meta { color: #30C060; opacity: 0.5; }
+    .story-2 .story-link.primary { background: #063820; color: #80ffb0; }
+    .story-2 .story-link.secondary { background: rgba(20,160,70,0.08); color: #a0e8b0; border: 1px solid rgba(20,160,70,0.22); }
+    .story-2 .flag-btn { color: #c8f0d0; }
+    .green-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .green-item { background: rgba(20,160,70,0.07); border-left: 3px solid #14A046; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .green-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #30C060; margin-bottom: 0.3rem; }
+    .green-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 3 — Dark purple */
+    .story-3 { background: #040010; color: #d8c8ff; min-height: 80vh; }
+    .story-3::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 38%, rgba(90,40,200,0.17) 0%, transparent 65%); }
+    .story-3 .story-num { color: #5A28C8; opacity: 0.07; }
+    .story-3 .story-kicker { color: #8050E0; opacity: 1; }
+    .story-3 .story-headline { color: #f0e8ff; }
+    .story-3 .story-body { color: #d8c8ff; }
+    .story-3 .story-meta { color: #8050E0; opacity: 0.5; }
+    .story-3 .story-link.primary { background: #200860; color: #d0a8ff; }
+    .story-3 .story-link.secondary { background: rgba(90,40,200,0.08); color: #c0a0f0; border: 1px solid rgba(90,40,200,0.22); }
+    .story-3 .flag-btn { color: #d8c8ff; }
+    .purple-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .purple-item { background: rgba(90,40,200,0.07); border-left: 3px solid #5A28C8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .purple-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #8050E0; margin-bottom: 0.3rem; }
+    .purple-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 4 — Dark navy/teal */
+    .story-4 { background: #00080c; color: #b8f0ff; min-height: 80vh; }
+    .story-4::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 38%, rgba(0,160,200,0.14) 0%, transparent 65%); }
+    .story-4 .story-num { color: #00A0C8; opacity: 0.07; }
+    .story-4 .story-kicker { color: #20C8E8; opacity: 1; }
+    .story-4 .story-headline { color: #e0f8ff; }
+    .story-4 .story-body { color: #b8f0ff; }
+    .story-4 .story-meta { color: #20C8E8; opacity: 0.5; }
+    .story-4 .story-link.primary { background: #004058; color: #80e8ff; }
+    .story-4 .story-link.secondary { background: rgba(0,160,200,0.08); color: #90d8f0; border: 1px solid rgba(0,160,200,0.22); }
+    .story-4 .flag-btn { color: #b8f0ff; }
+    .teal-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .teal-item { background: rgba(0,160,200,0.07); border-left: 3px solid #00A0C8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .teal-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #20C8E8; margin-bottom: 0.3rem; }
+    .teal-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 5 — Dark red */
+    .story-5 { background: #0a0000; color: #fff; min-height: 75vh; }
+    .story-5::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 38%, rgba(200,20,20,0.16) 0%, transparent 65%); }
+    .story-5 .story-num { color: #C81414; opacity: 0.07; }
+    .story-5 .story-kicker { color: #E84040; opacity: 1; }
+    .story-5 .story-headline { color: #fff; }
+    .story-5 .story-body { color: rgba(255,255,255,0.88); }
+    .story-5 .story-meta { color: #E84040; opacity: 0.5; }
+    .story-5 .story-link.primary { background: #6a0000; color: #fff; }
+    .story-5 .story-link.secondary { background: rgba(255,255,255,0.07); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+    .story-5 .flag-btn { color: #fff; }
+    .red-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .red-item { background: rgba(200,20,20,0.07); border-left: 3px solid #C81414; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .red-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E84040; margin-bottom: 0.3rem; }
+    .red-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 6 — Dark amber */
+    .story-6 { background: #0a0300; color: #ffe0b8; min-height: 75vh; }
+    .story-6::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(210,90,20,0.18) 0%, transparent 65%); }
+    .story-6 .story-num { color: #D05A14; opacity: 0.07; }
+    .story-6 .story-kicker { color: #E88040; opacity: 1; }
+    .story-6 .story-headline { color: #fff0d8; }
+    .story-6 .story-body { color: #ffe0b8; }
+    .story-6 .story-meta { color: #E88040; opacity: 0.5; }
+    .story-6 .story-link.primary { background: #6a2400; color: #ffc880; }
+    .story-6 .story-link.secondary { background: rgba(210,90,20,0.08); color: #ffb870; border: 1px solid rgba(210,90,20,0.22); }
+    .story-6 .flag-btn { color: #ffe0b8; }
+    .amber-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .amber-item { background: rgba(210,90,20,0.07); border-left: 3px solid #D05A14; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .amber-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E88040; margin-bottom: 0.3rem; }
+    .amber-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 7 — Dark gold */
+    .story-7 { background: #080500; color: #fff; min-height: 70vh; }
+    .story-7::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(190,145,10,0.15) 0%, transparent 65%); }
+    .story-7 .story-num { color: #BE9110; opacity: 0.06; }
+    .story-7 .story-kicker { color: #D4A820; opacity: 1; }
+    .story-7 .story-headline { color: #fff; }
+    .story-7 .story-body { color: rgba(255,255,255,0.88); }
+    .story-7 .story-meta { color: #D4A820; opacity: 0.5; }
+    .story-7 .story-link.primary { background: #604000; color: #ffe070; }
+    .story-7 .story-link.secondary { background: rgba(255,255,255,0.07); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+    .story-7 .flag-btn { color: #fff; }
+    .gold-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .gold-item { background: rgba(190,145,10,0.07); border-left: 3px solid #BE9110; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .gold-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #D4A820; margin-bottom: 0.3rem; }
+    .gold-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 8 — Slate blue */
+    .story-8 { background: #040810; color: #c8d8f0; min-height: 70vh; }
+    .story-8::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 35%, rgba(50,90,170,0.16) 0%, transparent 65%); }
+    .story-8 .story-num { color: #3258A8; opacity: 0.07; }
+    .story-8 .story-kicker { color: #5878C8; opacity: 1; }
+    .story-8 .story-headline { color: #e8f0ff; }
+    .story-8 .story-body { color: #c8d8f0; }
+    .story-8 .story-meta { color: #5878C8; opacity: 0.5; }
+    .story-8 .story-link.primary { background: #101e50; color: #fff; }
+    .story-8 .story-link.secondary { background: rgba(50,90,170,0.08); color: #b0c8e8; border: 1px solid rgba(50,90,170,0.22); }
+    .story-8 .flag-btn { color: #c8d8f0; }
+    .slate-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .slate-item { background: rgba(50,90,170,0.07); border-left: 3px solid #3258A8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .slate-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #5878C8; margin-bottom: 0.3rem; }
+    .slate-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 9 — Dark cyan */
+    .story-9 { background: #000c10; color: #b8e8f0; min-height: 70vh; }
+    .story-9::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 40%, rgba(0,130,160,0.14) 0%, transparent 65%); }
+    .story-9 .story-num { color: #0080A0; opacity: 0.07; }
+    .story-9 .story-kicker { color: #20B0D0; opacity: 1; }
+    .story-9 .story-headline { color: #e0f4ff; }
+    .story-9 .story-body { color: #b8e8f0; }
+    .story-9 .story-meta { color: #20B0D0; opacity: 0.5; }
+    .story-9 .story-link.primary { background: #003848; color: #80d8f0; }
+    .story-9 .story-link.secondary { background: rgba(0,130,160,0.08); color: #90cce0; border: 1px solid rgba(0,130,160,0.22); }
+    .story-9 .flag-btn { color: #b8e8f0; }
+    .cyan-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .cyan-item { background: rgba(0,130,160,0.07); border-left: 3px solid #0080A0; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .cyan-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #20B0D0; margin-bottom: 0.3rem; }
+    .cyan-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 10 — Magenta */
+    .story-10 { background: #080004; color: #ffc8e8; min-height: 70vh; }
+    .story-10::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(190,20,90,0.15) 0%, transparent 65%); }
+    .story-10 .story-num { color: #BE1458; opacity: 0.07; }
+    .story-10 .story-kicker { color: #E04080; opacity: 1; }
+    .story-10 .story-headline { color: #fff0f8; }
+    .story-10 .story-body { color: #ffc8e8; }
+    .story-10 .story-meta { color: #E04080; opacity: 0.5; }
+    .story-10 .story-link.primary { background: #500030; color: #ffb0d8; }
+    .story-10 .story-link.secondary { background: rgba(190,20,90,0.08); color: #f090c0; border: 1px solid rgba(190,20,90,0.22); }
+    .story-10 .flag-btn { color: #ffc8e8; }
+    .mag-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .mag-item { background: rgba(190,20,90,0.07); border-left: 3px solid #BE1458; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .mag-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E04080; margin-bottom: 0.3rem; }
+    .mag-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    .site-footer { background: #000; color: #555; padding: 3rem 4rem; display: flex; flex-direction: column; gap: 1.5rem; border-top: 1px solid #222; }
+    .footer-top { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+    .footer-brand { font-size: 1.4rem; font-weight: 900; color: #fff; }
+    .footer-meta { font-size: 0.75rem; line-height: 1.6; }
+    .export-btn { background: #222; border: 1px solid #444; color: #fff; font-family: var(--font); font-size: 0.8rem; font-weight: 700; padding: 0.7em 1.5em; border-radius: 3px; cursor: pointer; letter-spacing: 0.08em; transition: background 0.2s; }
+    .export-btn:hover { background: #333; }
+    .footer-note { font-size: 0.7rem; opacity: 0.5; }
+
+    @media (max-width: 768px) {
+      .masthead, .toc, .story-inner, .site-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .story-num { display: none; }
+      .masthead-meta { gap: 1rem; }
+      .masthead-issue { margin-left: 0; }
+      .orange-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<nav style="background:#1a1a1a;border-bottom:1px solid #333;padding:0.55rem 2rem;font-family:'M PLUS Rounded 1c','Hiragino Sans','Noto Sans JP',sans-serif;position:sticky;top:0;z-index:999;">
+  <a href="./index.html" style="color:#aaa;text-decoration:none;font-size:0.8rem;font-weight:700;letter-spacing:0.03em;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#aaa'">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    アーカイブへ戻る
+  </a>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-kicker">Hacker News — Morning Edition</div>
+  <h1 class="masthead-title">Morning<br>Edition</h1>
+  <div class="masthead-meta">
+    <div>
+      <div class="masthead-date">2026年12月20日 日曜日</div>
+      <div class="masthead-subtitle">Claudeの研究制限と反発 · 1Password侵害の全容 · 冬眠する人間 · 今日の10本</div>
+    </div>
+    <div class="masthead-issue">
+      <span class="iss-label">Issue</span>
+      <span class="iss-num">No.215</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1"><span class="toc-num">01</span>⚡ 次のOpusはLLM事前学習研究をブロック——739pt</a>
+  <a href="#s2"><span class="toc-num">02</span>⚡ Opus 5.5が生物系コードを拒否との報告——788pt</a>
+  <a href="#s3"><span class="toc-num">03</span>⚡ 「Anthropic除外」MITライセンス——1468pt</a>
+  <a href="#s4"><span class="toc-num">04</span>偽の採用面接から1Password侵害——202pt</a>
+  <a href="#s5"><span class="toc-num">05</span>警官がFlockで妻と娘を追跡か——129pt</a>
+  <a href="#s6"><span class="toc-num">06</span>全盲の開発者にコードはどう見えるか——96pt</a>
+  <a href="#s7"><span class="toc-num">07</span>冬に「冬眠」した女性の症例——73pt</a>
+  <a href="#s8"><span class="toc-num">08</span>ナバホ織りで描くICチップ——105pt</a>
+  <a href="#s9"><span class="toc-num">09</span>AIが書いたMP3エンコーダFLAME——46pt</a>
+  <a href="#s10"><span class="toc-num">10</span>AI攻撃を惑わすChicane——54pt</a>
+</nav>
+
+<section class="story story-1" id="s1">
+  <div class="story-num">01</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+<div class="story-kicker">AI / Anthropic / Claude — 2026-12-20</div>
+    <h2 class="story-headline"><span class="headline-accent">次のOpusから</span><br>LLM事前学習の研究を<br>ブロックへ</h2>
+    <div class="story-body">Anthropicが、ClaudeをAI研究に使うことへの制限を広げると発表した。次のOpusモデルから、大規模言語モデル（LLM）作りの第一段階である事前学習の研究をブロックする。Fable 5.2以降は、公開モデルがLLM研究開発で上達する速さを抑える訓練上の変更も入れている。</div>
+    <div class="orange-grid"><div class="orange-card"><div class="orange-card-label">ブロックされる範囲</div><div class="orange-card-sub"><strong>AI研究のすべてではない</strong>——コーディングや、LLM以外（金融モデル、推薦システム、不正検知など）の機械学習は対象外。ただしLLM学習まわりでは誤検知もありうるとしている。</div></div><div class="orange-card"><div class="orange-card-label">使う側への影響</div><div class="orange-card-sub"><strong>ブロックは画面に表示される</strong>——止められた作業は、以前のClaudeモデルで続けられる。6月に導入した「黙って応答を弱める」安全策については、間違いだったと認めている。</div></div><div class="orange-card"><div class="orange-card-label">理由とHNの反応</div><div class="orange-card-sub"><strong>安全のためか、競合排除か</strong>——Anthropicはアルゴリズム改良が制御不能な能力向上につながることを理由に挙げる。一方、自社の内部研究モデルには制限がなく、HNでは「はしごを外す行為」「偽善」といった批判が目立った。同日は、同社を科学の自由への脅威だと批判するX投稿も1709ptを集めた。</div></div></div>
+    <div class="story-meta"><span>出典: anthropic.com</span><span>↑739pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">公式発表を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50960304" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="anthropic-ai-research-safeguards" data-type="like" onclick="toggleFlag('anthropic-ai-research-safeguards','Expanding our safeguards on AI research','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="anthropic-ai-research-safeguards" data-type="dislike" onclick="toggleFlag('anthropic-ai-research-safeguards','Expanding our safeguards on AI research','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+  <div class="story-1-accent"></div>
+</section>
+
+<section class="story story-2" id="s2">
+  <div class="story-num">02</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+<div class="story-kicker">AI / Claude / 安全対策の誤検知 — 2026-12-20</div>
+    <h2 class="story-headline">「生物学っぽい」だけで<br>Opus 5.5が<br>コードを拒否？</h2>
+    <div class="story-body">生物医学の研究者が、Opus 5.5に生物系の機械学習コードを一切手伝ってもらえなくなったとHNに投稿し、788ptを集めた。健常ドナーの血液細胞データを解析しているだけなのに、[bio]の安全対策でセッションが止められるという。これは投稿者の報告で、原因や範囲は確認されていない。</div>
+    <div class="green-items"><div class="green-item"><div class="green-label">報告の内容</div><div class="green-text"><strong>数日前から急に悪化</strong>——Claude For Scienceを約2か月快適に使っていたが、直近でコード作業も、ごく一般的なバイオ情報学ツールの研究費申請の下調べも止められた。</div></div><div class="green-item"><div class="green-label">回避できた例</div><div class="green-text"><strong>Fable 5.2は今のところ動く</strong>——投稿者によれば、同じ作業でもFable 5.2は対応してくれる。止められたときはモデルを切り替える手がある（保証はない）。</div></div><div class="green-item"><div class="green-label">HNの反応</div><div class="green-text"><strong>同様の不満と、再現例の依頼</strong>——大学でAIツールを支援する人は「当たり外れがあり、不安定さが一番の問題」と述べた。具体的なやり取りを共有してほしいという声も出た。</div></div></div>
+    <div class="story-meta"><span>出典: news.ycombinator.com</span><span>↑788pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://news.ycombinator.com/item?id=50968353" target="_blank" rel="noopener">投稿と議論を読む →</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="opus-5-5-bio-refusals" data-type="like" onclick="toggleFlag('opus-5-5-bio-refusals','Tell HN: Opus 5.5 refuses to work on any biology-adjacent code','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="opus-5-5-bio-refusals" data-type="dislike" onclick="toggleFlag('opus-5-5-bio-refusals','Tell HN: Opus 5.5 refuses to work on any biology-adjacent code','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-3" id="s3">
+  <div class="story-num">03</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+<div class="story-kicker">オープンソース文化 / ライセンス / AI — 2026-12-20</div>
+    <h2 class="story-headline">「Anthropicだけお断り」<br>MITライセンスが<br>1468pt</h2>
+    <div class="story-body">MIT風の条件で誰にでも利用を認めつつ、Anthropicだけを除外する「MITNC-1.0」が公開され、本日の選定の中で最多の1468ptを集めた。上の研究制限の発表への抗議として作られている。Claudeで作業するなら、依存先のLICENSEがこれになっていないか気にかけたい。</div>
+    <div class="purple-items"><div class="purple-item"><div class="purple-label">何が禁じられるか</div><div class="purple-text"><strong>Anthropicの利用全般</strong>——同社と関連会社、代理で動く人員、クローラー、学習・評価パイプライン、製品、内部研究モデルが対象。コードだけでなく文章、データセット、重み、プロンプトも含む。</div></div><div class="purple-item"><div class="purple-label">注意点</div><div class="purple-text"><strong>オープンソースライセンスではない</strong>——特定の相手を排除するため、SPDXでは独自識別子 LicenseRef-MITNC-1.0 を使うと説明されている。Claude製品も除外対象に挙げられている。</div></div><div class="purple-item"><div class="purple-label">HNの反応</div><div class="purple-text"><strong>実効性に疑問</strong>——「法的に執行するのは難しそうだが意思表示にはなる」「そもそも今もライセンスは守られていないのでは」「冗談にしても面白くない」などの声が出た。</div></div></div>
+    <div class="story-meta"><span>出典: github.com/the-shop/mitnc</span><span>↑1468pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">リポジトリを見る →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50966598" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="mit-no-claude-license" data-type="like" onclick="toggleFlag('mit-no-claude-license','MIT + NO CLAUDE License (MITNC-1.0)','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="mit-no-claude-license" data-type="dislike" onclick="toggleFlag('mit-no-claude-license','MIT + NO CLAUDE License (MITNC-1.0)','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-4" id="s4">
+  <div class="story-num">04</div>
+  <div class="story-inner">
+    <div class="story-kicker">セキュリティ / サプライチェーン / ソーシャルエンジニアリング — 2026-12-20</div>
+    <h2 class="story-headline">偽の採用面接から<br>本番侵入——1Password、<br>社用Linuxを廃止へ</h2>
+    <div class="story-body">1Passwordが、顧客データと非公開ソースコードが盗まれた侵害の原因分析を公開した。開発者がLinkedInで偽の採用担当者に誘われ、私物PCでコーディング課題を実行したのが発端だった。保管庫（Vault）の暗号化データにアクセスされた証拠はないとしている。</div>
+    <div class="teal-items"><div class="teal-item"><div class="teal-label">侵入の経路</div><div class="teal-text"><strong>私物PCから社用マシンへ</strong>——既存のSSH接続で、必須のセキュリティツールが揃っていない社用Linux機に移動。GitHubトークンを盗み、レビューを経ないタグ付けデプロイを突いて本番でコードを動かした。</div></div><div class="teal-item"><div class="teal-label">被害</div><div class="teal-text"><strong>米国環境の顧客データ</strong>——不正コードは24分間稼働し、氏名、メールアドレス、アカウント情報、一部の復旧・招待メール用トークンが盗まれた。</div></div><div class="teal-item"><div class="teal-label">今日できること</div><div class="teal-text"><strong>面接課題は隔離して実行</strong>——知らない相手のコードは使い捨てのVMで動かす。私物機から仕事用機へのSSH接続を見直し、デプロイにもレビュー必須の仕組みをかける。</div></div></div>
+    <div class="story-meta"><span>出典: theregister.com</span><span>↑202pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662" target="_blank" rel="noopener">記事を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50965782" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="1password-linux-breach-postmortem" data-type="like" onclick="toggleFlag('1password-linux-breach-postmortem','1Password to stop using Linux devices after fake job interview led to breach','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="1password-linux-breach-postmortem" data-type="dislike" onclick="toggleFlag('1password-linux-breach-postmortem','1Password to stop using Linux devices after fake job interview led to breach','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-5" id="s5">
+  <div class="story-num">05</div>
+  <div class="story-inner">
+    <div class="story-kicker">プライバシー / 監視 / ナンバープレート読取り — 2026-12-20</div>
+    <h2 class="story-headline">警官が監視カメラで<br>妻と娘を2年間追跡——<br>検察が起訴</h2>
+    <div class="story-body">米カリフォルニア州ニューポートビーチの警官が、署のFlock（ナンバープレート自動読取り）アカウントを使い、離婚手続き中の妻と10代の娘の車を追跡したとして起訴された。重罪6件で、有罪が確定したわけではない。</div>
+    <div class="red-items"><div class="red-item"><div class="red-label">検察の主張</div><div class="red-text"><strong>1000回超の検索</strong>——2024年6月から2026年6月に、4つのナンバーを正当な理由なく検索したとされる。</div></div><div class="red-item"><div class="red-label">歯止めが効かなかった点</div><div class="red-text"><strong>理由欄は入力できれば通る</strong>——Flockは検索ごとに捜査上の理由を求めるが、無関係な事件番号を入れて回避したとされる。</div></div><div class="red-item"><div class="red-label">関連する話題</div><div class="red-text"><strong>ペンシルベニアでも法的な疑問</strong>——同日のフロントページには、ナンバープレートカメラが州の監視規制法に違反しているようだという地元紙の報道も上がった。</div></div></div>
+    <div class="story-meta"><span>出典: latimes.com</span><span>↑129pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://www.latimes.com/california/story/2026-12-18/newport-beach-police-officer-tracked-ex-wife-daughter-flock-cameras-prosecutors-allege" target="_blank" rel="noopener">記事を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50968279" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="flock-cop-stalking" data-type="like" onclick="toggleFlag('flock-cop-stalking','SoCal cop tracked wife with Flock cameras for 2 years, prosecutors say','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="flock-cop-stalking" data-type="dislike" onclick="toggleFlag('flock-cop-stalking','SoCal cop tracked wife with Flock cameras for 2 years, prosecutors say','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-6" id="s6">
+  <div class="story-num">06</div>
+  <div class="story-inner">
+    <div class="story-kicker">開発ツール / アクセシビリティ — 2026-12-20</div>
+    <h2 class="story-headline">全盲の開発者に<br>コードはどう<br>「見える」のか</h2>
+    <div class="story-body">全盲のプログラマーが、自分の開発環境とコードの思い浮かべ方を書いた記事。スクリーンリーダーを毎分約910語で読み上げさせ、頭の中ではコードを点字で思い描いているという。</div>
+    <div class="amber-items"><div class="amber-item"><div class="amber-label">耳で読む</div><div class="amber-text"><strong>インデントは音の高さで</strong>——NVDAは行を読みながら、字下げの深さに応じた高さの音を鳴らす。記号読みは控えめにしつつ、波括弧は読ませる設定にしている。</div></div><div class="amber-item"><div class="amber-label">道具立て</div><div class="amber-text"><strong>驚くほどシンプル</strong>——Notepad2（MacではCotEditor）とripgrepが中心で、自動補完は使わない。rgで行番号を調べ、エディタで移動する。</div></div><div class="amber-item"><div class="amber-label">点字の世界</div><div class="amber-text"><strong>3つの点字体系が混在</strong>——array[i + 1] なら、角括弧はUEB、プラスは数学用のNemeth、数字は一段下げた形で思い浮かべるという。</div></div></div>
+    <div class="story-meta"><span>出典: quin.fyi</span><span>↑96pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://quin.fyi/posts/what-code-looks-like.html" target="_blank" rel="noopener">記事を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50965110" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="blind-programmer-code" data-type="like" onclick="toggleFlag('blind-programmer-code','What code looks like when you\'re blind','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="blind-programmer-code" data-type="dislike" onclick="toggleFlag('blind-programmer-code','What code looks like when you\'re blind','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-7" id="s7">
+  <div class="story-num">07</div>
+  <div class="story-inner">
+    <div class="story-kicker">科学 / 生理学 / 冬眠 — 2026-12-20</div>
+    <h2 class="story-headline">30年以上、<br>冬になると<br>「冬眠」した女性</h2>
+    <div class="story-body">冬が来るたびに活動が落ちて低体温になる状態を、成人後ずっと繰り返した患者の症例が報告された。アムステルダム大学医療センターのChun-Xia Yi准教授は「冬眠様症候群」と呼んでいる。</div>
+    <div class="gold-items"><div class="gold-item"><div class="gold-label">症状</div><div class="gold-text"><strong>体温は31℃まで低下</strong>——多くの人なら臓器不全で命に関わる水準だが、合併症なく回復を繰り返した。57歳のとき、この症状とは無関係の肺炎で亡くなった。</div></div><div class="gold-item"><div class="gold-label">手がかり</div><div class="gold-text"><strong>視床下部の変化</strong>——死後の調査で、視床下部のシナプトフィジンが少ないことが分かった。冬眠する動物にも見られる特徴だという。現在ゲノム解析が進んでいる。</div></div><div class="gold-item"><div class="gold-label">将来の可能性</div><div class="gold-text"><strong>人工冬眠の研究へ</strong>——重症患者が治療を受けるまで持ちこたえられるよう、冬眠を誘導する方法につながることが期待されている。</div></div></div>
+    <div class="story-meta"><span>出典: theguardian.com</span><span>↑73pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter" target="_blank" rel="noopener">記事を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50961166" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="human-hibernation-syndrome" data-type="like" onclick="toggleFlag('human-hibernation-syndrome','Woman experienced hibernation-like state in winter for more than 30 years','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="human-hibernation-syndrome" data-type="dislike" onclick="toggleFlag('human-hibernation-syndrome','Woman experienced hibernation-like state in winter for more than 30 years','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-8" id="s8">
+  <div class="story-num">08</div>
+  <div class="story-inner">
+    <div class="story-kicker">クリエイティブ / 半導体史 / 工芸 — 2026-12-20</div>
+    <h2 class="story-headline">ナバホ織りで描く<br>1967年の<br>ICチップ</h2>
+    <div class="story-body">ナバホ（ディネ）の織り手Marilou Schultzさんが、1967年のチップLM100を約1000倍に拡大した織物を制作した。Ken Shirriffさんのブログが、作品とチップの中身の対応を解説している。</div>
+    <div class="slate-items"><div class="slate-item"><div class="slate-label">題材</div><div class="slate-text"><strong>初のワンチップ電圧レギュレータ</strong>——LM100は、多数の部品が必要だった電圧調整回路の大部分を小さなチップに置き換え、回路を簡単で安価にした。</div></div><div class="slate-item"><div class="slate-label">作り方</div><div class="slate-text"><strong>伝統的な直立織機で数か月</strong>——細い単糸の羊毛と鮮やかなアニリン染料を使った。黒と白の線が交わる部分は、灰色の糸に切り替えて表現している。</div></div><div class="slate-item"><div class="slate-label">背景</div><div class="slate-text"><strong>織りと半導体の縁</strong>——Schultzさんは1994年にIntelの依頼でPentiumの織物を制作した。初期の半導体を組み立てたのは、ナバホの女性たちでもあった。</div></div></div>
+    <div class="story-meta"><span>出典: righto.com</span><span>↑105pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html" target="_blank" rel="noopener">記事を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50967977" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="navajo-chip-weaving" data-type="like" onclick="toggleFlag('navajo-chip-weaving','Brilliant computer chip Dine weaving','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="navajo-chip-weaving" data-type="dislike" onclick="toggleFlag('navajo-chip-weaving','Brilliant computer chip Dine weaving','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-9" id="s9">
+  <div class="story-num">09</div>
+  <div class="story-inner">
+    <div class="story-kicker">音声 / 開発ツール / AIコーディング — 2026-12-20</div>
+    <h2 class="story-headline">AIが書いた改造LAME<br>「FLAME」——<br>MP3はまだ伸びる</h2>
+    <div class="story-body">ポッドキャストアプリOvercastのMarco Armentさんが、MP3エンコーダLAMEをポッドキャスト向けに改造した「FLAME」を公開した。改造部分と文書の大半はAIが書いたと明記している。</div>
+    <div class="cyan-items"><div class="cyan-item"><div class="cyan-label">性能（作者の評価）</div><div class="cyan-text"><strong>96kでLAMEの128k相当</strong>——特に64〜128kbpsで品質が大きく向上し、高速化もしたという。出力は標準のCBR MP3なので、どのプレーヤーでも再生できる。</div></div><div class="cyan-item"><div class="cyan-label">すぐ試す</div><div class="cyan-text"><strong>コマンド一発</strong>——ビルド後は lame --cbr -b 64 input.wav output.mp3 で使える。CBRではFLAMEが標準で有効になる。</div></div><div class="cyan-item"><div class="cyan-label">制限</div><div class="cyan-text"><strong>対象はCBRのみ</strong>——VBRとABRは従来のまま。Forecastには標準エンコーダとして組み込み済み。</div></div></div>
+    <div class="story-meta"><span>出典: github.com/marcoarment/flame</span><span>↑46pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://github.com/marcoarment/flame" target="_blank" rel="noopener">リポジトリを見る →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50945868" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="flame-mp3-encoder" data-type="like" onclick="toggleFlag('flame-mp3-encoder','FLAME: Modified LAME MP3 encoder','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="flame-mp3-encoder" data-type="dislike" onclick="toggleFlag('flame-mp3-encoder','FLAME: Modified LAME MP3 encoder','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-10" id="s10">
+  <div class="story-num">10</div>
+  <div class="story-inner">
+    <div class="story-kicker">セキュリティ / AIエージェント / OSS — 2026-12-20</div>
+    <h2 class="story-headline">AI攻撃エージェントを<br>偽ページに誘い込む<br>「Chicane」</h2>
+    <div class="story-body">Manifoldが、AIを使った攻撃からサイトやAPIを守る無料のオープンソースツール「Chicane」を公開した。ルールに合うリクエストには架空の記録が並ぶ偽ページを返し、本物のアプリには届かせない。</div>
+    <div class="mag-items"><div class="mag-item"><div class="mag-label">仕組み</div><div class="mag-text"><strong>何を狙ったかが見える</strong>——エージェントがどの記録を開き、何を変えようとしたかを追える。訪問者ごとの偽キーを配り、後で使われたら元のセッションを特定できる。</div></div><div class="mag-item"><div class="mag-label">実験結果（開発元発表）</div><div class="mag-text"><strong>Claude Mythos 5.2で4,707件→27件</strong>——侵入テストツールStrixの実験で、テストサイトに届くリクエストが減った。GLM 5.3では288件→120件。</div></div><div class="mag-item"><div class="mag-label">読むときの注意</div><div class="mag-text"><strong>各比較は1回ずつ</strong>——開発元自身が、モデルの予算は異なり、エージェントは毎回違う経路を取りうると断っている。まずはシャドーモードでログと突き合わせたい。</div></div></div>
+    <div class="story-meta"><span>出典: manifold.security</span><span>↑54pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://www.manifold.security/blog/chicane-open-source-web-decoy" target="_blank" rel="noopener">発表を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50967788" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="chicane-ai-decoy" data-type="like" onclick="toggleFlag('chicane-ai-decoy','Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="chicane-ai-decoy" data-type="dislike" onclick="toggleFlag('chicane-ai-decoy','Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">Morning Edition</div>
+    <button class="export-btn" onclick="exportFeedback()">フィードバックをエクスポート</button>
+  </div>
+  <div class="footer-meta">
+    Hacker News フロントページから選んだ本日の10本 · 2026年12月20日 · Issue No.215<br>
+    フィードバックはブラウザに自動保存されます（Chrome/Edge: Daily Newsフォルダへ直接書き込み）
+  </div>
+  <div class="footer-note">Generated by Claude · Sources: Hacker News Algolia API</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'morning-edition-feedback-v2';
+const TODAY = '2026-12-20';
+
+function loadFeedback() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"liked":{},"disliked":{}}'); }
+  catch { return { liked: {}, disliked: {} }; }
+}
+
+function saveFeedback(data) {
+  data.updatedAt = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function showToast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '') + ' show';
+  setTimeout(() => t.className = 'toast', 2800);
+}
+
+function handleStore(mode, fn) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('morning-edition', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('handles');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const req = fn(open.result.transaction('handles', mode).objectStore('handles'));
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    };
+  });
+}
+
+async function writeToFile(data) {
+  if (!window.showSaveFilePicker) return false;
+  try {
+    let fh = await handleStore('readonly', s => s.get('feedback')).catch(() => null);
+    if (fh && await fh.requestPermission({ mode: 'readwrite' }) !== 'granted') return false;
+    if (!fh) {
+      fh = await window.showSaveFilePicker({
+        suggestedName: 'feedback.json',
+        types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+      });
+      await handleStore('readwrite', s => s.put(fh, 'feedback')).catch(e => console.warn(e));
+    }
+    const w = await fh.createWritable();
+    await w.write(JSON.stringify(data, null, 2));
+    await w.close();
+    return true;
+  } catch (e) {
+    if (e.name === 'NotFoundError') await handleStore('readwrite', s => s.delete('feedback')).catch(() => {});
+    return false;
+  }
+}
+
+function applyStoredFlags() {
+  const data = loadFeedback();
+  document.querySelectorAll('.flag-btn').forEach(btn => {
+    const id = btn.dataset.story;
+    const type = btn.dataset.type;
+    if (type === 'like' && data.liked && data.liked[id]) btn.classList.add('active');
+    if (type === 'dislike' && data.disliked && data.disliked[id]) btn.classList.add('active');
+  });
+}
+
+async function toggleFlag(storyId, title, type) {
+  const data = loadFeedback();
+  if (!data.liked) data.liked = {};
+  if (!data.disliked) data.disliked = {};
+
+  const likeBtn = document.querySelector(`.like-btn[data-story="${storyId}"]`);
+  const dislikeBtn = document.querySelector(`.dislike-btn[data-story="${storyId}"]`);
+
+  if (type === 'like') {
+    if (data.liked[storyId]) {
+      delete data.liked[storyId];
+      likeBtn && likeBtn.classList.remove('active');
+    } else {
+      data.liked[storyId] = { title, date: TODAY };
+      delete data.disliked[storyId];
+      likeBtn && likeBtn.classList.add('active');
+      dislikeBtn && dislikeBtn.classList.remove('active');
+    }
+  } else {
+    if (data.disliked[storyId]) {
+      delete data.disliked[storyId];
+      dislikeBtn && dislikeBtn.classList.remove('active');
+    } else {
+      data.disliked[storyId] = { title, date: TODAY };
+      delete data.liked[storyId];
+      dislikeBtn && dislikeBtn.classList.add('active');
+      likeBtn && likeBtn.classList.remove('active');
+    }
+  }
+
+  saveFeedback(data);
+  const saved = await writeToFile(data);
+  showToast(saved ? '✓ フィードバックを保存しました' : '✓ ブラウザに保存しました（エクスポートで取得可）');
+}
+
+function exportFeedback() {
+  const data = loadFeedback();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'feedback.json';
+  a.click();
+  showToast('✓ フィードバックをダウンロードしました');
+}
+
+document.addEventListener('DOMContentLoaded', applyStoredFlags);
+</script>
+</body>
+</html>
