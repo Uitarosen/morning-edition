@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Edition — 2026年12月22日</title>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --font: 'M PLUS Rounded 1c', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: #111; color: #fff; overflow-x: hidden; }
+
+    .masthead { background: #fff; color: #000; padding: 3rem 4rem 2.5rem; border-bottom: 6px solid #000; position: relative; overflow: hidden; }
+    .masthead::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, #000 0, #000 12px, transparent 12px, transparent 20px); }
+    .masthead-kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #777; margin-bottom: 0.6rem; }
+    .masthead-title { font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 900; line-height: 0.88; letter-spacing: -0.04em; margin-bottom: 1.8rem; }
+    .masthead-meta { display: flex; gap: 3rem; align-items: baseline; flex-wrap: wrap; }
+    .masthead-date { font-size: 1.5rem; font-weight: 700; }
+    .masthead-subtitle { font-size: 1rem; font-weight: 400; color: #555; max-width: 480px; line-height: 1.5; }
+    .masthead-issue { margin-left: auto; text-align: right; }
+    .masthead-issue span { display: block; }
+    .masthead-issue .iss-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #999; }
+    .masthead-issue .iss-num { font-size: 2.2rem; font-weight: 900; color: #000; }
+
+    .toc { background: #1a1a1a; padding: 1.5rem 4rem; display: flex; gap: 1.5rem; flex-wrap: wrap; border-bottom: 1px solid #333; }
+    .toc a { color: #aaa; text-decoration: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; transition: color 0.2s; }
+    .toc a:hover { color: #fff; }
+    .toc-num { color: #555; margin-right: 0.3em; }
+
+    .story { position: relative; overflow: hidden; }
+    .story-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 4rem; position: relative; z-index: 1; }
+    .story-num { font-size: clamp(6rem, 18vw, 16rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; opacity: 0.08; position: absolute; top: 1rem; right: 2rem; user-select: none; }
+    .story-badge { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.35em 0.9em; border-radius: 2px; margin-bottom: 1.5rem; }
+    .direct-badge { background: #FFD700; color: #000; }
+    .story-kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.8rem; }
+    .story-headline { font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    .story-body { font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 400; line-height: 1.8; max-width: 680px; opacity: 0.88; margin-bottom: 2rem; }
+    .story-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; font-size: 0.8rem; font-weight: 700; opacity: 0.5; }
+    .story-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .story-link { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.6em 1.4em; border-radius: 3px; text-decoration: none; transition: opacity 0.2s, transform 0.15s; }
+    .story-link:hover { opacity: 0.75; transform: translateY(-1px); }
+
+    .feedback-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .flag-btn { background: none; border: 1px solid currentColor; color: inherit; font-family: var(--font); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.5em 1em; border-radius: 3px; cursor: pointer; opacity: 0.32; transition: opacity 0.2s, background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; }
+    .flag-btn:hover { opacity: 0.72; transform: translateY(-1px); }
+    .flag-btn.like-btn.active { opacity: 1; background: rgba(255,215,0,0.15); border-color: #FFD700; color: #FFD700 !important; }
+    .flag-btn.dislike-btn.active { opacity: 1; background: rgba(255,60,60,0.12); border-color: #FF4444; color: #FF4444 !important; }
+
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: #1a1a1a; color: #fff; font-family: var(--font); font-size: 0.82rem; font-weight: 700; padding: 0.75em 1.4em; border-radius: 4px; border-left: 3px solid #00C853; z-index: 9999; opacity: 0; transform: translateY(10px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; box-shadow: 0 4px 24px rgba(0,0,0,0.45); }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-left-color: #FF5252; }
+
+    /* Story 1 — White */
+    .story-1 { background: #fff; color: #000; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+    .story-1 .story-num { color: #000; opacity: 0.04; }
+    .story-1 .story-kicker { color: #555; opacity: 1; }
+    .story-1 .story-headline { color: #000; }
+    .story-1 .story-body { color: #111; }
+    .story-1 .story-meta { color: #000; }
+    .story-1 .story-link.primary { background: #1a1a1a; color: #fff; }
+    .story-1 .story-link.secondary { background: #f0f0f0; color: #000; }
+    .story-1 .flag-btn { color: #000; }
+    .story-1-accent { position: absolute; bottom: 0; left: 0; width: 100%; height: 8px; background: linear-gradient(90deg, #E55B2D 0%, #C23F10 50%, #E55B2D 100%); }
+    .story-1 .headline-accent { display: inline-block; background: linear-gradient(135deg, #E55B2D 0%, #C23F10 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .orange-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.2rem; margin: 2rem 0; max-width: 680px; }
+    .orange-card { border: 2px solid rgba(0,0,0,0.12); background: rgba(0,0,0,0.03); border-radius: 6px; padding: 1.3rem 1.5rem; }
+    .orange-card-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #333; margin-bottom: 0.4rem; }
+    .orange-card-value { font-size: 1.05rem; font-weight: 900; color: #000; line-height: 1.3; }
+    .orange-card-sub { font-size: 0.75rem; color: #555; margin-top: 0.3rem; line-height: 1.4; }
+
+    /* Story 2 — Dark green */
+    .story-2 { background: #020a04; color: #c8f0d0; min-height: 80vh; }
+    .story-2::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 38%, rgba(20,160,70,0.16) 0%, transparent 65%); }
+    .story-2 .story-num { color: #14A046; opacity: 0.07; }
+    .story-2 .story-kicker { color: #30C060; opacity: 1; }
+    .story-2 .story-headline { color: #e0ffe8; }
+    .story-2 .story-body { color: #c8f0d0; }
+    .story-2 .story-meta { color: #30C060; opacity: 0.5; }
+    .story-2 .story-link.primary { background: #063820; color: #80ffb0; }
+    .story-2 .story-link.secondary { background: rgba(20,160,70,0.08); color: #a0e8b0; border: 1px solid rgba(20,160,70,0.22); }
+    .story-2 .flag-btn { color: #c8f0d0; }
+    .green-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .green-item { background: rgba(20,160,70,0.07); border-left: 3px solid #14A046; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .green-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #30C060; margin-bottom: 0.3rem; }
+    .green-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 3 — Dark purple */
+    .story-3 { background: #040010; color: #d8c8ff; min-height: 80vh; }
+    .story-3::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 38%, rgba(90,40,200,0.17) 0%, transparent 65%); }
+    .story-3 .story-num { color: #5A28C8; opacity: 0.07; }
+    .story-3 .story-kicker { color: #8050E0; opacity: 1; }
+    .story-3 .story-headline { color: #f0e8ff; }
+    .story-3 .story-body { color: #d8c8ff; }
+    .story-3 .story-meta { color: #8050E0; opacity: 0.5; }
+    .story-3 .story-link.primary { background: #200860; color: #d0a8ff; }
+    .story-3 .story-link.secondary { background: rgba(90,40,200,0.08); color: #c0a0f0; border: 1px solid rgba(90,40,200,0.22); }
+    .story-3 .flag-btn { color: #d8c8ff; }
+    .purple-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .purple-item { background: rgba(90,40,200,0.07); border-left: 3px solid #5A28C8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .purple-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #8050E0; margin-bottom: 0.3rem; }
+    .purple-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 4 — Dark navy/teal */
+    .story-4 { background: #00080c; color: #b8f0ff; min-height: 80vh; }
+    .story-4::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 38%, rgba(0,160,200,0.14) 0%, transparent 65%); }
+    .story-4 .story-num { color: #00A0C8; opacity: 0.07; }
+    .story-4 .story-kicker { color: #20C8E8; opacity: 1; }
+    .story-4 .story-headline { color: #e0f8ff; }
+    .story-4 .story-body { color: #b8f0ff; }
+    .story-4 .story-meta { color: #20C8E8; opacity: 0.5; }
+    .story-4 .story-link.primary { background: #004058; color: #80e8ff; }
+    .story-4 .story-link.secondary { background: rgba(0,160,200,0.08); color: #90d8f0; border: 1px solid rgba(0,160,200,0.22); }
+    .story-4 .flag-btn { color: #b8f0ff; }
+    .teal-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .teal-item { background: rgba(0,160,200,0.07); border-left: 3px solid #00A0C8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .teal-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #20C8E8; margin-bottom: 0.3rem; }
+    .teal-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 5 — Dark red */
+    .story-5 { background: #0a0000; color: #fff; min-height: 75vh; }
+    .story-5::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 38%, rgba(200,20,20,0.16) 0%, transparent 65%); }
+    .story-5 .story-num { color: #C81414; opacity: 0.07; }
+    .story-5 .story-kicker { color: #E84040; opacity: 1; }
+    .story-5 .story-headline { color: #fff; }
+    .story-5 .story-body { color: rgba(255,255,255,0.88); }
+    .story-5 .story-meta { color: #E84040; opacity: 0.5; }
+    .story-5 .story-link.primary { background: #6a0000; color: #fff; }
+    .story-5 .story-link.secondary { background: rgba(255,255,255,0.07); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+    .story-5 .flag-btn { color: #fff; }
+    .red-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .red-item { background: rgba(200,20,20,0.07); border-left: 3px solid #C81414; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .red-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E84040; margin-bottom: 0.3rem; }
+    .red-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 6 — Dark amber */
+    .story-6 { background: #0a0300; color: #ffe0b8; min-height: 75vh; }
+    .story-6::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(210,90,20,0.18) 0%, transparent 65%); }
+    .story-6 .story-num { color: #D05A14; opacity: 0.07; }
+    .story-6 .story-kicker { color: #E88040; opacity: 1; }
+    .story-6 .story-headline { color: #fff0d8; }
+    .story-6 .story-body { color: #ffe0b8; }
+    .story-6 .story-meta { color: #E88040; opacity: 0.5; }
+    .story-6 .story-link.primary { background: #6a2400; color: #ffc880; }
+    .story-6 .story-link.secondary { background: rgba(210,90,20,0.08); color: #ffb870; border: 1px solid rgba(210,90,20,0.22); }
+    .story-6 .flag-btn { color: #ffe0b8; }
+    .amber-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .amber-item { background: rgba(210,90,20,0.07); border-left: 3px solid #D05A14; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .amber-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E88040; margin-bottom: 0.3rem; }
+    .amber-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 7 — Dark gold */
+    .story-7 { background: #080500; color: #fff; min-height: 70vh; }
+    .story-7::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(190,145,10,0.15) 0%, transparent 65%); }
+    .story-7 .story-num { color: #BE9110; opacity: 0.06; }
+    .story-7 .story-kicker { color: #D4A820; opacity: 1; }
+    .story-7 .story-headline { color: #fff; }
+    .story-7 .story-body { color: rgba(255,255,255,0.88); }
+    .story-7 .story-meta { color: #D4A820; opacity: 0.5; }
+    .story-7 .story-link.primary { background: #604000; color: #ffe070; }
+    .story-7 .story-link.secondary { background: rgba(255,255,255,0.07); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+    .story-7 .flag-btn { color: #fff; }
+    .gold-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .gold-item { background: rgba(190,145,10,0.07); border-left: 3px solid #BE9110; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .gold-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #D4A820; margin-bottom: 0.3rem; }
+    .gold-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 8 — Slate blue */
+    .story-8 { background: #040810; color: #c8d8f0; min-height: 70vh; }
+    .story-8::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 35%, rgba(50,90,170,0.16) 0%, transparent 65%); }
+    .story-8 .story-num { color: #3258A8; opacity: 0.07; }
+    .story-8 .story-kicker { color: #5878C8; opacity: 1; }
+    .story-8 .story-headline { color: #e8f0ff; }
+    .story-8 .story-body { color: #c8d8f0; }
+    .story-8 .story-meta { color: #5878C8; opacity: 0.5; }
+    .story-8 .story-link.primary { background: #101e50; color: #fff; }
+    .story-8 .story-link.secondary { background: rgba(50,90,170,0.08); color: #b0c8e8; border: 1px solid rgba(50,90,170,0.22); }
+    .story-8 .flag-btn { color: #c8d8f0; }
+    .slate-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .slate-item { background: rgba(50,90,170,0.07); border-left: 3px solid #3258A8; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .slate-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #5878C8; margin-bottom: 0.3rem; }
+    .slate-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 9 — Dark cyan */
+    .story-9 { background: #000c10; color: #b8e8f0; min-height: 70vh; }
+    .story-9::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 40%, rgba(0,130,160,0.14) 0%, transparent 65%); }
+    .story-9 .story-num { color: #0080A0; opacity: 0.07; }
+    .story-9 .story-kicker { color: #20B0D0; opacity: 1; }
+    .story-9 .story-headline { color: #e0f4ff; }
+    .story-9 .story-body { color: #b8e8f0; }
+    .story-9 .story-meta { color: #20B0D0; opacity: 0.5; }
+    .story-9 .story-link.primary { background: #003848; color: #80d8f0; }
+    .story-9 .story-link.secondary { background: rgba(0,130,160,0.08); color: #90cce0; border: 1px solid rgba(0,130,160,0.22); }
+    .story-9 .flag-btn { color: #b8e8f0; }
+    .cyan-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .cyan-item { background: rgba(0,130,160,0.07); border-left: 3px solid #0080A0; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .cyan-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #20B0D0; margin-bottom: 0.3rem; }
+    .cyan-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    /* Story 10 — Magenta */
+    .story-10 { background: #080004; color: #ffc8e8; min-height: 70vh; }
+    .story-10::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(190,20,90,0.15) 0%, transparent 65%); }
+    .story-10 .story-num { color: #BE1458; opacity: 0.07; }
+    .story-10 .story-kicker { color: #E04080; opacity: 1; }
+    .story-10 .story-headline { color: #fff0f8; }
+    .story-10 .story-body { color: #ffc8e8; }
+    .story-10 .story-meta { color: #E04080; opacity: 0.5; }
+    .story-10 .story-link.primary { background: #500030; color: #ffb0d8; }
+    .story-10 .story-link.secondary { background: rgba(190,20,90,0.08); color: #f090c0; border: 1px solid rgba(190,20,90,0.22); }
+    .story-10 .flag-btn { color: #ffc8e8; }
+    .mag-items { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; max-width: 640px; }
+    .mag-item { background: rgba(190,20,90,0.07); border-left: 3px solid #BE1458; border-radius: 0 4px 4px 0; padding: 0.9rem 1.2rem; }
+    .mag-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #E04080; margin-bottom: 0.3rem; }
+    .mag-text { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+    .site-footer { background: #000; color: #555; padding: 3rem 4rem; display: flex; flex-direction: column; gap: 1.5rem; border-top: 1px solid #222; }
+    .footer-top { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+    .footer-brand { font-size: 1.4rem; font-weight: 900; color: #fff; }
+    .footer-meta { font-size: 0.75rem; line-height: 1.6; }
+    .export-btn { background: #222; border: 1px solid #444; color: #fff; font-family: var(--font); font-size: 0.8rem; font-weight: 700; padding: 0.7em 1.5em; border-radius: 3px; cursor: pointer; letter-spacing: 0.08em; transition: background 0.2s; }
+    .export-btn:hover { background: #333; }
+    .footer-note { font-size: 0.7rem; opacity: 0.5; }
+
+    @media (max-width: 768px) {
+      .masthead, .toc, .story-inner, .site-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .story-num { display: none; }
+      .masthead-meta { gap: 1rem; }
+      .masthead-issue { margin-left: 0; }
+      .orange-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<nav style="background:#1a1a1a;border-bottom:1px solid #333;padding:0.55rem 2rem;font-family:'M PLUS Rounded 1c','Hiragino Sans','Noto Sans JP',sans-serif;position:sticky;top:0;z-index:999;">
+  <a href="./index.html" style="color:#aaa;text-decoration:none;font-size:0.8rem;font-weight:700;letter-spacing:0.03em;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#aaa'">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    アーカイブへ戻る
+  </a>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-kicker">Hacker News — Morning Edition</div>
+  <h1 class="masthead-title">Morning<br>Edition</h1>
+  <div class="masthead-meta">
+    <div>
+      <div class="masthead-date">2026年12月22日 火曜日</div>
+      <div class="masthead-subtitle">Opus 5.6とSonnet 5.6登場 · skills.shの偽スキル · AI IDEのゼロクリック脆弱性 · 今日の10本</div>
+    </div>
+    <div class="masthead-issue">
+      <span class="iss-label">Issue</span>
+      <span class="iss-num">No.217</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1"><span class="toc-num">01</span>⚡ Opus 5.6とSonnet 5.6が登場——723pt</a>
+  <a href="#s2"><span class="toc-num">02</span>⚡ skills.shの偽スキルが情報窃取マルウェアを配布——239pt</a>
+  <a href="#s3"><span class="toc-num">03</span>⚡ AI IDEがフォルダを開くだけでコード実行される——投稿直後</a>
+  <a href="#s4"><span class="toc-num">04</span>⚡ 解約より、エージェントのログをオープンに——262pt</a>
+  <a href="#s5"><span class="toc-num">05</span>⚡ Fable 5.2とOpus 5.5に選ぶ理由はない？——562pt</a>
+  <a href="#s6"><span class="toc-num">06</span>Pi Roam——家族やチームで共有するエージェントアプリ——579pt</a>
+  <a href="#s7"><span class="toc-num">07</span>Google Antigravityがスマホアプリに——279pt</a>
+  <a href="#s8"><span class="toc-num">08</span>darktable 5.8.0、フィルム再現とMCPサーバー——244pt</a>
+  <a href="#s9"><span class="toc-num">09</span>第三の親指を脳が即座に身体地図へ——292pt</a>
+  <a href="#s10"><span class="toc-num">10</span>ブレッド湖を救う秘密のパイプ——50pt</a>
+</nav>
+
+<section class="story story-1" id="s1">
+  <div class="story-num">01</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+<div class="story-kicker">AI / Claude / 新モデル — 2026-12-22</div>
+    <h2 class="story-headline"><span class="headline-accent">Opus 5.6と</span><br>Sonnet 5.6が登場<br>Free既定はSonnetに</h2>
+    <div class="story-body">AnthropicがOpus 5.6とSonnet 5.6を発表した。Opus 5.6は5.5からの大幅改善で価格は同じ。視覚・空間認識が強化され、シミュレーションや可視化、フロントエンド、3Dモデル作成が得意になったという。Sonnet 5.6はclaude.aiのFreeプランの新しい既定モデルになる。</div>
+    <div class="orange-grid"><div class="orange-card"><div class="orange-card-label">安全対策（要注意）</div><div class="orange-card-sub"><strong>バイオ・サイバー・暗号などで旧モデルへ振り分け</strong>——生物学、サイバーセキュリティ、LLM事前学習、暗号の分野では、多くの場合リクエストが以前のモデルにリダイレクトされる。Anthropic自身が「今は保守的で、価値ある作業を止める可能性がある」と認めている。</div></div><div class="orange-card"><div class="orange-card-label">周辺の発表</div><div class="orange-card-sub"><strong>Duet・3D Builds・利用上限2倍</strong>——どちらのモデルもClaude Duetに展開され、空間認識の向上はClaude 3D Buildsにも寄与する。12月21日〜1月3日は、対象の有料プランで利用上限が最大2倍になる。</div></div><div class="orange-card"><div class="orange-card-label">HNの反応</div><div class="orange-card-sub"><strong>ロボット系ベンチと評価の割れ</strong>——ロボティクスの指標が39.4%から82.2%に跳ねた点に注目が集まった。一方、ベンチマークは話半分という声や、事前学習の制限へのモヤモヤも出ている。</div></div></div>
+    <div class="story-meta"><span>出典: anthropic.com</span><span>↑723pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">発表を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50995718" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="claude-opus-5-6-sonnet-5-6" data-type="like" onclick="toggleFlag('claude-opus-5-6-sonnet-5-6','Opus 5.6 and Sonnet 5.6','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="claude-opus-5-6-sonnet-5-6" data-type="dislike" onclick="toggleFlag('claude-opus-5-6-sonnet-5-6','Opus 5.6 and Sonnet 5.6','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+  <div class="story-1-accent"></div>
+</section>
+
+<section class="story story-2" id="s2">
+  <div class="story-num">02</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+<div class="story-kicker">セキュリティ / エージェントスキル / サプライチェーン — 2026-12-22</div>
+    <h2 class="story-headline"><span class="headline-accent">skills.shの人気欄を</span><br>偽スキルが占拠<br>Windows向け情報窃取</h2>
+    <div class="story-body">JFrogの研究者が、スキル配布サイトskills.shの「Hot」欄を悪用したキャンペーン「LeaderboardCoup」を報告した。約9,100件の悪意あるスキルが、インストール時にスクリプトを実行させてWindows用の情報窃取マルウェアを落とす。macOSと一般的なLinuxでは何も起きないという。</div>
+    <div class="green-items"><div class="green-item"><div class="green-label">手口</div><div class="green-text"><strong>人気ツール名を騙り、数字を水増し</strong>——surge.shの無料サイト33個に3,778件、GitHubの448リポジトリに5,327件。インストール数は合計約1億回と不自然で、人気1位級のスキルまで偽物が入っていたという。</div></div><div class="green-item"><div class="green-label">盗まれるもの</div><div class="green-text"><strong>ブラウザのパスワードとCookie、ウォレット</strong>——二段階の窃取型で、SteamやRobloxのセッションも対象。サーバーのアドレスはイーサリアムのスマートコントラクトから読む。</div></div><div class="green-item"><div class="green-label">今できること</div><div class="green-text"><strong>スキルは「実行されるコード」と考える</strong>——出所不明のスキルを入れない、インストール時のスクリプト実行を確認する。skills.shの標準監査では多くが検出されず、攻撃は現在も続いている（報告書の記載）。</div></div></div>
+    <div class="story-meta"><span>出典: research.jfrog.com</span><span>↑239pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">調査報告を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50992330" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="skills-sh-malicious-skills" data-type="like" onclick="toggleFlag('skills-sh-malicious-skills','4k malicious agent skills on skills.sh deliver a Windows infostealer','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="skills-sh-malicious-skills" data-type="dislike" onclick="toggleFlag('skills-sh-malicious-skills','4k malicious agent skills on skills.sh deliver a Windows infostealer','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-3" id="s3">
+  <div class="story-num">03</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+<div class="story-kicker">セキュリティ / 開発ツール / AI IDE — 2026-12-22</div>
+    <h2 class="story-headline"><span class="headline-accent">フォルダを開くだけで</span><br>コード実行<br>AI IDEの未修正脆弱性</h2>
+    <div class="story-body">Pluto Securityが、VS Codeをベースにした複数のAI IDEで、未信頼のフォルダを開くだけで攻撃者のコードが動く問題を報告した。信頼確認のダイアログが出る前に実行されるという。VS Code本家は11月10日に修正済み（CVE-2026-70094）だが、派生側が取り込めていない。</div>
+    <div class="purple-items"><div class="purple-item"><div class="purple-label">影響の状況</div><div class="purple-text"><strong>Antigravity・Grok Build・Positronが脆弱</strong>——報告時点の表では、Devin Desktopは修正済み、Kiroは修正を含むが未確認。Antigravityは約40バージョン前のVS Codeが土台だと書かれている。</div></div><div class="purple-item"><div class="purple-label">悪用の可能性</div><div class="purple-text"><strong>実証コードが出回っている</strong>——著者らは武器化された概念実証を確認しており、すでに悪用されている可能性があるとしている。日付はいずれも12月21日時点の報告。</div></div><div class="purple-item"><div class="purple-label">今できる備え</div><div class="purple-text"><strong>知らないリポジトリは隔離環境で開く</strong>——「ちょっと見るだけ」も実行とみなし、ブラウザかVMで読む。使っているIDEがどのVS Codeに基づくか、product.jsonで確認できる。</div></div></div>
+    <div class="story-meta"><span>出典: pluto.security</span><span>↑6pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://pluto.security/blog/ai-ides-zero-click-rce/" target="_blank" rel="noopener">報告を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50997945" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="ai-ides-zero-click-rce" data-type="like" onclick="toggleFlag('ai-ides-zero-click-rce','Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="ai-ides-zero-click-rce" data-type="dislike" onclick="toggleFlag('ai-ides-zero-click-rce','Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-4" id="s4">
+  <div class="story-num">04</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+<div class="story-kicker">AI / Anthropic / オープンソース — 2026-12-22</div>
+    <h2 class="story-headline"><span class="headline-accent">解約より</span><br>エージェントのログ公開を<br>CC0で共有する提案</h2>
+    <div class="story-body">AnthropicがモデルでのLLM事前学習を禁じたことに怒って解約する人がいる中、Jonathan Li氏は「契約は続け、コーディングエージェントのトレースを公開しよう」と提案した。フロンティアと公開モデルの実データの差を縮められる、という考えだ。著者はCC0で投稿できる場「commontraces」を立ち上げた。</div>
+    <div class="teal-items"><div class="teal-item"><div class="teal-label">主張</div><div class="teal-text"><strong>解約より効果があるという立場</strong>——Anthropicに全ての利用を許す義務はないとしつつ、知能の力が少数に集まることを懸念している。</div></div><div class="teal-item"><div class="teal-label">HNの懸念</div><div class="teal-text"><strong>秘密情報・毒・推論の欠落</strong>——秘密の除去ツールが要る、個人情報の除去が先、毒入りのトレースをどう見分けるか、という指摘が出た。推論過程がないトレースは価値が低いという声もある。</div></div><div class="teal-item"><div class="teal-label">補足</div><div class="teal-text"><strong>規約違反の恐れも</strong>——コメントには「いつかBANされる覚悟を」という注意もあった。自分のログを出す前に、規約と含まれる情報をよく確認したい。</div></div></div>
+    <div class="story-meta"><span>出典: jonat.li</span><span>↑262pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://www.jonat.li/writing/share-your-traces" target="_blank" rel="noopener">記事を読む →</a>
+<a class="story-link secondary" href="https://commontraces.org/" target="_blank" rel="noopener">commontraces</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50997088" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="open-source-your-traces" data-type="like" onclick="toggleFlag('open-source-your-traces','Don\'t cancel your subscriptions, open-source your traces','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="open-source-your-traces" data-type="dislike" onclick="toggleFlag('open-source-your-traces','Don\'t cancel your subscriptions, open-source your traces','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-5" id="s5">
+  <div class="story-num">05</div>
+  <div class="story-inner">
+    <div class="story-badge direct-badge">⚡ あなたに直接関係</div>
+<div class="story-kicker">AI / モデル比較 / ベンチマーク — 2026-12-22</div>
+    <h2 class="story-headline"><span class="headline-accent">「Fable 5.2もOpus 5.5も</span><br>今は選ぶ理由がない」<br>という主張</h2>
+    <div class="story-body">micjm氏が、Agent Duelのリーダーボードで品質・コスト・所要時間の3指標すべてで他モデルに負けているモデルを除いたところ、Opus 5.5とFable 5.2が外れたと書いた。ただしこれは5.6が出る前の記事で、数値は著者のスナップショットだ。</div>
+    <div class="red-items"><div class="red-item"><div class="red-label">主張の中身</div><div class="red-text"><strong>Opus 5.5はGemini 4 Neonに劣後</strong>——Neonは11 Elo高く、1タスクのコストは46%低い。Fable 5.2もGPT-6.3 Astraに、スコア・コスト・時間すべてで負けている。</div></div><div class="red-item"><div class="red-label">HNの反論</div><div class="red-text"><strong>誤差の範囲と「センス」</strong>——Eloの差は誤差の範囲で有意ではない、スコアを信用しすぎだ、OpusやFableは好みを吸収する力が高い、といった声が目立った。</div></div><div class="red-item"><div class="red-label">読むときの注意</div><div class="red-text"><strong>5.6の登場で前提が変わった</strong>——同じ日にOpus 5.6が出たため、この比較はすでに古い可能性が高い。ベンチは目安として見るのがよさそうだ。</div></div></div>
+    <div class="story-meta"><span>出典: micjm.com</span><span>↑562pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://micjm.com/blog/fable-5-2-and-opus-5-5/" target="_blank" rel="noopener">記事を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50994244" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="fable-5-2-opus-5-5-dominated" data-type="like" onclick="toggleFlag('fable-5-2-opus-5-5-dominated','There\'s currently no reason to use Fable 5.2 or Opus 5.5','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="fable-5-2-opus-5-5-dominated" data-type="dislike" onclick="toggleFlag('fable-5-2-opus-5-5-dominated','There\'s currently no reason to use Fable 5.2 or Opus 5.5','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-6" id="s6">
+  <div class="story-num">06</div>
+  <div class="story-inner">
+    <div class="story-kicker">開発ツール / エージェント / 共同作業 — 2026-12-22</div>
+    <h2 class="story-headline"><span class="headline-accent">Pi Roam</span><br>家族やチームと共有する<br>エージェントアプリ</h2>
+    <div class="story-body">コーディングエージェント「Pi」の開発元が、デスクトップとブラウザで動く共有の場「Pi Roam」をアルファ公開した。コーディング用のアプリが付属するほか、共有カレンダーや子どもと作るゲームなど、複数人で使うエージェントアプリを作れる。macOS向けのダウンロードとインストールスクリプトがある。</div>
+    <div class="amber-items"><div class="amber-item"><div class="amber-label">特徴</div><div class="amber-text"><strong>権限つきのマルチプレイヤー</strong>——ViewerからAdminまでの役割で、各人に見せる画面と操作できる範囲を決められる。エージェントの実行基盤、共有状態、権限の3つを部品として提供するという。</div></div><div class="amber-item"><div class="amber-label">使い方</div><div class="amber-text"><strong>どの端末からでも</strong>——デスクトップアプリとして動かすか、常時稼働の機械でサーバーとして動かし、ブラウザからスマホ等で接続する。有料の接続サービスは任意だ。</div></div><div class="amber-item"><div class="amber-label">HNの反応</div><div class="amber-text"><strong>期待と「結局何か分からない」</strong>——マルチユーザー対応への期待がある一方、サンドボックスがない点の危うさや、ランディングページで何かが伝わらないという声が出ている。</div></div></div>
+    <div class="story-meta"><span>出典: pi.dev</span><span>↑579pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://pi.dev/roam" target="_blank" rel="noopener">公式ページを見る →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50993391" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="pi-roam" data-type="like" onclick="toggleFlag('pi-roam','Pi Roam','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="pi-roam" data-type="dislike" onclick="toggleFlag('pi-roam','Pi Roam','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-7" id="s7">
+  <div class="story-num">07</div>
+  <div class="story-inner">
+    <div class="story-kicker">開発ツール / エージェント / モバイル — 2026-12-22</div>
+    <h2 class="story-headline"><span class="headline-accent">Google Antigravityが</span><br>AndroidとiOSアプリに<br>スマホからエージェント操作</h2>
+    <div class="story-body">Googleがエージェント管理ツール「Antigravity」のネイティブアプリをAndroidとiOS向けに公開した。机を離れても、実行中のタスクを見て、止まった作業に指示を出せる。リモートエージェントなら、ノートPCを閉じたままでもGoogle管理の環境で作業が進む。</div>
+    <div class="gold-items"><div class="gold-item"><div class="gold-label">2つの使い方</div><div class="gold-text"><strong>リモートエージェントとリモートコントロール</strong>——前者はGoogle管理の隔離環境で、後者はデスクトップやCLIの重いビルドを手元のワークステーションに残してスマホから操作する。</div></div><div class="gold-item"><div class="gold-label">モバイルの設計</div><div class="gold-text"><strong>「入力待ち」を前面に</strong>——ダッシュボードで要対応・実行中・完了を分け、エージェントが止まった時と完了時だけ通知する。片手で承認や質問への返答ができる。</div></div><div class="gold-item"><div class="gold-label">レビュー機能</div><div class="gold-text"><strong>差分と実行コマンドの承認</strong>——コードの差分、テスト結果の確認、ターミナルコマンドの許可・拒否まで対応。先ほどのAI IDEの話と合わせ、承認の対象を意識して使いたい。</div></div></div>
+    <div class="story-meta"><span>出典: antigravity.google</span><span>↑279pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://antigravity.google/blog/antigravity-mobile/" target="_blank" rel="noopener">発表を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50994007" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="antigravity-mobile" data-type="like" onclick="toggleFlag('antigravity-mobile','Google Antigravity on Android and iOS','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="antigravity-mobile" data-type="dislike" onclick="toggleFlag('antigravity-mobile','Google Antigravity on Android and iOS','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-8" id="s8">
+  <div class="story-num">08</div>
+  <div class="story-inner">
+    <div class="story-kicker">クリエイティブ / オープンソース / 写真 — 2026-12-22</div>
+    <h2 class="story-headline"><span class="headline-accent">darktable 5.8.0</span><br>フィルム再現とHDR位置合わせ<br>そしてMCPサーバー</h2>
+    <div class="story-body">オープンソースのRAW現像ソフトdarktableの新機能版5.8.0が出た。5.6から2,470コミット、1,134のプルリクエストが入っている。5.6以前からの更新では、新しいライブラリと設定が旧版で使えなくなるため、事前のバックアップが強く勧められている。</div>
+    <div class="slate-items"><div class="slate-item"><div class="slate-label">目玉の機能</div><div class="slate-text"><strong>アナログフィルムを物理的に再現</strong>——露光・現像・焼き付け・スキャンの過程をモデル化し、粒子やハレーションまで再現する新トーンマッパー。ブラケット撮影のHDR合成も自動で位置合わせする。</div></div><div class="slate-item"><div class="slate-label">AI連携</div><div class="slate-text"><strong>darktable-mcp</strong>——AIエージェントがModel Context Protocol経由で現像処理を操作できる。モジュールの一覧や設定の確認、現像プレビューの取得ができ、元画像は変更されない複製上で動く。</div></div><div class="slate-item"><div class="slate-label">表示と印刷</div><div class="slate-text"><strong>HDR/広色域表示とWindows印刷</strong>——WaylandとmacOSで広色域・HDR表示に対応し、Windowsの印刷機能も追加された。サムネイルなどは対象外。</div></div></div>
+    <div class="story-meta"><span>出典: darktable.org</span><span>↑244pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://www.darktable.org/2026/12/darktable-5.8.0-released/" target="_blank" rel="noopener">リリースを読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50991037" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="darktable-5-8-0" data-type="like" onclick="toggleFlag('darktable-5-8-0','Darktable 5.8.0','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="darktable-5-8-0" data-type="dislike" onclick="toggleFlag('darktable-5-8-0','Darktable 5.8.0','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-9" id="s9">
+  <div class="story-num">09</div>
+  <div class="story-inner">
+    <div class="story-kicker">科学 / 脳科学 / 義肢 — 2026-12-22</div>
+    <h2 class="story-headline"><span class="headline-accent">感覚センサーがない</span><br>「第三の親指」を<br>脳が数日で身体地図に</h2>
+    <div class="story-body">ケンブリッジ大学の研究で、ロボットの「Third Thumb」を着けた脳が、その指から来る触覚情報を身体の地図にほぼ即座に取り込むと分かった。100人超が参加し、装置にはセンサーがない。結果はNature Communicationsに掲載された。</div>
+    <div class="cyan-items"><div class="cyan-item"><div class="cyan-label">何が起きたか</div><div class="cyan-text"><strong>センサーなしでも触感を解釈</strong>——参加者は初心者だったのに、目隠しで素材を見分けたり、形の違う物を運んだりできた。手との接触を通して伝わる信号を脳が使ったとみられる。</div></div><div class="cyan-item"><div class="cyan-label">脳の変化</div><div class="cyan-text"><strong>1週間の訓練後、fMRIで確認</strong>——脳が装置を本物の指に近いものとして扱い、身体の地図に組み込んでいた。義肢やブレイン・コンピュータ・インターフェースへの応用が期待される。</div></div><div class="cyan-item"><div class="cyan-label">HNの反応</div><div class="cyan-text"><strong>「道具に慣れるのと同じ？」</strong>——道具の使用で脳が適応する話に近い、という声が多い。一方で、数週間後も効果が続くのか知りたいという声もあった。</div></div></div>
+    <div class="story-meta"><span>出典: cam.ac.uk</span><span>↑292pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds" target="_blank" rel="noopener">発表を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50989948" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="robotic-third-thumb-brain" data-type="like" onclick="toggleFlag('robotic-third-thumb-brain','Brain adapts to robotic \'Third Thumb\' almost instantly, study finds','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="robotic-third-thumb-brain" data-type="dislike" onclick="toggleFlag('robotic-third-thumb-brain','Brain adapts to robotic \'Third Thumb\' almost instantly, study finds','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="story story-10" id="s10">
+  <div class="story-num">10</div>
+  <div class="story-inner">
+    <div class="story-kicker">エンジニアリング / 環境 / 土木 — 2026-12-22</div>
+    <h2 class="story-headline"><span class="headline-accent">ブレッド湖を救う</span><br>「秘密のパイプ」の<br>土木工学</h2>
+    <div class="story-body">Practical Engineeringが、スロベニアのブレッド湖を守る工学を解説した。もともと栄養分が少なく澄んだ湖だったが、観光で人が増えて栄養分（窒素やリン）が流入し、藻類が増える富栄養化に悩まされてきた。取得できたのは導入部までで、パイプの仕組みの詳細は確認できていない。</div>
+    <div class="mag-items"><div class="mag-item"><div class="mag-label">問題の背景</div><div class="mag-text"><strong>小さな湖は汚染に弱い</strong>——湖も流域も小さく、水が薄まりにくい。もともとは流入した水が約3.5年とどまる湖だったという。</div></div><div class="mag-item"><div class="mag-label">富栄養化とは</div><div class="mag-text"><strong>栄養分が「汚染」になる</strong>——藻の大量発生で水が濁り、臭いが出る。分解で酸素が使われ、湖底の植物に光も届かなくなる。</div></div><div class="mag-item"><div class="mag-label">読むときの注意</div><div class="mag-text"><strong>動画の文字起こし</strong>——記事は動画の書き起こしで、解決策の中身は本文でどう説明されているか、ぜひ原文で確認してほしい。</div></div></div>
+    <div class="story-meta"><span>出典: practical.engineering</span><span>↑50pt</span></div>
+    <div class="story-links">
+<a class="story-link primary" href="https://practical.engineering/blog/2026/12/15/the-secret-pipe-saving-europes-most-fairytale-lake" target="_blank" rel="noopener">記事を読む →</a>
+<a class="story-link secondary" href="https://news.ycombinator.com/item?id=50962091" target="_blank" rel="noopener">HN議論</a>
+      <div class="feedback-buttons"><button class="flag-btn like-btn" data-story="lake-bled-secret-pipe" data-type="like" onclick="toggleFlag('lake-bled-secret-pipe','The Secret Pipe Saving Europe\'s Most Fairytale Lake','like')">⭐ 興味あり</button><button class="flag-btn dislike-btn" data-story="lake-bled-secret-pipe" data-type="dislike" onclick="toggleFlag('lake-bled-secret-pipe','The Secret Pipe Saving Europe\'s Most Fairytale Lake','dislike')">✕ 興味なし</button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">Morning Edition</div>
+    <button class="export-btn" onclick="exportFeedback()">フィードバックをエクスポート</button>
+  </div>
+  <div class="footer-meta">
+    Hacker News フロントページから選んだ本日の10本 · 2026年12月22日 · Issue No.217<br>
+    フィードバックはブラウザに自動保存されます（Chrome/Edge: Daily Newsフォルダへ直接書き込み）
+  </div>
+  <div class="footer-note">Generated by Claude · Sources: Hacker News Algolia API</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'morning-edition-feedback-v2';
+const TODAY = '2026-12-22';
+
+function loadFeedback() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"liked":{},"disliked":{}}'); }
+  catch { return { liked: {}, disliked: {} }; }
+}
+
+function saveFeedback(data) {
+  data.updatedAt = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function showToast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '') + ' show';
+  setTimeout(() => t.className = 'toast', 2800);
+}
+
+function handleStore(mode, fn) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('morning-edition', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('handles');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const req = fn(open.result.transaction('handles', mode).objectStore('handles'));
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    };
+  });
+}
+
+async function writeToFile(data) {
+  if (!window.showSaveFilePicker) return false;
+  try {
+    let fh = await handleStore('readonly', s => s.get('feedback')).catch(() => null);
+    if (fh && await fh.requestPermission({ mode: 'readwrite' }) !== 'granted') return false;
+    if (!fh) {
+      fh = await window.showSaveFilePicker({
+        suggestedName: 'feedback.json',
+        types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+      });
+      await handleStore('readwrite', s => s.put(fh, 'feedback')).catch(e => console.warn(e));
+    }
+    const w = await fh.createWritable();
+    await w.write(JSON.stringify(data, null, 2));
+    await w.close();
+    return true;
+  } catch (e) {
+    if (e.name === 'NotFoundError') await handleStore('readwrite', s => s.delete('feedback')).catch(() => {});
+    return false;
+  }
+}
+
+function applyStoredFlags() {
+  const data = loadFeedback();
+  document.querySelectorAll('.flag-btn').forEach(btn => {
+    const id = btn.dataset.story;
+    const type = btn.dataset.type;
+    if (type === 'like' && data.liked && data.liked[id]) btn.classList.add('active');
+    if (type === 'dislike' && data.disliked && data.disliked[id]) btn.classList.add('active');
+  });
+}
+
+async function toggleFlag(storyId, title, type) {
+  const data = loadFeedback();
+  if (!data.liked) data.liked = {};
+  if (!data.disliked) data.disliked = {};
+
+  const likeBtn = document.querySelector(`.like-btn[data-story="${storyId}"]`);
+  const dislikeBtn = document.querySelector(`.dislike-btn[data-story="${storyId}"]`);
+
+  if (type === 'like') {
+    if (data.liked[storyId]) {
+      delete data.liked[storyId];
+      likeBtn && likeBtn.classList.remove('active');
+    } else {
+      data.liked[storyId] = { title, date: TODAY };
+      delete data.disliked[storyId];
+      likeBtn && likeBtn.classList.add('active');
+      dislikeBtn && dislikeBtn.classList.remove('active');
+    }
+  } else {
+    if (data.disliked[storyId]) {
+      delete data.disliked[storyId];
+      dislikeBtn && dislikeBtn.classList.remove('active');
+    } else {
+      data.disliked[storyId] = { title, date: TODAY };
+      delete data.liked[storyId];
+      dislikeBtn && dislikeBtn.classList.add('active');
+      likeBtn && likeBtn.classList.remove('active');
+    }
+  }
+
+  saveFeedback(data);
+  const saved = await writeToFile(data);
+  showToast(saved ? '✓ フィードバックを保存しました' : '✓ ブラウザに保存しました（エクスポートで取得可）');
+}
+
+function exportFeedback() {
+  const data = loadFeedback();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'feedback.json';
+  a.click();
+  showToast('✓ フィードバックをダウンロードしました');
+}
+
+document.addEventListener('DOMContentLoaded', applyStoredFlags);
+</script>
+</body>
+</html>
+
